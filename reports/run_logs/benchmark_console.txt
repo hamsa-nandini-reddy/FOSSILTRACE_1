@@ -1,0 +1,27 @@
+[  3.0%] Building biological control sets
+[  7.9%] Biological benchmark: Gag_p24
+[ 10.7%] Biological benchmark: RNase_H
+[ 13.6%] Biological benchmark: RVP
+[ 16.4%] Biological benchmark: RVT_1
+[ 19.3%] Biological benchmark: RVT_2
+[ 22.1%] Biological benchmark: rve
+[ 35.7%] Synthetic protein degradation: Gag_p24
+[ 41.4%] Synthetic protein degradation: RNase_H
+[ 47.1%] Synthetic protein degradation: RVP
+[ 52.9%] Synthetic protein degradation: RVT_1
+[ 58.6%] Synthetic protein degradation: RVT_2
+[ 64.3%] Synthetic protein degradation: rve
+[ 77.1%] Synthetic DNA benchmark: Gag_p24
+[ 79.3%] Synthetic DNA benchmark: RNase_H
+[ 81.4%] Synthetic DNA benchmark: RVP
+[ 83.6%] Synthetic DNA benchmark: RVT_1
+[ 85.7%] Synthetic DNA benchmark: RVT_2
+[ 87.9%] Synthetic DNA benchmark: rve
+[100.0%] Benchmark completed
+Experiment: FT-BENCH-20261224-080330-314a
+Counts: {'biological_sequences_scored': 420, 'degradation_replicates': 1680, 'dna_constructs': 392}
+profile_hmm    ROC-AUC=0.958 PR-AUC=0.912 sens=0.900 spec=0.931 F1=0.803
+pairwise_sw    ROC-AUC=0.860 PR-AUC=0.860 sens=0.814 spec=0.943 F1=0.776
+integrated     ROC-AUC=0.996 PR-AUC=0.988 sens=0.986 spec=0.991 F1=0.972
+Calibration: {'brier_score': 0.01224, 'method': 'leave-one-family-out logistic calibration on integrated_score + low_complexity_fraction', 'n': 420, 'reliability_bins': [{'bin': 1, 'n': 105, 'mean_predicted': 6.687744073984919e-07, 'observed_frequency': 0.0, 'brier_score_overall': 0.012243614079960457}, {'bin': 2, 'n': 105, 'mean_predicted': 0.00025758378404028813, 'observed_frequency': 0.009523809523809525, 'brier_score_overall': 0.012243614079960457}, {'bin': 3, 'n': 105, 'mean_predicted': 0.008215982741647598, 'observed_frequency': 0.0, 'brier_score_overall': 0.012243614079960457}, {'bin': 4, 'n': 105, 'mean_predicted': 0.678549587261389, 'observed_frequency': 0.6571428571428571, 'brier_score_overall': 0.012243614079960457}]}
+EXIT:0

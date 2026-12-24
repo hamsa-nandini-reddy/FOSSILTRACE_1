@@ -1,0 +1,204 @@
+{
+  "experiment_id": "FT-BENCH-20261224-080330-314a",
+  "category": "benchmark",
+  "description": "Independent benchmark: held-out biological controls and synthetic degradation",
+  "created_utc": "2026-12-24T08:03:30Z",
+  "fossiltrace_version": "1.0.0",
+  "status": "completed",
+  "inputs": [
+    {
+      "name": "positives_Gag_p24",
+      "path": "benchmark/positives_Gag_p24.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RNase_H",
+      "path": "benchmark/positives_RNase_H.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RVP",
+      "path": "benchmark/positives_RVP.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RVT_1",
+      "path": "benchmark/positives_RVT_1.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RVT_2",
+      "path": "benchmark/positives_RVT_2.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_rve",
+      "path": "benchmark/positives_rve.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_zf-Integrase",
+      "path": "benchmark/positives_zf-Integrase.fasta",
+      "sha256": ""
+    }
+  ],
+  "input_checksums": {
+    "positives_Gag_p24": "",
+    "positives_RNase_H": "",
+    "positives_RVP": "",
+    "positives_RVT_1": "",
+    "positives_RVT_2": "",
+    "positives_rve": "",
+    "positives_zf-Integrase": ""
+  },
+  "parameters": {
+    "families": [
+      "Gag_p24",
+      "RNase_H",
+      "RVP",
+      "RVT_1",
+      "RVT_2",
+      "rve",
+      "zf-Integrase"
+    ],
+    "seed_master": 20261224
+  },
+  "random_seeds": {
+    "master_seed": null,
+    "per_candidate": "master_seed + stable hash of fragment id (modulo 1e6)"
+  },
+  "software_versions": {
+    "fossiltrace": "1.0.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "reportlab": "5.2.0",
+    "biopython": "1.89",
+    "pyhmmer": "not usable on this host",
+    "streamlit": "1.69.0"
+  },
+  "database_versions": {
+    "builtin_dataset_id": "FOSSILTRACE_BUILTIN_v1",
+    "ensembl_release": "116",
+    "ucsc_genome": "hg38 (GRCh38)",
+    "reference_library_version": "1.0.0",
+    "pfam_profiles": [
+      "PF00078",
+      "PF07727",
+      "PF00075",
+      "PF00665",
+      "PF02022",
+      "PF00077",
+      "PF00607"
+    ]
+  },
+  "data_sources": [
+    "Pfam/InterPro + UniProt held-out family members",
+    "globin unrelated proteins (UniProt)",
+    "composition-preserving shuffles, reversed, low-complexity and random synthetic controls"
+  ],
+  "processing_steps": [
+    "Load held-out positives, unrelated globin negatives, shuffled/reversed/low-complexity/random controls",
+    "Derive per-family empirical detection thresholds (95th percentile of negative-control scores)",
+    "Biological classification benchmark: profile-HMM, pairwise SW, integrated score; ROC-AUC, PR-AUC, threshold metrics with bootstrap CIs",
+    "Leave-one-family-out logistic calibration of the integrated score (Brier score, reliability bins)",
+    "Synthetic protein-level degradation (substitutions, indels, truncation, fragmentation)",
+    "Synthetic DNA-level degradation with frameshift indels, premature stops and six-frame translation",
+    "Save separate biological and synthetic benchmark tables and manifest"
+  ],
+  "statistical_assumptions": {
+    "positive_controls": "Held-out UniProt members of each Pfam family, excluded from the seed reference proteins used for pairwise alignment. NOTE: the Pfam profile HMM was built by Pfam from seed and full family members, so profile-HMM sensitivity is optimistically biased and is reported as such.",
+    "thresholds": "Per-family 95th percentile of negative-control scores (empirical)",
+    "confidence_intervals": "non-parametric bootstrap (400 resamples)",
+    "synthetic": "Synthetic degradation tests algorithmic behaviour only; it is not biological validation."
+  },
+  "warnings": [],
+  "errors": [],
+  "outputs": [
+    {
+      "path": "benchmark_calibration.csv",
+      "bytes": 305,
+      "sha256": "c67f3d2c7bb99ea9ff21ee852aa16a0d833e73ca72cab25bb1954c17978da8bf"
+    },
+    {
+      "path": "benchmark_degradation.csv",
+      "bytes": 161746,
+      "sha256": "0126ca995559c75da4c9677003a8f5b263be43fba26da6a898207b313273cb31"
+    },
+    {
+      "path": "benchmark_degradation_summary.csv",
+      "bytes": 6532,
+      "sha256": "b75a966899322291b40d8db80901a731a53f4fb1d56024f032343703203b3bf3"
+    },
+    {
+      "path": "benchmark_dna.csv",
+      "bytes": 37165,
+      "sha256": "02493878a4bf82f2499e300f6dc7d344fe50e892f92674d3c15ee7715b7d562c"
+    },
+    {
+      "path": "benchmark_dna_summary.csv",
+      "bytes": 2715,
+      "sha256": "3f0543975750633130874636777cd7ee88fb608c2ea7cc1098fb019dc83022b4"
+    },
+    {
+      "path": "benchmark_metrics.csv",
+      "bytes": 5403,
+      "sha256": "0ea0a9df46d8df8f425ac963bf0497ab96ed81445ddc26a0e1cee5302a859379"
+    },
+    {
+      "path": "benchmark_scores.csv",
+      "bytes": 34260,
+      "sha256": "b41eb387da9cc56e11a1ae32523dff79785be7a181d3543091154251689db726"
+    },
+    {
+      "path": "benchmark_summary.json",
+      "bytes": 66148,
+      "sha256": "332532817559cdfa8ebde8eb097e729886015d12e52a5561b53d370af36931c4"
+    },
+    {
+      "path": "figures/benchmark_dna.png",
+      "bytes": 48750,
+      "sha256": "3d958c8bca588aa83be1b08b1e81f5851b3f9b06b121bcb895c1119c2a34bdb6"
+    },
+    {
+      "path": "figures/benchmark_dna.svg",
+      "bytes": 49801,
+      "sha256": "b7590db164bd9f90e298533a7380f9464bbdec23c1bec933bd29b37bb47c72b6"
+    },
+    {
+      "path": "figures/benchmark_overview.png",
+      "bytes": 81140,
+      "sha256": "5cc5cf6401abe87c6246fb0911720b3bf2934554168bc32d859e2f30c28913c5"
+    },
+    {
+      "path": "figures/benchmark_overview.svg",
+      "bytes": 59201,
+      "sha256": "942298f6f5b16e24802280243b0f5b1658698b8044874ddf7429d8d11347dac9"
+    }
+  ],
+  "output_checksums": {
+    "benchmark_calibration.csv": "c67f3d2c7bb99ea9ff21ee852aa16a0d833e73ca72cab25bb1954c17978da8bf",
+    "benchmark_degradation.csv": "0126ca995559c75da4c9677003a8f5b263be43fba26da6a898207b313273cb31",
+    "benchmark_degradation_summary.csv": "b75a966899322291b40d8db80901a731a53f4fb1d56024f032343703203b3bf3",
+    "benchmark_dna.csv": "02493878a4bf82f2499e300f6dc7d344fe50e892f92674d3c15ee7715b7d562c",
+    "benchmark_dna_summary.csv": "3f0543975750633130874636777cd7ee88fb608c2ea7cc1098fb019dc83022b4",
+    "benchmark_metrics.csv": "0ea0a9df46d8df8f425ac963bf0497ab96ed81445ddc26a0e1cee5302a859379",
+    "benchmark_scores.csv": "b41eb387da9cc56e11a1ae32523dff79785be7a181d3543091154251689db726",
+    "benchmark_summary.json": "332532817559cdfa8ebde8eb097e729886015d12e52a5561b53d370af36931c4",
+    "figures/benchmark_dna.png": "3d958c8bca588aa83be1b08b1e81f5851b3f9b06b121bcb895c1119c2a34bdb6",
+    "figures/benchmark_dna.svg": "b7590db164bd9f90e298533a7380f9464bbdec23c1bec933bd29b37bb47c72b6",
+    "figures/benchmark_overview.png": "5cc5cf6401abe87c6246fb0911720b3bf2934554168bc32d859e2f30c28913c5",
+    "figures/benchmark_overview.svg": "942298f6f5b16e24802280243b0f5b1658698b8044874ddf7429d8d11347dac9"
+  },
+  "extra": {
+    "summary": {
+      "n_metrics_rows": 24,
+      "n_synthetic_protein": 1680,
+      "n_synthetic_dna": 392
+    }
+  },
+  "completed_utc": "2026-12-24T08:12:30Z"
+}

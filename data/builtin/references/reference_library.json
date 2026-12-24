@@ -1,0 +1,3066 @@
+{
+  "library_name": "FOSSILTRACE curated mobile-element domain reference library",
+  "library_version": "1.0.0",
+  "created_utc": "2026-12-24T07:18:00Z",
+  "profiles": [
+    {
+      "key": "RVT_1",
+      "family": "RVT_1",
+      "accession": "PF00078",
+      "label": "Reverse transcriptase (RVT_1)",
+      "hmm_file": "references/pfam/PF00078.hmm",
+      "hmm_sha256": "47b47a537eae4a42eec0d325d0aec545cb4f72c9e22515eeb3a6a075627afd6b",
+      "name": "RVT_1",
+      "description": "Reverse transcriptase (RNA-dependent DNA polymerase)",
+      "length": 200,
+      "nseq": 54,
+      "ga": 29.6,
+      "license": "Pfam data are freely available (CC0 1.0 per InterPro/Pfam release notes)",
+      "provenance": {
+        "source": "InterPro/Pfam API",
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=hmm",
+        "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry_name": "RVT_1",
+        "description": "A reverse transcriptase gene is usually indicative of a mobile element such as a retrotransposon or retrovirus. Reverse transcriptases occur in a variety of mobile elements, including retrotransposons, retroviruses, group II introns, bacterial msDNAs, hepadnaviruses, and caulimoviruses.",
+        "retrieved_utc": "2026-12-24T07:17:49Z",
+        "release": "116"
+      }
+    },
+    {
+      "key": "RVT_2",
+      "family": "RVT_2",
+      "accession": "PF07727",
+      "label": "Reverse transcriptase (RVT_2)",
+      "hmm_file": "references/pfam/PF07727.hmm",
+      "hmm_sha256": "2ec333da8048e135bfb6c6a4027ec28d99aa683b386ac374c0cbd532791302a8",
+      "name": "RVT_2",
+      "description": "Reverse transcriptase (RNA-dependent DNA polymerase)",
+      "length": 244,
+      "nseq": 3,
+      "ga": 38.3,
+      "license": "Pfam data are freely available (CC0 1.0 per InterPro/Pfam release notes)",
+      "provenance": {
+        "source": "InterPro/Pfam API",
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=hmm",
+        "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+        "entry_name": "RVT_2",
+        "description": "A reverse transcriptase gene is usually indicative of a mobile element such as a retrotransposon or retrovirus. Reverse transcriptases occur in a variety of mobile elements, including retrotransposons, retroviruses, group II introns, bacterial msDNAs, hepadnaviruses, and caulimoviruses. This Pfam entry includes reverse transcriptases not recognised by the [pfam:PF00078] model.",
+        "retrieved_utc": "2026-12-24T07:17:50Z",
+        "release": "116"
+      }
+    },
+    {
+      "key": "RNase_H",
+      "family": "RNase_H",
+      "accession": "PF00075",
+      "label": "Ribonuclease H",
+      "hmm_file": "references/pfam/PF00075.hmm",
+      "hmm_sha256": "86969b56272e9c778e503cc0a4b422e826a5c582b6e494bf72905cb09097345d",
+      "name": "RNase_H",
+      "description": "RNase H",
+      "length": 141,
+      "nseq": 21,
+      "ga": 25.8,
+      "license": "Pfam data are freely available (CC0 1.0 per InterPro/Pfam release notes)",
+      "provenance": {
+        "source": "InterPro/Pfam API",
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=hmm",
+        "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry_name": "RNase_H",
+        "description": "RNase H digests the RNA strand of an RNA/DNA hybrid. Important enzyme in retroviral replication cycle, and often found as a domain associated with reverse transcriptases. Structure is a mixed alpha+beta fold with three a/b/a layers.",
+        "retrieved_utc": "2026-12-24T07:17:50Z",
+        "release": "116"
+      }
+    },
+    {
+      "key": "rve",
+      "family": "rve",
+      "accession": "PF00665",
+      "label": "Integrase core domain",
+      "hmm_file": "references/pfam/PF00665.hmm",
+      "hmm_sha256": "83b6a71b8feae44f297ac306d7f09b08cfe99c2b00c05428f8fe42e4b692ecb4",
+      "name": "rve",
+      "description": "Integrase core domain",
+      "length": 155,
+      "nseq": 63,
+      "ga": 30.8,
+      "license": "Pfam data are freely available (CC0 1.0 per InterPro/Pfam release notes)",
+      "provenance": {
+        "source": "InterPro/Pfam API",
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=hmm",
+        "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry_name": "rve",
+        "description": "Integrase mediates integration of a DNA copy of the viral genome into the host chromosome. Integrase is composed of three domains. The amino-terminal domain is a zinc binding domain [pfam:PF02022]. This domain is the central catalytic domain. The carboxyl terminal domain that is a non-specific DNA binding domain [pfam:PF00552]. The catalytic domain acts as an endonuclease when two nucleotides are removed from the 3' ends of the blunt-ended viral DNA made by reverse transcription. This domain also catalyses the DNA strand transfer reaction of the 3' ends of the viral DNA to the 5' ends of the integration site [[cite:PUB00005191]].",
+        "retrieved_utc": "2026-12-24T07:17:50Z",
+        "release": "116"
+      }
+    },
+    {
+      "key": "zf-Integrase",
+      "family": "zf-Integrase",
+      "accession": "PF02022",
+      "label": "Integrase zinc-binding domain",
+      "hmm_file": "references/pfam/PF02022.hmm",
+      "hmm_sha256": "6ed8cbce864d239f510883b8908324cbd7c2675cfaa744c31c4323e69fe59335",
+      "name": "Integrase_Zn",
+      "description": "Integrase Zinc binding domain",
+      "length": 38,
+      "nseq": 11,
+      "ga": 22.6,
+      "license": "Pfam data are freely available (CC0 1.0 per InterPro/Pfam release notes)",
+      "provenance": {
+        "source": "InterPro/Pfam API",
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF02022?annotation=hmm",
+        "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF02022?annotation=alignment:seed",
+        "entry_name": "Integrase_Zn",
+        "description": "Integrase mediates integration of a DNA copy of the viral genome into the host chromosome.  Integrase is composed of three domains.  This domain is the amino-terminal domain zinc binding domain. The central domain is the catalytic domain [pfam:PF00665]. The carboxyl terminal domain is a  DNA binding domain [pfam:PF00552].",
+        "retrieved_utc": "2026-12-24T07:17:50Z",
+        "release": "116"
+      }
+    },
+    {
+      "key": "RVP",
+      "family": "RVP",
+      "accession": "PF00077",
+      "label": "Retroviral aspartyl protease",
+      "hmm_file": "references/pfam/PF00077.hmm",
+      "hmm_sha256": "04bec924176d61876b6e6f27861ac3ba9576a96accbd1e3c97d515298f92e52f",
+      "name": "RVP",
+      "description": "Retroviral aspartyl protease",
+      "length": 101,
+      "nseq": 7,
+      "ga": 20.7,
+      "license": "Pfam data are freely available (CC0 1.0 per InterPro/Pfam release notes)",
+      "provenance": {
+        "source": "InterPro/Pfam API",
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=hmm",
+        "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry_name": "RVP",
+        "description": "Single domain aspartyl proteases from retroviruses, retrotransposons, and badnaviruses (plant dsDNA viruses). These proteases are generally part of a larger polyprotein; usually pol, more rarely gag. Retroviral proteases appear to be homologous to a single domain of the two-domain eukaryotic aspartyl proteases such as pepsins, cathepsins, and renins ([pfam:PF00026]).",
+        "retrieved_utc": "2026-12-24T07:17:51Z",
+        "release": "116"
+      }
+    },
+    {
+      "key": "Gag_p24",
+      "family": "Gag_p24",
+      "accession": "PF00607",
+      "label": "Gag capsid p24 N-terminal domain",
+      "hmm_file": "references/pfam/PF00607.hmm",
+      "hmm_sha256": "daacef7a6a1a26abc075bed4a81def389f475151f00168109433d160e61c7b05",
+      "name": "Gag_p24",
+      "description": "gag protein p24 N-terminal domain",
+      "length": 130,
+      "nseq": 40,
+      "ga": 24.0,
+      "license": "Pfam data are freely available (CC0 1.0 per InterPro/Pfam release notes)",
+      "provenance": {
+        "source": "InterPro/Pfam API",
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=hmm",
+        "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry_name": "Gag_p24",
+        "description": "p24 forms inner protein layer of the nucleocapsid. ELISA tests for p24 is the most commonly used method to demonstrate virus replication both in vivo and in vitro.",
+        "retrieved_utc": "2026-12-24T07:17:51Z",
+        "release": "116"
+      }
+    }
+  ],
+  "proteins": [
+    {
+      "id": "RVT_1_Q9YGS2_TAKRU",
+      "family": "RVT_1",
+      "accession": "Q9YGS2_TAKRU",
+      "description": "Reverse transcriptase (RVT_1) seed representative (Q9YGS2_TAKRU/573-830)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "LLKKPSLDPDVLANYRPISNLPFISKVLEKVVVTQLLEHLQRNSLFEMFQSGFRAHHSTETALLKVTNDLLIASDHGLVSMLVLLDLSAAFDTVDHSILLQRLEHVIGIKGTALDWFRSYLSDRYQFAHVHGVPSSYSRVSHGVPQGSVLGPILFTLYMLPLGNIIRQHGINFHCYADDTQLYLSMKPEETEKLVKLQTCLKDIKSWMSSNFLLLNPGKTEVMVFGPEPLRDRLDHMITLDGISLTSSLSVRNLGVTF",
+      "domain_start": 573,
+      "domain_end": 830,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "Q9YGS2_TAKRU/573-830",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 258,
+      "sequence_sha256": "5e29d197318c04db1b2f1699f8665187a9f3f0a9d281421ecb5dd0d2d1e7ffd7"
+    },
+    {
+      "id": "RVT_1_O44316_DROMR",
+      "family": "RVT_1",
+      "accession": "O44316_DROMR",
+      "description": "Reverse transcriptase (RVT_1) seed representative (O44316_DROMR/394-650)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "IPKTVRANRPQDFRPISVPSIVVRQLNAILASRLTAAVSWDPRQRGFLPTDGCADNATIVDLVLRDHHKRYASCYIATLDVSKAFDSVAHDAVFNTVTAYGAPKSFVDYVRRWYSGGGTYFNGGDWRSEEFVPARGVKQGDPLSPVLFNLIIDRLLRSLPKDIGVHVGNAKVNACAFADDLMLFASTPKGLQELLNTTVKFLSSVGLTLNADKCFTISIKGQPKQKVTVVEQRTFCIGRARVQLKRSEEWKYLGIHF",
+      "domain_start": 394,
+      "domain_end": 650,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "O44316_DROMR/394-650",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 257,
+      "sequence_sha256": "914f50b281a83c452e292d5c4156d6796b14071eb45519807de93f64b8e6b9bb"
+    },
+    {
+      "id": "RVT_1_O62658_CANLF",
+      "family": "RVT_1",
+      "accession": "O62658_CANLF",
+      "description": "Reverse transcriptase (RVT_1) seed representative (O62658_CANLF/517-773)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "IPKPDKDPTKKENYRPISLMNMDAKILNKILANRIQQYIKKIIHHDQVGFIPGTQGWFNTRKTINVIHHISKRKTKNHMILSLDAEKAFDKIQHPFLIKTLQSVGIEGTFLDILKAIYEKPTANIILNGEALGAFPLRSGTRQGCPLSPLLFNIVVEVLASAIRQQKDFRGIQFGKEEVKLSLFADEMILYIENPKVSTPRLLQLMQHCGSVAGYIINAQKSVAFLYTNNETEEREIKESIPFTIAPKSIRYLGINL",
+      "domain_start": 517,
+      "domain_end": 773,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "O62658_CANLF/517-773",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 257,
+      "sequence_sha256": "b571115479df7c2a7c08b4b50b78dab14b1297e2461e0a0f3c211070bf256957"
+    },
+    {
+      "id": "RVT_1_Q01379_NEUCS",
+      "family": "RVT_1",
+      "accession": "Q01379_NEUCS",
+      "description": "Reverse transcriptase (RVT_1) seed representative (Q01379_NEUCS/505-761)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "LKKPGKSAAQQKLAGAWRPISLLSNVGKILEALVAKRLTQAAEEFNLLPEGQMGNRAGRSTEFAVRVVTDAVHTAWKLGAVTSLMLLDLKGAFDRVNHRWLLHTLWEMQLPTWIIRWVASFVAGRRGSLFFDDETSRPYAITAGVPQGSPLSPILFILFITPLYRKLATIPNTITVGFADDTNVVAVARTTEENCRTLQAAWEVCSEWAGARGMEFEATKTELMHFTRTRAPRTETLQLGDTVLQPTESTRFLGVWL",
+      "domain_start": 505,
+      "domain_end": 761,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "Q01379_NEUCS/505-761",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 257,
+      "sequence_sha256": "a9b4c885d695af43533bb126d21c854ab16756dc0e0cbf6db2787ad537ed8ffe"
+    },
+    {
+      "id": "RVT_1_RTJK_DROME",
+      "family": "RVT_1",
+      "accession": "RTJK_DROME",
+      "description": "Reverse transcriptase (RVT_1) seed representative (RTJK_DROME/502-757)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "IHKTGKTPTDVDSYRPTSLLPSLGKIMERLILNRLLTCKDVTKAIPKFQFGFRLQHGTPEQLHRVVNFALEAMENKEYAVGAFLDIQQAFDRVWHPGLLYKAKRLFPPQLYLVVKSFLEERTFHVSVDGYKSSIKPIAAGVPQGSVLGPTLYSVFASDMPTHTPVTEVDEEDVLIATYADDTAVLTKSKSILAATSGLQEYLDAFQQWAENWNVRINAEKCANVTFANRTGSCPGVSLNGRLIRHHQAYKYLGITL",
+      "domain_start": 502,
+      "domain_end": 757,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "RTJK_DROME/502-757",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 256,
+      "sequence_sha256": "d0810d34fa6540267c0a7bd6d3967dc1e81faa09a5b907f9a130bba897d8f6b9"
+    },
+    {
+      "id": "RVT_1_O01419_BOMMO",
+      "family": "RVT_1",
+      "accession": "O01419_BOMMO",
+      "description": "Reverse transcriptase (RVT_1) seed representative (O01419_BOMMO/502-756)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "IPKEGRPRDQPSGYRPIVVLSEAGKLLERVVAGRLVRHLENVGPNLADSQYGFRRGRSTLDAVQRVRDLSDQACSRGGVLLAVSIDISNAFNTVPWSTILESLRFHRVPTGLRNLIEDYLAGRAVVFPERRGWGHKAVSCGVPQGSVLGPLLWDVGFDWVLRGANLRGVQVICYADDTLVTARGDDYRSASILAAAAVATVVARIRKLGLEVALHKSEAVCFHPARKGPPPGASITIGGTAIAVRSQLKYLGLVL",
+      "domain_start": 502,
+      "domain_end": 756,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "O01419_BOMMO/502-756",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 255,
+      "sequence_sha256": "852de5209a203b96107670b9f34764f98374d39e116fbfa0e5cd38bee4a18ad1"
+    },
+    {
+      "id": "RVT_1_O96546_LYMDI",
+      "family": "RVT_1",
+      "accession": "O96546_LYMDI",
+      "description": "Reverse transcriptase (RVT_1) seed representative (O96546_LYMDI/526-780)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "IHKPGKRRTEPSSYRPISLLRGLGKIYERIVLSRLRTFAEANNLVPDAQFGFRAKHSCVQQVHRLVEYTSSQFIMNRYTGVLFLDVAKAFDKVWHEGLIYKLYLLKIPHYLIHIIHDYLSHRSFRYRVEGTLSTSHPIKAGVPQGSVLSPFLFTLYTSDMPKFNRVHKALYADDTALFCAGRSPTTVARTLQTAVTALANWFRNWRLEINPEKSQAVMFTRRTARSYSIDSIPPLKIFNKPVTWTRQAKYLGVTL",
+      "domain_start": 526,
+      "domain_end": 780,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "O96546_LYMDI/526-780",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 255,
+      "sequence_sha256": "089dd31b7f5f1f64f76928a705d630bae567b80ae5fb36dc6b4745f2061f4778"
+    },
+    {
+      "id": "RVT_1_O93520_ORYLA",
+      "family": "RVT_1",
+      "accession": "O93520_ORYLA",
+      "description": "Reverse transcriptase (RVT_1) seed representative (O93520_ORYLA/518-771)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "IPKEGKDRLDCANYRPVSVLNIDYKLFTSIISRRLETILPMLMHKDQTGFIKQRQTQDSIRKVLNIIHQVVQQKQETLVISLDAEKAFDSVRWTFLYKVLGKFGFCKSIIETISGLYNKPTARIKINGDLTETITLERGTRQGCNMSALLFALYIEPLGQWIRQRADIKGVKVSGKEQKLSLFADDLLLTISQPTKTLPIIMDSLKDFGTLSGYKINVNKIQVLTLNYSPPQNIKDEYKWEWQADSIKYLGIAL",
+      "domain_start": 518,
+      "domain_end": 771,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "O93520_ORYLA/518-771",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 254,
+      "sequence_sha256": "a35cad3d483c4e9d27ff6ac8e2e9603b212e84b5ddde4fb15c9c777efdf4c4f5"
+    },
+    {
+      "id": "RVT_1_YTX2_XENLA",
+      "family": "RVT_1",
+      "accession": "YTX2_XENLA",
+      "description": "Reverse transcriptase (RVT_1) seed representative (YTX2_XENLA/513-765)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "LPKKGDLRLIKNWRPVSLLSTDYKIVAKAISLRLKSVLAEVIHPDQSYTVPGRTIFDNVFLIRDLLHFARRTGLSLAFLSLDQEKAFDRVDHQYLIGTLQAYSFGPQFVGYLKTMYASAECLVKINWSLTAPLAFGRGVRQGCPLSGQLYSLAIEPFLCLLRKRLTGLVLKEPDMRVVLSAYADDVILVAQDLVDLERAQECQEVYAAASSARINWSKSSGLLEGSLKVDFLPPAFRDISWESKIIKYLGVYL",
+      "domain_start": 513,
+      "domain_end": 765,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "YTX2_XENLA/513-765",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 253,
+      "sequence_sha256": "6bfab4a72a1de94e23becffeb1a5f69cdaf956e83f94c68dab57528bb2ca81ad"
+    },
+    {
+      "id": "RVT_1_Q07995_CHITU",
+      "family": "RVT_1",
+      "accession": "Q07995_CHITU",
+      "description": "Reverse transcriptase (RVT_1) seed representative (Q07995_CHITU/509-760)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "IPKHGKPASELSSYRPISLLSSISKILERVLLNRINDHLEDNNIIPNQQCGFRTGRSTSHQLIKVIKSAKENLNNKKSTGMIFLDVEKAFDRVWHPGLLYKMLKLRFPLPLIKTVRSFLSERSFAVFIKGQFSEIKVIKFGVPQGAVLSPTLYNIFTYDVVRETTNNIGLFADDTALYHSAENSADIVTHLQHTGRKVQQYMNKWKINLNKQKTQALFITNRHSRQLPGNNIKFLNENIKWETEAKYLGMVI",
+      "domain_start": 509,
+      "domain_end": 760,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "Q07995_CHITU/509-760",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 252,
+      "sequence_sha256": "2d875e2cb6ffc06fa5344dea42909631c57f80c3acbdb2887bd0ec80d8cef8d9"
+    },
+    {
+      "id": "RVT_1_Q93139_BOMMO",
+      "family": "RVT_1",
+      "accession": "Q93139_BOMMO",
+      "description": "Reverse transcriptase (RVT_1) seed representative (Q93139_BOMMO/469-719)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "LRKSGKDSYTEPKSHRPIGLLPVLGKLYEKMLVARLKYHLLPRMSTRQFGFMPQRSTEDSLYTLMQHVKEKLKEKRIITIVSLDIEGAFDSAWWPALEVRLAEEKCPEYLRRVISSYLSDRRVSVRYAGAEYERATSKGCVQGSIGGPILWNLLLDPLIHQLQARGEYIQAFADDVVLVFDGDSALQIERQANTSLEHVQAWGVRNKLKFAPHKTCAMTITRRLKYDTPRLNMGGTEIATYKELRILGLTI",
+      "domain_start": 469,
+      "domain_end": 719,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "Q93139_BOMMO/469-719",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 251,
+      "sequence_sha256": "cc42245a3fe4369b0fc9e5f3b9951cda9180c2ccf6cb246a308c2931860ca8a9"
+    },
+    {
+      "id": "RVT_1_Q26816_9TRYP",
+      "family": "RVT_1",
+      "accession": "Q26816_9TRYP",
+      "description": "Reverse transcriptase (RVT_1) seed representative (Q26816_9TRYP/545-793)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00078",
+      "sequence": "ILKAGKKAEDLDSYRPVTLTSCLCKVMERIIAARLRDTVESQLTPQQSAFRPGCSTLEQLLHVRAALCRPTHQSRTGAVFVDYKAFDTVDHDKIAREMHRMKVSPHIVKWCVSFLSNRTGRVRFKEKLSRSRTFERGVPQGIVLGPIMFIIVMNSLSQRLAEVPLLQHGFFADDLTLFSRHTERNVINHTLQCGLNVVLQWSKEYFMSVNVAKTKGTLCGCIERHPLTLQLDGERIGADRTPKLLGVTF",
+      "domain_start": 545,
+      "domain_end": 793,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+        "entry": "PF00078",
+        "seed_name": "Q26816_9TRYP/545-793",
+        "retrieved_utc": "2026-12-24T07:17:49Z"
+      },
+      "length": 249,
+      "sequence_sha256": "550a76213a9f197a515d86a4a57e285d7958386ed2325e9115e7a6fa7ff6a833"
+    },
+    {
+      "id": "RVT_2_B5RTA2_DEBHA",
+      "family": "RVT_2",
+      "accession": "B5RTA2_DEBHA",
+      "description": "Reverse transcriptase (RVT_2) seed representative (B5RTA2_DEBHA/1169-1415)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF07727",
+      "sequence": "YEVYTVVKNPKNVKPIPTTWVHTHKINDLKEVQYKSRCVVQGFRQIANEHYDTSKVSSPVIELSIIRLLTAIAVEYEWPIHHLDISSAYLHADIDYEKSIFVKPPPGSNIDSGKCWQLNKSVYGMKQAGYMWYQCITKVLMDLNFEPDTAISGMFCKYFGENKKLIVALYVDDMFLTSSNITILNDFKLELAKHFDLKYFADISEFLGIEFIQIAGGYRLSQHNFLNSVIKKFNLTNNYGKYIPIIK",
+      "domain_start": 1169,
+      "domain_end": 1415,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+        "entry": "PF07727",
+        "seed_name": "B5RTA2_DEBHA/1169-1415",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 247,
+      "sequence_sha256": "15120e4703f22150cd565c9df35738289925d8c9262536574eab15a211b1a16c"
+    },
+    {
+      "id": "RVT_2_Q2R072_ORYSJ",
+      "family": "RVT_2",
+      "accession": "Q2R072_ORYSJ",
+      "description": "Reverse transcriptase (RVT_2) seed representative (Q2R072_ORYSJ/915-1159)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF07727",
+      "sequence": "NKTWRLVDLPSGHRPIGLKWVYKLKKDAQGVVVKHKARLVAKGYVQRAGIDFDEVFAPVARLDSVRLLLALAAQEGWMVHHMDVKSAFLNGELIEEVYVVQPPGFEIDGQENKVYRLDKALYGLRQAPRAWNTKLDCTLKKLGFKQSPLEHGLYARGDGSGRLLVGVYVDDLVIVGGDSGMIKGFKEQMKAEFKMSDLGPLSFYLGIEVHQEAGIITLKQAAYASRIVEKAGLTGCNPCATPMEP",
+      "domain_start": 915,
+      "domain_end": 1159,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+        "entry": "PF07727",
+        "seed_name": "Q2R072_ORYSJ/915-1159",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 245,
+      "sequence_sha256": "e806433df38cfe9d4b156f7a7835bcbabdefc41c735ebe7d1b94060ef4023f6d"
+    },
+    {
+      "id": "RVT_2_B5RTR8_DEBHA",
+      "family": "RVT_2",
+      "accession": "B5RTR8_DEBHA",
+      "description": "Reverse transcriptase (RVT_2) seed representative (B5RTR8_DEBHA/1021-1256)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF07727",
+      "sequence": "NNTWDLVSLPKDRKAIGNRWVFTKKDDGRYKARLVAQGFSQVPGEDYLDTFSPVIRYESVKLLLAFSAVDNRVVHQMDVDTAFLNGTVEETLYMKQPVGFINENEPEKVCKLNKSLYGLKQAPICWNTTISDFLAEHRFNRIDTELGIYVRGNIIIGLYVDDILISGKDMKEIEDVKKMLASKFKMKDLGVAKKFLGINIAQDTNGIKICLYDYIGKVLQDFEMTDANTVTTPTLA",
+      "domain_start": 1021,
+      "domain_end": 1256,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+        "entry": "PF07727",
+        "seed_name": "B5RTR8_DEBHA/1021-1256",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 236,
+      "sequence_sha256": "33f9c499f2b93d5a1f7fbf294b1d4e5bd87180b27d03773b2fa6a88d00737a7d"
+    },
+    {
+      "id": "RNase_H_Q57XA9_TRYB2",
+      "family": "RNase_H",
+      "accession": "Q57XA9_TRYB2",
+      "description": "Ribonuclease H seed representative (Q57XA9_TRYB2/119-297)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "REAVVVYVDGACRNNGSRSRERRPRAGFGGFYGDGDSRNFKFPLPAHEPQTNQRAELSALIHVLRVALDSHPCYNLCVYSDSKYTVMGVNSYLHRWERNGFKTAGGGDVANIDLWSQLTKLRNRHLSRCAERFTMEFRFKASLAAIAARAVALQLKHVPGHAGVYGNEMADRLAVEACE",
+      "domain_start": 119,
+      "domain_end": 297,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "Q57XA9_TRYB2/119-297",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 179,
+      "sequence_sha256": "7e100045d886d402e53ff18b10507c07fac1659dc8525270aa2daa34b5893ccd"
+    },
+    {
+      "id": "RNase_H_RNH1_YEAST",
+      "family": "RNase_H",
+      "accession": "RNH1_YEAST",
+      "description": "Ribonuclease H seed representative (RNH1_YEAST/185-346)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "NKSMNVYCDGSSFGNGTSSSRAGYGAYFEGAPEENISEPLLSGAQTNNRAEIEAVSEALKKIWEKLTNEKEKVNYQIKTDSEYVTKLLNDRYMTYDNKKLEGLPNSDLIVPLVQRFVKVKKYYELNKECFKNNGKFQIEWVKGHDGDPGNEMADFLAKKGAS",
+      "domain_start": 185,
+      "domain_end": 346,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH1_YEAST/185-346",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 162,
+      "sequence_sha256": "19a9fe8a648c6ecd8e53b507ca7c98ce3902b515716a35f8b78a63eb22a8b0af"
+    },
+    {
+      "id": "RNase_H_POL_WDSV",
+      "family": "RNase_H",
+      "accession": "POL_WDSV",
+      "description": "Ribonuclease H seed representative (POL_WDSV/1223-1368)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "DPDMTLFSDGSYTTGRGGAAVVMHRPVTDDFIIIHQQPGGASAQTAELLALAAACHLATDKTVNIYTDSRYAYGVVHDFGHLWMHRGFVTSAGTPIKNHKEIEYLLKQIMKPKQVSVIKIEAHTKGVSMEVRGNAAADEAAKNAVF",
+      "domain_start": 1223,
+      "domain_end": 1368,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "POL_WDSV/1223-1368",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 146,
+      "sequence_sha256": "bc485848ca02e0b4a99c0e410c8016d27c6b00fc2962b903288890d123eb3793"
+    },
+    {
+      "id": "RNase_H_RNH1_MOUSE",
+      "family": "RNase_H",
+      "accession": "RNH1_MOUSE",
+      "description": "Ribonuclease H seed representative (RNH1_MOUSE/136-281)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "GESVIVYTDGCCSSNGRKRARAGIGVYWGPGHPLNVGIRLPGRQTNQRAEIHAACKAIMQAKAQNISKLVLYTDSMFTINGITNWVQGWKKNGWRTSTGKDVINKEDFMELDELTQGMDIQWMHIPGHSGFVGNEEADRLAREGAK",
+      "domain_start": 136,
+      "domain_end": 281,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH1_MOUSE/136-281",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 146,
+      "sequence_sha256": "ccb9cc54014c7f50a82e58288c359c54ad3cfac06d121a28b3cb6ea949baaf80"
+    },
+    {
+      "id": "RNase_H_A1Z769_DROME",
+      "family": "RNase_H",
+      "accession": "A1Z769_DROME",
+      "description": "Ribonuclease H seed representative (A1Z769_DROME/181-325)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "YVIVYTDGSCIGNGRAGACAGYGVYFGKNHQLNAAKPVEGRVTNNVGEIQAAIHAIKTALDLGIQKLCISTDSQFLINSITLWVAGWKKRDWKLKNNQPVKNVVDFKELDKLLQENNITVKWNYVEAHKGIEGNEMADKLARQGS",
+      "domain_start": 181,
+      "domain_end": 325,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "A1Z769_DROME/181-325",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 145,
+      "sequence_sha256": "9310b8c135c8186213b182d74fea136b6d7e8ea23f0ac87f92b2cd85bbb58e16"
+    },
+    {
+      "id": "RNase_H_POL_XMRV6",
+      "family": "RNase_H",
+      "accession": "POL_XMRV6",
+      "description": "Ribonuclease H seed representative (POL_XMRV6/1175-1317)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "DYTWYTDGSSFLQEGQRRAGAAVTTETEVIWARALPAGTSAQRAELIALTQALKMAEGKKLNVYTDSRYAFATAHVHGEIYRRRGLLTSEGREIKNKNEILALLKALFLPKRLSIIHCPGHQKGNSAEARGNRMADQAAREAA",
+      "domain_start": 1175,
+      "domain_end": 1317,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "POL_XMRV6/1175-1317",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 143,
+      "sequence_sha256": "159fe0a6ef26aa5f21fd37cecc0e9094cd0e9e2e3febc2013d6c97311a912e43"
+    },
+    {
+      "id": "RNase_H_RNH1_SCHPO",
+      "family": "RNase_H",
+      "accession": "RNH1_SCHPO",
+      "description": "Ribonuclease H seed representative (RNH1_SCHPO/122-263)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "DRQVVYADGSSLRNGKKGAVAGCGVFFGNDDPRNISVPLAGEEQTNNRAELQAIILALENTSGDLTIRSDSNYSIKSLTTWLPKWKKNDFKTSNSQPVKNLDLINRASDLMSDRNVSLEYVKGHSTDYGNQQADMLARRGAS",
+      "domain_start": 122,
+      "domain_end": 263,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH1_SCHPO/122-263",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 142,
+      "sequence_sha256": "6608b0c9c446f70479099eda13030c74d0bf63ca58f23c72d4d40d329109244a"
+    },
+    {
+      "id": "RNase_H_RNH_SYNY3",
+      "family": "RNase_H",
+      "accession": "RNH_SYNY3",
+      "description": "Ribonuclease H seed representative (RNH_SYNY3/5-146)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "PNSVTLYTDGACSMNPGPGGYGAVILYGDGRREELSAGYKMTTNNRMEIMGAIAALSHLQEPSQVLLYTDSRYMVDAMSKGWAKKWKANGWQRNAKEKAKNPDLWETMLTLCEKHQVTFQWVKAHAGNKENERCDRLAVAAY",
+      "domain_start": 5,
+      "domain_end": 146,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH_SYNY3/5-146",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 142,
+      "sequence_sha256": "3ae1aa152721e86e02d19e6d5c1171ce3f6041bbdec6998f34753b485c4c93ad"
+    },
+    {
+      "id": "RNase_H_RNH_THET8",
+      "family": "RNase_H",
+      "accession": "RNH_THET8",
+      "description": "Ribonuclease H seed representative (RNH_THET8/6-147)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "RKRVALFTDGACLGNPGPGGWAALLRFHAHEKLLSGGEACTTNNRMELKAAIEGLKALKEPCEVDLYTDSHYLKKAFTEGWLEGWRKRGWRTAEGKPVKNRDLWEALLLAMAPHRVRFHFVKGHTGHPENERVDREARRQAQ",
+      "domain_start": 6,
+      "domain_end": 147,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH_THET8/6-147",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 142,
+      "sequence_sha256": "6878fe4d932708e59fcff0c7c78ab47b9ce9c2d3ea5b46c1dbdecc1ed4201aaf"
+    },
+    {
+      "id": "RNase_H_RNH_HAEIN",
+      "family": "RNase_H",
+      "accession": "RNH_HAEIN",
+      "description": "Ribonuclease H seed representative (RNH_HAEIN/2-142)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "PKQIEIFTDGSCLGNPGAGGIGAVLRYKQHEKTLSKGYFQTTNNRMELRAVIEALNTLKEPCLITLYSDSQYMKNGITKWIFNWKKNNWKASSGKPVKNQDLWIALDESIQRHKINWQWVKGHAGHRENEICDELAKKGAE",
+      "domain_start": 2,
+      "domain_end": 142,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH_HAEIN/2-142",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 141,
+      "sequence_sha256": "e1247a791b059cacf785e14b4c3add6af06b3ec220794b3532af345387b91938"
+    },
+    {
+      "id": "RNase_H_RNH_RICPR",
+      "family": "RNase_H",
+      "accession": "RNH_RICPR",
+      "description": "Ribonuclease H seed representative (RNH_RICPR/2-142)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "DSKVVIYTDGACSGNPGPGGWGALLHFNDTSKKIFGYELVTTNNRMEMTAALEALRILKKSSVVEIYTDSKYLQHGITVWIHNWIKNNWCKSNNAPVKNADLWQKLYSELSKHTIMWKWVKGHASNSGNIAADKLAVQGRE",
+      "domain_start": 2,
+      "domain_end": 142,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH_RICPR/2-142",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 141,
+      "sequence_sha256": "f45230cfec8e34638c7153aeb3aee45a0e13798584f12fd292d1ed3ae82baf97"
+    },
+    {
+      "id": "RNase_H_RNH_ZYMMO",
+      "family": "RNase_H",
+      "accession": "RNH_ZYMMO",
+      "description": "Ribonuclease H seed representative (RNH_ZYMMO/8-148)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00075",
+      "sequence": "DKIVMIATDGACKGNPGFGGWGALLRYQGHEKAISGSENPTTNNRMELQAVIEALSCLKKPCQIELSTDSKYVMDGLTRWIHGWQKNGWLTAAKKPVKNADLWKQLLALTRQHDIAWKWVKGHAGHPDNERADQLASDAAI",
+      "domain_start": 8,
+      "domain_end": 148,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+        "entry": "PF00075",
+        "seed_name": "RNH_ZYMMO/8-148",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 141,
+      "sequence_sha256": "d3902c6638f74906146a6e1aa82b93f29d26000687177e9edbff2b5188ede221"
+    },
+    {
+      "id": "rve_B7JB79_ACIF2",
+      "family": "rve",
+      "accession": "B7JB79_ACIF2",
+      "description": "Integrase core domain seed representative (B7JB79_ACIF2/271-473)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "GSSTAETVGPASRYQIDATIADVYLVSRYDRTKIVGRPVLYIVIDVFSRMITGVYVGFEGPSWVGAMMALSNTATEKVEYCRQFGVEIGAADWPCQALPDALLGDRGEIAGSAIETLINNFQVRVENAAPYRADWKGIVEQRFRLIPARFKAYVAGYVAPDFQERGARDYRLDATLDIDQFTRIVLYCILYYNNQHLLRDYEK",
+      "domain_start": 271,
+      "domain_end": 473,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "B7JB79_ACIF2/271-473",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 203,
+      "sequence_sha256": "4038b126aaf1ee442a8291aab500cf83cd87b2a433137c9c9089c1537725d2f1"
+    },
+    {
+      "id": "rve_Q4JUC9_CORJK",
+      "family": "rve",
+      "accession": "Q4JUC9_CORJK",
+      "description": "Integrase core domain seed representative (Q4JUC9_CORJK/125-315)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "PLRRYEHPHPGSLIHVDVTKFGNIPDGGGHRYVGRQQGARNKLATPGLPRGKDHKPRTGTAFVHTVIDDHSRVAYAEIWSDEQASTAVGVLERAVAWFAERGVTVERVLSDNGSAYRSHAWRDFCARLGIRHKRTRPYRPQTNGKIERFHRTLGDGWAYARFYGSEAERRLALPGWLHFYNHHRHHSAIGG",
+      "domain_start": 125,
+      "domain_end": 315,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "Q4JUC9_CORJK/125-315",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 191,
+      "sequence_sha256": "693507daf54e5579c9ab8047930faaf0a388663313ed8cef043149385f3ca5a6"
+    },
+    {
+      "id": "rve_O86758_STRCO",
+      "family": "rve",
+      "accession": "O86758_STRCO",
+      "description": "Integrase core domain seed representative (O86758_STRCO/125-303)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "PVRRYERARPGELVHIDVKKLGRIPDGGGHKTLGRAEGHRSRTNGAGWAYLHTALDDHSRIAYTEDLPDETAPTCAAFLVRATAYFASLGIRIERVLTDNAWAYSKNTWRNTCRDLDISPRWTRPWRPQTNGKVERFHRTLLDEWAYQKPYTSDHERREAFTHWLHWYNYHRPHTGIGG",
+      "domain_start": 125,
+      "domain_end": 303,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "O86758_STRCO/125-303",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 179,
+      "sequence_sha256": "683b4a1dad771a59b16cf2fc14106a6df187e10732ef117c88457d92e7b8dd9b"
+    },
+    {
+      "id": "rve_Q7ARN5_YERPE",
+      "family": "rve",
+      "accession": "Q7ARN5_YERPE",
+      "description": "Integrase core domain seed representative (Q7ARN5_YERPE/111-286)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "EPAVRFETEPGRQMQVDWGTMRNGRSPLHVFVAVLGYSRMLYIEFTDNMRYDTLETCHRNAFRFFGGVPREVLYDNMKTVVLQRDAYQTGQHRFHPSLWQFGKEMGFSPRLCRPFRAQTKGKVERMVQYTRNSFYIPLMTRLRPMGITVDVETANRHGLRWLHDVANQRKHETIQA",
+      "domain_start": 111,
+      "domain_end": 286,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "Q7ARN5_YERPE/111-286",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 176,
+      "sequence_sha256": "65fdc2f0b09b5fb856b775fc9c5fe6e5e929543fa2df096b87fd41fa8654aa87"
+    },
+    {
+      "id": "rve_INTG_SPV1C",
+      "family": "rve",
+      "accession": "INTG_SPV1C",
+      "description": "Integrase core domain seed representative (INTG_SPV1C/174-348)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "KQHSRYEVKEIGLLQMDAKYFVPSKFSVDKKYYVYDFIDEKTRLALGYVYDKLSTDNAIDAVKKAISDFKNIFGIIITRIRTDNGSEFINNYRNNQKISVKKTNFTQFLTDKNILHQTTPVRSPQSNGKIERFHQNYTKLFVFEEKILNAVSLQNKLNDYYYFYNFERVHKSLNF",
+      "domain_start": 174,
+      "domain_end": 348,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "INTG_SPV1C/174-348",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 175,
+      "sequence_sha256": "b5b0ca2c91255528c0f10a8eef968bf8fd5f57837f5adaaee1f44f855fc39f12"
+    },
+    {
+      "id": "rve_A4VHC8_STUS1",
+      "family": "rve",
+      "accession": "A4VHC8_STUS1",
+      "description": "Integrase core domain seed representative (A4VHC8_STUS1/126-296)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "RQEHRVGEKLFVDYAGQTVPVIDRHSGEIRRAQVFVAVLGASSYTFAEATWSQQLPDWLGSHTRCFAFLGGVPEIVVPDNLRSAVSKAHRYEPDINPSYRDLAEHYGVAVVPARARKPRDKAKAEVGVQVVERWILAALRNRQFFSLDELNSAISVLLERLNRRPFRKLPG",
+      "domain_start": 126,
+      "domain_end": 296,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "A4VHC8_STUS1/126-296",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 171,
+      "sequence_sha256": "243577805da01f63f61aab38451dfa084265327b8ff4da9482fbe92f8a80ccb7"
+    },
+    {
+      "id": "rve_YD11B_YEAST",
+      "family": "rve",
+      "accession": "YD11B_YEAST",
+      "description": "Integrase core domain seed representative (YD11B_YEAST/655-824)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "RLKYQNSYEPFQYLHTDIFGPVHNLPNSAPSYFISFTDETTKFRWVYPLHDRREDSILDVFTTILAFIKNQFQASVLVIQMDRGSEYTNRTLHKFLEKNGITPCYTTTADSRAHGVAERLNRTLLDDCRTQLQCSGLPNHLWFSAIEFSTIVRNSLASPKSKKSARQHAG",
+      "domain_start": 655,
+      "domain_end": 824,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "YD11B_YEAST/655-824",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 170,
+      "sequence_sha256": "3ec32c82e945715ca5db63492975633c59b705692607a3ad6e2e9349e8750936"
+    },
+    {
+      "id": "rve_YJ41B_YEAST",
+      "family": "rve",
+      "accession": "YJ41B_YEAST",
+      "description": "Integrase core domain seed representative (YJ41B_YEAST/615-784)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "MNNHSTDHEPGSSWCMDIFGPVSSSNADTKRYMLIMVDNNTRYCMTSTHFNKNAETILAQVRKNIQYVETQFDRKVREINSDRGTEFTNDQIEEYFISKGIHHILTSTQDHAANGRAERYIRTIITDATTLLRQSNLRVKFWEYAVTSATNIRNYLEHKSTGKLPLKAIS",
+      "domain_start": 615,
+      "domain_end": 784,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "YJ41B_YEAST/615-784",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 170,
+      "sequence_sha256": "52558c382a6c904e69765f5aa94004c7f24eb92894540cef275935b472b44e30"
+    },
+    {
+      "id": "rve_I6X5T4_MYCTU",
+      "family": "rve",
+      "accession": "I6X5T4_MYCTU",
+      "description": "Integrase core domain seed representative (I6X5T4_MYCTU/111-278)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "TTYVAGEIAQCDFWFPPIELPVGFGQTRTAKQLPVLTMVCAYSRWLLAMLLPSRCAEDLFAGWWRLIEALGAVPRVLVWDGEGAIGRWRGGRSELTTECQAFRGTLAAKVLICRPADPEAKGLIERAHDYLERSFLPGRVFASPADFNAQLGAWLALVNTRTRRALGC",
+      "domain_start": 111,
+      "domain_end": 278,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "I6X5T4_MYCTU/111-278",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 168,
+      "sequence_sha256": "933c555c85ce2703fc237a23ad0ef80e4c2e901d6fede1aae6d7c678fc0b9dd3"
+    },
+    {
+      "id": "rve_O69924_STRCO",
+      "family": "rve",
+      "accession": "O69924_STRCO",
+      "description": "Integrase core domain seed representative (O69924_STRCO/147-313)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "RFEVVPGAQAQVDWGDEGKILAHVGIPKVYSFHMTLSYSRDPFCCFTTSQDLATFFDCHRKAFAHFGGVPMSVVYDRTKTVVRRHVAPGEAVPLHPEAVAFAGHYDFDIDVLAAYRPQGKGRVERQVGIVRDHVLAGRAFSSVEEMNAAFAAWVPFRRAKVHGTHGE",
+      "domain_start": 147,
+      "domain_end": 313,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "O69924_STRCO/147-313",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 167,
+      "sequence_sha256": "f114c422cb3643b6695aefaf25f1bf0f39bfd94823de0cc715cfd61e6f85f0be"
+    },
+    {
+      "id": "rve_P71639_MYCTU",
+      "family": "rve",
+      "accession": "P71639_MYCTU",
+      "description": "Integrase core domain seed representative (P71639_MYCTU/152-317)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "VFGRFEAEHPNALWTGDVLHGIRIDLRKTYLFAFLDDHSRLVPGYRWGHAEDTVRLAAALRPALASRGVPNAVYVDNGSPYVDAWLLRACAKLGVRLVHSTPGRPQGRGKIERFFRTVREQFLVEITGEPDVVGRHYVADLAELNRLFTAWVETVYHRSVHSETGQ",
+      "domain_start": 152,
+      "domain_end": 317,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "P71639_MYCTU/152-317",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 166,
+      "sequence_sha256": "b927f96a0485243553885ada08d1fe670e96ce991f26faa9f9a217c5fd9be357"
+    },
+    {
+      "id": "rve_Q9RI04_YERPE",
+      "family": "rve",
+      "accession": "Q9RI04_YERPE",
+      "description": "Integrase core domain seed representative (Q9RI04_YERPE/28-193)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00665",
+      "sequence": "RVETQPGYQLQHDWGEVELEVAGQRCKVNFAVNTLGFSRRFHVFAAPKQDAEHTYESLVRAFRYFGGSVKTVLVDNQKAAVLKNNNGKVVFNSGFLLLAEHYDFLPRACRPRRARTKGKVERMVKYLKDNVFVRYRRFDSFTHVNQQLEQWMADVADKRELRQFRQ",
+      "domain_start": 28,
+      "domain_end": 193,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+        "entry": "PF00665",
+        "seed_name": "Q9RI04_YERPE/28-193",
+        "retrieved_utc": "2026-12-24T07:17:50Z"
+      },
+      "length": 166,
+      "sequence_sha256": "30394b7e6bba1589e98680c14e6ac335f7822d32c691616d50a6ef52c8907005"
+    },
+    {
+      "id": "RVP_GAG_ALVA",
+      "family": "RVP",
+      "accession": "GAG_ALVA",
+      "description": "Retroviral aspartyl protease seed representative (GAG_ALVA/584-699)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00077",
+      "sequence": "HKDRPLVRVILTNTGSHPVKQRSVYITALLDSGADITIISEEDWPTDWPVMEAANPQIHGIGGGIPMRKSRDMIEVGVINRDGSLERPLLLFPAVAMVRGSILGRDCLQGLGLRLT",
+      "domain_start": 584,
+      "domain_end": 699,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry": "PF00077",
+        "seed_name": "GAG_ALVA/584-699",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 116,
+      "sequence_sha256": "8aef654bf158b0745c3efa891346d49db6ee5f6e4c913abe8a6e5567c5240cf6"
+    },
+    {
+      "id": "RVP_POL_COYMV",
+      "family": "RVP",
+      "accession": "POL_COYMV",
+      "description": "Retroviral aspartyl protease seed representative (POL_COYMV/1192-1305)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00077",
+      "sequence": "KAEYNGLYNVKVGIKPDNMEPYYINAIVDTGATACLIQISAIPENYYEDAKVTVNFRSVLGIGTSTQMIKAGRILIGEQYFRMPVTYVMNMGLSPGIQMIIGCSFIRSLEGGLR",
+      "domain_start": 1192,
+      "domain_end": 1305,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry": "PF00077",
+        "seed_name": "POL_COYMV/1192-1305",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 114,
+      "sequence_sha256": "be2e5b58d49a52532e5a23bffb1275f7c5fe1f1c3ddbc38472e69defc9d51103"
+    },
+    {
+      "id": "RVP_PRO_HTLV2",
+      "family": "RVP",
+      "accession": "PRO_HTLV2",
+      "description": "Retroviral aspartyl protease seed representative (PRO_HTLV2/452-560)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00077",
+      "sequence": "RQQQQPILGVRISVMGQTPQPTQALLDTGADLTVIPQTLVPGPVKLHDTLILGASGQTNTQFKLLQTPLHIFLPFRRSPVILSSCLLDTHNKWTIIGRDALQQCQGLLY",
+      "domain_start": 452,
+      "domain_end": 560,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry": "PF00077",
+        "seed_name": "PRO_HTLV2/452-560",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 109,
+      "sequence_sha256": "bd8b34937fb49672d3a550ffa105f69673aaaf1e8e9e7dcef2012957661746e2"
+    },
+    {
+      "id": "RVP_VPK19_HUMAN",
+      "family": "RVP",
+      "accession": "VPK19_HUMAN",
+      "description": "Retroviral aspartyl protease seed representative (VPK19_HUMAN/6-105)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00077",
+      "sequence": "SENRPVCKAIIQGKQFEGLVDTGADVSIIALNQWPKNWPKQKAVTGLVGIGTASEVYQSTEILHCLGPDNQESTVQPMITSIPLNLWGRDLLQQWGAEIT",
+      "domain_start": 6,
+      "domain_end": 105,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry": "PF00077",
+        "seed_name": "VPK19_HUMAN/6-105",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 100,
+      "sequence_sha256": "f6a4edcaa849b2515430073dc416e6055a568ccb12de7968163dcf4dbca9344e"
+    },
+    {
+      "id": "RVP_PRO_MMTVC",
+      "family": "RVP",
+      "accession": "PRO_MMTVC",
+      "description": "Retroviral aspartyl protease seed representative (PRO_MMTVC/752-849)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00077",
+      "sequence": "DSRPMLHISLNGRRFLGLLDTGADKTCIAGRDWPANWPIHQTESSLQGLGMACGVARSSQPLRWQHEDKSGIIHPFVIPTLPFTLWGRDIMKEIKVRL",
+      "domain_start": 752,
+      "domain_end": 849,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry": "PF00077",
+        "seed_name": "PRO_MMTVC/752-849",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 98,
+      "sequence_sha256": "64b53e3c86d3f763fbde85ef1b773ac03802865b363339d6b09fe68882391abe"
+    },
+    {
+      "id": "RVP_POL_HV1H2",
+      "family": "RVP",
+      "accession": "POL_HV1H2",
+      "description": "Retroviral aspartyl protease seed representative (POL_HV1H2/493-586)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00077",
+      "sequence": "LWQRPLVTIKIGGQLKEALLDTGADDTVLEEMSLPGRWKPKMIGGIGGFIKVRQYDQILIEICGHKAIGTVLVGPTPVNIIGRNLLTQIGCTLN",
+      "domain_start": 493,
+      "domain_end": 586,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry": "PF00077",
+        "seed_name": "POL_HV1H2/493-586",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 94,
+      "sequence_sha256": "ed39e66e3460b6371c5b6b9b5126b08291cf90c23d9e969502e980d332d9aea8"
+    },
+    {
+      "id": "RVP_POL_XMRV6",
+      "family": "RVP",
+      "accession": "POL_XMRV6",
+      "description": "Retroviral aspartyl protease seed representative (POL_XMRV6/546-638)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00077",
+      "sequence": "PEPRITLKVGGQPVTFLVDTGAQHSVLTQNPGPLSDKSAWVQGATGGKRYRWTTDRKVHLATGKVTHSFLHVPDCPYPLLGRDLLTKLKAQIH",
+      "domain_start": 546,
+      "domain_end": 638,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+        "entry": "PF00077",
+        "seed_name": "POL_XMRV6/546-638",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 93,
+      "sequence_sha256": "0213a344cc0839df6f8e1b7c558bed03e2bc9cfc447b900152802dca4c690117"
+    },
+    {
+      "id": "Gag_p24_A0A3M0L9P3_HIRRU",
+      "family": "Gag_p24",
+      "accession": "A0A3M0L9P3_HIRRU",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0L9P3_HIRRU/98-231)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "EYLPFSYQDKKELCKMQKQFGRSSEIFKGMMKATFNSNEMVPSDIKDLFRCLLTPSEYDLWEGLWKKALKTVLQEIQQTPDAQDSDDNDITHDHLCGEGDLSSANEQIRLLSKSVLDKICNAAEKTFYQIPSPE",
+      "domain_start": 98,
+      "domain_end": 231,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A3M0L9P3_HIRRU/98-231",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 134,
+      "sequence_sha256": "6b8c2a96588771d1cc7c269cc61ced72f0ddd438cc60273096e7ab0c1b1d2b54"
+    },
+    {
+      "id": "Gag_p24_A0A1V4JAM4_PATFA",
+      "family": "Gag_p24",
+      "accession": "A0A1V4JAM4_PATFA",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A1V4JAM4_PATFA/277-407)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "QWSPFDWKKVKQLQSAVMQYSMDNKHVMQLINSFFKGQVLTPTDIRALMELLLPPTGYLLFLDKWQRKVELAVLENVHLPADDPLQLASMDQLLGRRQYADGAAQAALHPRILQQTQVLALAAVKELSNIG",
+      "domain_start": 277,
+      "domain_end": 407,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A1V4JAM4_PATFA/277-407",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 131,
+      "sequence_sha256": "a29b003c2c6bf1b75ccdd66ea013713b812f6d9a9c3a22a7a3c655c59d4d9cc1"
+    },
+    {
+      "id": "Gag_p24_A0A3M0KVQ2_HIRRU",
+      "family": "Gag_p24",
+      "accession": "A0A3M0KVQ2_HIRRU",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0KVQ2_HIRRU/27-157)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "TYSLVNPKDVQAIVKAITDRGINSAMVSTLIDSVFGGDDMLPFDIKQTCRLIFDGAGMIVFKQEWEDNCAKQLALVTGADHPLHGSSLQRLMGTDPTTITPQAQAKGLRAHEVMTTTRAAREAIRSASMVI",
+      "domain_start": 27,
+      "domain_end": 157,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A3M0KVQ2_HIRRU/27-157",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 131,
+      "sequence_sha256": "0f9c37cdd510d9f91cd597a629d27963e8573e998b4af1d557e9ffe8dabe37f5"
+    },
+    {
+      "id": "Gag_p24_A0A493TP09_ANAPP",
+      "family": "Gag_p24",
+      "accession": "A0A493TP09_ANAPP",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A493TP09_ANAPP/152-282)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "PGNAFQWDLIKELRKAVSTHGLRAPFTQSLLEYVMAGQLLVPYDCRQIAALILTPKHKLLWEQTWEAGCRLAALGNMQRQPGDPLRGAGVPQLMGTGPFLDPRLQARLNAAILRQAASLALQAMLKLPGAG",
+      "domain_start": 152,
+      "domain_end": 282,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A493TP09_ANAPP/152-282",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 131,
+      "sequence_sha256": "66b7c48116ec8d90ecef672111b17aec22a3e24ef423a2135cb32077c57da752"
+    },
+    {
+      "id": "Gag_p24_A0A1V4JEW4_PATFA",
+      "family": "Gag_p24",
+      "accession": "A0A1V4JEW4_PATFA",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A1V4JEW4_PATFA/300-429)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "KHVPYSWKVIQDLQKASAQYGPNSPAVMQLIRLLSLEAMTPYDIAHLAQIIFQPVQHELFRNIWQQRAEAQAVVNLQYPETDPRSGNGVDVFLGLGQFSNPQHQAQWPPLVLEQAKAIGFEAIIRTAQLA",
+      "domain_start": 300,
+      "domain_end": 429,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A1V4JEW4_PATFA/300-429",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 130,
+      "sequence_sha256": "cdb1812e806876603ecec461138580b4fa1e7f02e9340fd6ecaa8d350e4fb395"
+    },
+    {
+      "id": "Gag_p24_A0A218UJA7_9PASE",
+      "family": "Gag_p24",
+      "accession": "A0A218UJA7_9PASE",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A218UJA7_9PASE/182-311)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "THQPFSFKVLKEIRDTVAQHGLGSDEVMHMIRLLVTDLLTPSDIRSVAQALFNPVQFDVFEDKWVSLVASAVRKNATRGQQDPRRVVNADMLMGTGNYVDPRGQAGYDPLVLDQCRTLGLAAMIQALEMA",
+      "domain_start": 182,
+      "domain_end": 311,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A218UJA7_9PASE/182-311",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 130,
+      "sequence_sha256": "999f890c6c43a1372c0fff3188b9c0685272ec12874b8181ee1d976644859166"
+    },
+    {
+      "id": "Gag_p24_A0A3M0JBE0_HIRRU",
+      "family": "Gag_p24",
+      "accession": "A0A3M0JBE0_HIRRU",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0JBE0_HIRRU/136-265)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "TYQPLAWQALTELRDVVRKYGLGSAEVMQVLRSFNASLLTPFDIRSLARALFPPVEYDFFENKWTQLAVRAVERNTTLGPGDPRRMVNIDMLMGTGNYTRAEGQAGYEPLVQEQCQQTGMAALVQTLQLA",
+      "domain_start": 136,
+      "domain_end": 265,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A3M0JBE0_HIRRU/136-265",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 130,
+      "sequence_sha256": "1d0cc04f28cd73dc7c9f47a14635bbcac664e8c019e14a0cb126ebf089e71774"
+    },
+    {
+      "id": "Gag_p24_A0A3M0JTL0_HIRRU",
+      "family": "Gag_p24",
+      "accession": "A0A3M0JTL0_HIRRU",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0JTL0_HIRRU/152-281)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "TWTAIPSQDIKELRKAIKDSGICSPYFKQLLKSTLEGHTLTPNDCKTLAGIILTDSQYMLWEFKWRRLLTNVLQMYRQCPDVDLRTLTMSKLTGDPPDDQNDNQVNLPRIALDDIKKMAREAFVPIQPAG",
+      "domain_start": 152,
+      "domain_end": 281,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A3M0JTL0_HIRRU/152-281",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 130,
+      "sequence_sha256": "53d2559ae58c9138f25d74ddcb7b9003749499c17a72ac6f9e0fc8369e604feb"
+    },
+    {
+      "id": "Gag_p24_A0A443S0X1_9ACAR",
+      "family": "Gag_p24",
+      "accession": "A0A443S0X1_9ACAR",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A443S0X1_9ACAR/349-478)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "RYKRLKFKPLKELNSAVKNYGPNAPFTQSMLDSLAEGGYLTPGEWTKVTQAVLSRGQFLSWKADFFDRCQALAQRNQRDPQAPEATWTMDKLTGQGHYLSETRQLRLPTGLLAQVKEAALGAWRMIPSKG",
+      "domain_start": 349,
+      "domain_end": 478,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A443S0X1_9ACAR/349-478",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 130,
+      "sequence_sha256": "c81a518e3050c181f7bf8de1238c8f7f570d832b173d645bcb95b7659bcd3604"
+    },
+    {
+      "id": "Gag_p24_GAG_HV1EL",
+      "family": "Gag_p24",
+      "accession": "GAG_HV1EL",
+      "description": "Gag capsid p24 N-terminal domain seed representative (GAG_HV1EL/143-272)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "VHQAISPRTLNAWVKVIEEKAFSPEVIPMFSALSEGATPQDLNTMLNTVGGHQAAMQMLKETINEEAAEWDRLHPVHAGPIAPGQMREPRGSDIAGTTSTLQEQIAWMTSNPPIPVGEIYKRWIIVGLNK",
+      "domain_start": 143,
+      "domain_end": 272,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "GAG_HV1EL/143-272",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 130,
+      "sequence_sha256": "754460ec018d74538314d18fea3310002019219958aec9e6068954316b4c108c"
+    },
+    {
+      "id": "Gag_p24_A0A0Q3P3Q0_AMAAE",
+      "family": "Gag_p24",
+      "accession": "A0A0Q3P3Q0_AMAAE",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A0Q3P3Q0_AMAAE/70-198)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "QWEAIDWKLLEKARTAVTQYGLHSQLSRQIITYILHSDLPVPHDINQLVSILLTPSQKIIFERNWQKLCDMEQAKPRRQEDPLYGIQSQMLRGSGQWTHVDSQVTFANEVLYLSRDLALQALFSVPDGN",
+      "domain_start": 70,
+      "domain_end": 198,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A0Q3P3Q0_AMAAE/70-198",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 129,
+      "sequence_sha256": "5f4f9f89fb28bd11fa73cacba4b7fb4f5033ce3680f31b4b11bf66a8e8264dc9"
+    },
+    {
+      "id": "Gag_p24_A0A0Q3UT56_AMAAE",
+      "family": "Gag_p24",
+      "accession": "A0A0Q3UT56_AMAAE",
+      "description": "Gag capsid p24 N-terminal domain seed representative (A0A0Q3UT56_AMAAE/276-404)",
+      "source": "Pfam seed alignment (InterPro)",
+      "version": "PF00607",
+      "sequence": "NYEKRDWKTLHQAIRTVREQGHKSETGRALIDWLHASEPNIPIDCAELARLLLTPSQYIIWHKEWERLAILEANRPRTPQDPLFGLTSDMLLGRGQYESAVDQVQFPQHLLDVIGQTALRAYSAVPDAG",
+      "domain_start": 276,
+      "domain_end": 404,
+      "organism": "",
+      "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+      "provenance": {
+        "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+        "entry": "PF00607",
+        "seed_name": "A0A0Q3UT56_AMAAE/276-404",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 129,
+      "sequence_sha256": "7215694739f0743458f5e0a0ac45bc71af1bac3bdfe5aa6f98810ed07f47a805"
+    },
+    {
+      "id": "NCBI_XP_089185451.1",
+      "family": "ERVK_Pol",
+      "accession": "XP_089185451.1",
+      "description": "uncharacterized protein LOC108176921 [Oryctolagus cuniculus]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MAPMGALQPGIPTPVAIPNGYYKIIIDLKDCFFTIPLHPDDRPYFAFSLPRVNFQGPMQRFHWKVLPQGMANSPTLCQKFVAQAVDPVRLHWPHIYILHYMDDILLAAQNKSDLQDCFTALSKAFLALGLQIAPDKVQLQDPFTYLGLKLQQDLVFVPRIQFRLDCLHTLNDFQKLLGDIQWLRPYLKISNNVLLPLNDILRGDPDPSSPRELTPAAGDALNQVAQAISQQFVSQISYTLPLLFVVLATPHTPTGVFWQKSLMPNKKGQPLFWVHLPISSSKVIAVYLSQVASIIIKARFLSRQYFGKDPDVVVVPYTREQTQFLLQTSDDWGIAMSGFMGVIDNHLPDDPVLQFAQSYSFIFPKNTKSNPIPKAVTVFTDGSSNGMAAFMADNRSHVFKTSYQSAQLVELYAILQVFTQFSSQAVNIYTDSAYVAHSIPLLETSPFLKTTSNAMPLFIQIQKLIRERQQPFYLGHIRAHTSLPGSLSEGNAQADAATRLTFPTTVGSVQEAQNSEGNAQTDAATRLTFPTTVGSVQEAQNSEGNAQTDAATRLTFPIIVGSVQEAQNLHRLHHLNAQSLRLFCKISREQAREIVKKCPSCVTSQPVPHLGVNPRGLLPNQLWQMDVTHFPKFGKLKYLHVSIDTYSGFVFASPHTGEAAKDVISHLITALSVLGKPVKIKTDNGPAYVSTKFKQFCEALHINHITGIPYNPQGQGIVERAHQTLKTWLTRLEATSLSFASPRDRLNHALFVLNFLTLDNNNHSAADRHWHPSPDTAPPMVMWRDPLTSSWHGPDPVLIWGRGSACILDQKQSAPRWLPERLIKQVNPPIPTNNDVVPEPVLGPENAFSLYPQE",
+      "domain_start": 1,
+      "domain_end": 854,
+      "organism": "Oryctolagus cuniculus",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_089185451.1&rettype=fasta",
+        "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 854,
+      "sequence_sha256": "b735c3af670ca97922571915647f94a08a927ff6701560c66a94fdf975f95d9a"
+    },
+    {
+      "id": "NCBI_XP_031756329.1",
+      "family": "ERVK_Pol",
+      "accession": "XP_031756329.1",
+      "description": "endogenous retrovirus group K member 6 Pol protein [Xenopus tropicalis]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MKPGDQRPYISVAIYWQGQSKPQTVTALLDTGAEVTLFHGNQKRQSAGIVAIEGLGGQHTLAHKVHCRLQIGKGPIFKARVLISELPDNILGMDILRGQTIHTDAGMYVFGTSVRSFSVSAVKPILRGHAKWTPVYIPPPKHPVNLKQYRIPGGHKEITETIQALLEVGVFRPAVSPFNAPVKKKDGSWRMTVDYRGLNKAAPPLAAAVPDIVSIVEDIAQTAGDWHAVLDLANAFFSIPIAEESQDQFAFTWEGKQYTLTVVPQGYMHSPTLCHGLVARDLAMLPNMDCKFYHYIDDVMISGSSEEQVRKDLQTVVTYMQKRGWAINPEKIQGPATSVRFLGMIWAGPVKSIPQPVLDSIAALKPPKNVKEAQSLLGLLGFWRPFIPHLGLILRPIYNITRKKTEFTWGSEQQLALDTAKETVRTHHSLGPIHPDKPFFLDVAVTDHGMSWGLWQKGPNPRDRKIPLGFWSKQFSTAQKKYSPLEKQLLAAYTALQHVEPTTKQQSVTVRTDLPIAGWVRQEGLQSRTGVAQKQTLQKWKWYLSERGGISSQDPSQLSQQIAGFVNFESNVNQLPPLHAEESLFKEAPPWIELSAEDKLRAWFTDGSAKVTYKGRIWTAAAFQPSSETIIHQTGEGGSSQYAELQAVYMVVQETSGDLIIYTDSWAVFKGLTTWLCIWKKDNWQVNGKELWGGPQVWDFLWCQGKKRCIQVGHVNAHTGNLNNEIVDGLAQVSTAQQEETTLEVLGKWAHSQTGHKGVQGTWQWAQQRGIPLTQIQVKDIIAKCPVCQEAKKWPPLTPLPGKIHRGQKPGQVWQVDYIGPLPGGRGGLKYCATAVDTYSGLVQVFPTKSADQKTTLRLMQLLIQHYGMPQEVQSDNGTHFTGQTVKQWAEDNGVYWVFHIPYYPQGAALIERMNGLLKEQMRKLTPTHTLRGWDKVLQEAVYLLNNRSVGHFTPIQRMLGESGENSSDWVVTVTTKGSTVPLSQSIPVFIHKDLVVGGEEEHTMLQITSISVPTGILDIDPTCDLQFIPDFDLTTQCDWDVDVRKDELGEYCVTIVPFGRAQFKKGQKIGQIVILPKRLQVKGNIYSTQLGTKVWIAPSVTDRGRKTGRKGEIVAWGPGSTALVLIDAEDKPVYVPLHRLLPLP",
+      "domain_start": 1,
+      "domain_end": 1145,
+      "organism": "Xenopus tropicalis",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_031756329.1&rettype=fasta",
+        "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 1145,
+      "sequence_sha256": "f698e2a785c7f2d727f67a5636c0fa3aacacb33edf220f00243558c6c8594922"
+    },
+    {
+      "id": "NCBI_NP_001133397.1",
+      "family": "ERVK_Pol",
+      "accession": "NP_001133397.1",
+      "description": "endogenous retrovirus group K member 19, envelope [Salmo salar]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MMSSTHQFKVPEVRFHGHILSFTGLKADPEKVKAVLEMPHPSDVKAVQRFVGFVTYLAKFLPRLSEVCEPLRRLMDKDTIWHWLPKHDAAVREIKQLVTQTPVLRYYDVSKPVTIQSDSSQYGLGCCLMQEGQPVAFASRALTPTEQNYAQIEKECLSIVCMPTLPPLPVRAQQYYRRDRSQAPYCYIQQASPECPEMTAEHATGPTKLQPQGGVQARARDVCE",
+      "domain_start": 1,
+      "domain_end": 224,
+      "organism": "Salmo salar",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_001133397.1&rettype=fasta",
+        "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 224,
+      "sequence_sha256": "252da3ae3386abbb46027d1611c4e462eb8c4cd2ac8644f968f3680be04b3a95"
+    },
+    {
+      "id": "NCBI_XP_088387518.1",
+      "family": "ERVK_Pol",
+      "accession": "XP_088387518.1",
+      "description": "uncharacterized protein LOC104578550 [Tinamus guttatus]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MSSVPRAFARVLDPSGGLVLFDQDQQGNCRGTHTPVNWKLLSQLRNTVNESGLHGEPTKQLLNYIWGATVLCAEDIKVIMRMIMTQSQLLLWQAHWQRLCEQSAQVQRDPQDPLHAVTVEQLMGTGPFVTVQMQMYLGPELCVESMRLAREAIAAVKTAPSAPSYMSIKQGREESFNSFIDRVTAAIDRANIPSWMKAALLRQCVLENTNSATRAIILTLPADASVEDMLERMSRIPVGAQAMLVEAVRDVGRDLVQAQQQAFAALAPLRPTERPRQPPQQPTARGNKCFRCGQEGHIRRHCQANNVWCDSCRNASHSTAACSRSGNEAVTASWKFPIPLQWITDRPVWIEQWPLKRESLSAAHELVQEQFRQGHLQLSTSPWNTPIFVIKKKSGKNRLLHDLRAVNAQMQPMGALQPGLPNPAMLPEKWHLLIIDLKDCFYTIHLHPQDSQRFAFTLPSINKEAPAQRFEWVVLPQGMKNSPTLCQLFVDDALRPVRSAWADAIIYHYMDDILIAQELPFTMSQLTFLDKTLKERGLVIAQEKIQQKPPWQYLGWQITDSQVRPQKLEIHTAIRTLNDAQKLLGDLQWLRPIVGIDNDALNRLRPLLQGVDPARPVFLTPEQKTTIWDIAAQITQRWVARRDPTLPVDLTILNTPTQLIGALTQCKKKKGEKTRVLEWLYTSLQPHTTIQQKVEKLAELIMKGRTRVVQITGMEPGVIRIPIKRDLLEWYLQHSGELQASLLSTAADIKVDSIKSPELQWVSRNEWIMPHKRSEVPLADAVTAFTDAGKKSRRAAIAWMEGVEWHHHLLEAEAGDSLQTLELAAVVWAVLRWQNERLNLVTDSLYVAGIVTRIEGARVWDVKNPRLNELLRRLQTALQQRLCPYAVIHIRSHLWTQGLGEGNHRADQLVATAVPLSDFVKAREAHHMFHQNAKGLKSQFNVTMEEARGIVRACPECSHHGPGLGIGVNPRGQGPCELWQMDVTHVPEFGRLKYLHVTIDTFSHFIWATPQAGEKAVHVIRHLTACFAVMGVPNKLKTDNGPAYISEKLRKFYQLWGISHTTGIPHSPTGQAIVERANQTLKRYLQKFQDIRDIQERVLKVLFVLNYLCVFGESEEVPVKKHSGTSNRSNPQEMKVYYRDPCTGKWEGPVEVQFIGRGYMCVITPSGSQWGPARWTRPAIGRSPKADNNSNEESPVSNSSDMGPADAVSTQPRFPCTDRL",
+      "domain_start": 1,
+      "domain_end": 1220,
+      "organism": "Tinamus guttatus",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_088387518.1&rettype=fasta",
+        "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 1220,
+      "sequence_sha256": "4f3e861d7707b203fcca6cc9c6391187d5a6518a89449ab677f7b7227279a826"
+    },
+    {
+      "id": "NCBI_XP_088376071.1",
+      "family": "ERVK_Pol",
+      "accession": "XP_088376071.1",
+      "description": "uncharacterized protein LOC104577269 [Tinamus guttatus]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MGLFVLPGVIDADYTGEIQIMAYTPYPPLKIERGQRIAQLVPLPQITAGLIPEGMDSRGTKAFGSTGLTLLTLDLKDRPRKTVNIAYKGEEIATTALLDTGADTSIISPDTWPDHWPSHASTHTVTGVGGYTLARRTPTVCLKLDDQQLTVIFSIVPGSADKCAPFGVAAIAWTFPIPITWITEEPVMVKQWPLKRESLEQAHMLVKEQLQQGHLKLSTSPWNTPIFVIKKKSGKYRLLHDLRAVNSQMEPMGALQPGLPNPAMIPENWPILIIDLKDCFYTINLHPNDSKRFAFTLPAINRGEPDKRFEWTVLPQGMRNSPTLCQLYVDAALQPLRQKMSDTVIYHYMDDILFARSREFTEEDLRGISTTLAQYSLVVAPEKIQRSTPWKYLGWTITEQKVRPQKLLLDVKISTLHEAQKLLGDLQWLKPVTGIPNTLLQKLQPLLKGTDPCTPVIVTPTQEKALQHIGRCITDGFVSRRIQDCPIDLTIWHGDDHLLGALTQYKKETGEPRVLEWLSPPLQSRKTIIQKIENLAKLIQKGRLRVIEVTGREPAVIHLPIEKPTLDWYLLNSSDFAEALLGLGAEIRTGSIAPKALQWIGEWSWITRTLREKEPIPNATTAFTDAGKRARRAAVVWKDKEEWKQQILEATPEDSLQTLELLAVTWAVTHLEGPLNVVSDSLYVVGVASRIEDASVKEVSNKRLYQLFLQLKRALKGRTEPYAVIHIRSHKWEVGLGEGNARADRLVMPAENSPLISKELMAREAHSTYHQNAKGLVRQLGIGISEAKAIVRACPICSNHNGGVGLGCGVNPRGLKFNEIWQMDVTHFPSFGRLKYLHVTIDTYSKFIWATAQAGEKATHVIRHLSSCFATMGVPERIKTDNGPAYVSVRVKRWLSVWGVEHVTGIPHSPTGQAIIERAHRTLKQYISKQEDQQDPHTKLNKALYVVNHLCVFGDDRDPAAVKHRAGDDRNESAPDVWVRYRDPRTGVWQGPARVLYWGRGYLCVATPSGTTWVPAKWTKPALPSVESAQVPVQTTDVPEHDEQSSTSEEPAPST",
+      "domain_start": 1,
+      "domain_end": 1055,
+      "organism": "Tinamus guttatus",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_088376071.1&rettype=fasta",
+        "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 1055,
+      "sequence_sha256": "f38b41da09cdf9f73b1d7af8f87070a3cc75c7299bd06e8ee7599618840bf3fb"
+    },
+    {
+      "id": "NCBI_KAO3516990.1",
+      "family": "ERVK_Pol",
+      "accession": "KAO3516990.1",
+      "description": "endogenous retrovirus group K member 9 Pol protein [Corchorus olitorius]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MAEFDFLQSLARKELETSPVFPVEEQPSPCVRRAEGDSFSRPSFKDVLIKPTDSLFKVNGDAPLEVSDDEEEEDSDIPCIKLSAEDKRRVRAPWVNALLIYFKGKSLPFKVIYDRIKVLWRLVGRYQAFTLDKGVMLIPKASGGIFDKKTLVQVGNAIGSFIKCDFHTDNNSRVQFARLCVQVPKDKPLIDRVKIGRTKLNVQYENVAMCFSCGLLGHKEENCTKEENVLKLPEADKKGPWMIVSNKRDKREKSRGRSRRRSSVRRRSGTRNRRSRSTQKEGTYWANQDVGPGGYGSNTSSVSKLANNVRPGEEIMLKASLEKLSPTPYCNPKVASCSIDFSSLLEAAGYSPRTVKKSLEQPPSEAPISDNGRIDQLSQLPSQLETSSGGHSESVDRRPDGKRAEPQGVDGRDATIGGLAGYSNPDGGRGPAVAGKTRSQKGDDGKGDLDPNPKEVCPEELSSRSDKDADCSTGDDLPLKGKSEQSLSDGRGTGSGLRMRKVLRCARGRIPKGLFGSIGEGWDGEGEGLGGGLRTTDPIVQIIGHKVVHKMRVIAEFCLQFLTKEMPIA",
+      "domain_start": 1,
+      "domain_end": 569,
+      "organism": "Corchorus olitorius",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=KAO3516990.1&rettype=fasta",
+        "query": "\"endogenous retrovirus group K\" pol",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 569,
+      "sequence_sha256": "71d0050c6b6354aa23a4a3181c9747fb91d8e7320b74355f18d98ff6690ef217"
+    },
+    {
+      "id": "NCBI_KAO3491227.1",
+      "family": "ERVK_Pol",
+      "accession": "KAO3491227.1",
+      "description": "endogenous retrovirus group K member 9 Pol protein [Corchorus olitorius]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MKDNEILKEKLEELLWKGLIRESMSPCDVPTLLTSKKDESWRMRVDSRTKRYVLQEDHSNVSTIAAQMMEMFEEGEKLNEARRKWSNYDKEFYSVVCALETWEHYLVAKGFVLYSDHEALKRVALLVTLRSDILGFDQLRREYAADDDFAEIRNKVFDNQTSGDFYIHDRYLMHENHLCMRRTSLMQQVIRDLHAGGLGRDKTCSIGLSCGEICTGLSQTQLGVDLEFVVVDRFSKMAHLSRTDGQTEAVNRTSGNMVVEMQNDVKQKLEAADKHYRHETFEVGDEVMSYLCAGSILPPAHGLVQKLSTKEKGYGPTHAWIAPRGVPPGRARSKL",
+      "domain_start": 1,
+      "domain_end": 335,
+      "organism": "Corchorus olitorius",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=KAO3491227.1&rettype=fasta",
+        "query": "\"endogenous retrovirus group K\" pol",
+        "retrieved_utc": "2026-12-24T07:17:51Z"
+      },
+      "length": 335,
+      "sequence_sha256": "0b983e0b32e2c09e371c6a70c7a4d456973f89c11ad66cc7e27b3f611030e2b4"
+    },
+    {
+      "id": "NCBI_XP_088612404.1",
+      "family": "ORF2_like",
+      "accession": "XP_088612404.1",
+      "description": "uncharacterized protein LOC111333413 [Stylophora pistillata]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MCPGLSADLKQIDDSRKTAIINKELTRLNIDVACLQETRLADSGSLRESDYTFFWQGLSQDKPRLHGVGFAVRNSLLATTETPIGGSERILVLRMKTPTGFVNFMSVYAPTLTSSTEAKDQFYEDLEETVSQIPRSESVYLLGDFNARTGSDWQAWPTCLGHFGVGKLNENGQRLLELCCNRGLCITNTYFKCKELHKVSWRHPRSRHWHQLDLVITRRADLSSVLHTRSYHSADCDTDHSLVGSKIRLKPCKIHHAKTKGRPRINTCATADAAKAQSFVETLQEKLANQPTTDVADAKWCHLRDAIYDSAMSAFGRKAHKNADWFEAHWKEMQPVTEAKRIALLAYKQNPCHSTRDALRAAKSKAQQTARRCANKYWQTLCAKIQTAADCGHIRGMYEGIKTATGPMSIKTAPLKAKSGEVITDQSKQLQRWVEHYLELYSTQNIVTDAALDALPRLPVMEELDEMPTLEELSKALDNLACGKAPGKDGIPSEVLKHGKPSILQPLHELLSQCWVEGHIPQDMRDASIVTIYKNKGDRSDCNNYRGISLLSTVGKVFARVTLSRLQSLASRVYPESQCGFRAARSTVDMIFSLRQLQEKCREQQQPLFLAFVDLTKAFDLVSRSGLFQILQKIGCPPKLLAIIAAFHEDMQSTVCFDGATSDAFPVRSGVKQGCVLAPTLFGIFFSMLLQYAFADSSDGVYIRTRADGKLFNIARLRAKTKTFEVLIRELLFADDAALASHSEAGLQRLVDKLSHACKEFGLTISLKKTNILAQDALTPPVITIDNTELEVVDSFTYLGSTVSNKASLDVEISSRIAKAAGVMAKLNKRVWSNDLLSARTKLQVYQSCVLSTLLYGSESWPTYARQEKRLNGFHLRCLRRILLIKWQDRVPNTEVLGRADMPSISTLLIQRRLRWLGHVHRMDPGRLPRQILYGVLREGVRRTGRPLLRFKDVCKRDLQLTEIIPNTWEILASDRNAWRRGVKDGAHRAEMKARAEATIKRGTRKKRQRSDQEATNYICSSCNKDCHSRIGLLSHSRAHQH",
+      "domain_start": 1,
+      "domain_end": 1042,
+      "organism": "Stylophora pistillata",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_088612404.1&rettype=fasta",
+        "query": "retrotransposon ORF2 AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:52Z"
+      },
+      "length": 1042,
+      "sequence_sha256": "20aacd7fa6c73c965402d362652647f914cb670ffc04e5b10cec2c02f4adba18"
+    },
+    {
+      "id": "NCBI_XP_087469366.1",
+      "family": "ORF2_like",
+      "accession": "XP_087469366.1",
+      "description": "uncharacterized protein LOC147995338 isoform X1 [Rattus norvegicus]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MDITRSNNHYSLISLNINGLNSPIKRNRLTNWIRNEDPAFCCLQETHLRDKDRHYLRVKGWKTTFQANGQKKQAGVAILISNKINFQLKVIKKDKEGHFIFIKGKIHQDELSILNIYAPNTRAPTYEKETLLKLKTHIAPHTIIVGDFNTPLSSMDRSWKQKLNSDVDRVREVMSQMDLTDIYRTFYPKAKGYTFFSAPHGTFSKIDHIIGQKTGLNRYRKIEIIACVLSDHHGLKLVLNNNKGRMPTYTWKLNNALLNDNLVKEEIKKEIKNFLEFNENEGTTYPNLWDTMKAVLRGKLIALSACRKKQERAYVSSLTAHLKALEQKEANTPRRSRRQEIIKLRAEINQVETKRTIERINRTKSWFFEKINKIDKPLARLRRGHRECVQINKIRNEKGDITTDSEEIQKIIRSYYKNLYSTKLENLQEMDNFLDRYQVSKLNQEQINQLNNPITPKEIEAVIKGLPTKKSPGPDGFSAEFYQTFIEDLIPILTKLFHKIETNGSLPNTFYEATITLIPKPHKDTTKKENFRPISLMNIDAKILNKILANRIQEHIKTIIHHDQVGFIPGMQGWFNIRKTINVIHYINKLKEQNHMIISLDAEKAFDKIQHPFMIKVLERIGIQGPYLKIVKSHIQQTSC",
+      "domain_start": 1,
+      "domain_end": 640,
+      "organism": "Rattus norvegicus",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087469366.1&rettype=fasta",
+        "query": "retrotransposon ORF2 AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:52Z"
+      },
+      "length": 640,
+      "sequence_sha256": "8fed82b1aa4101ca193806db790e6a6e16462637d6510cc3629e86c0d9c76d9b"
+    },
+    {
+      "id": "NCBI_XP_087500593.1",
+      "family": "ORF2_like",
+      "accession": "XP_087500593.1",
+      "description": "uncharacterized protein LOC148000282 isoform X1 [Rattus norvegicus]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MVQQTRSEVISQWESQDERGKNYTFNFLLLQTGFSPNTVKKLLNSVDTGMEKQHEKRVVNDEIYIHRSCIFKPKMKLKDSQVFLDISSGSGGIGEDPRASGFRAVKCRDDTIRQNSFRDQCILCSTLYQMQRYQVSKLNQEQINQLNNPIPPKEIEAVIKGLPTKKSPGPDGFSAEFYQTFIEDLIPILSKLFHKIETDGPLPNSFYEATITLIPKPHKDTTKKENFRPISLMNIDAKILNKILANRIQEHIKTIIHHDQVGFIPGMQGWFNIRKTINVIHYINKLKEQNHMIISLDAEKAFDKIQHPFMIKVLERIGIQGPYLNIVKAIYSKPVANIKLNGEKLEAIPLKSGTRQGCPLSPYLFNIVLEVLARAIRQQKEIKGIQIGKEEVKISLFADDMIVYLSDPKSSTRELLKLINNFSKVAGYKINSNKSVAFLYTKEKQAEKEIRETTPFIIDPNNIKYLGVTLTKQVKDLYNKNFKTLRKEIEEDLRRWKDLPCSWIGRINIVKMAILPKAIYRFNAIPIKIPIQFFKELDRTICKFIWNNKKPRIAKAILNNKRTSGGITIPELKQYYRAIVIKTAWYWYRDRQIDQWNRIEDPEMNPHTYGHLIFDKGAKTIQWKKDSIFSKWCWFNWRSTCRRMQIDPCLSPCTKLKSKWIKDLHIKPDTLKLIEEKLGKHLEHMGTGKNFLNKTPMAYALRSRIDKWDLIKLQSFCKAKDTVVRTKRQPTDWEKIFTNPTTDRGLISKIYKELKKLDRRETNNPIKKWGSELNKQFTAEECRMAEKHLKKCSTSLVIREMQIKTTLRFHLTPVRMAKIKNSALFIIARKWKEPRCPSTEEWIQKMWYIYTMEYYSAIKNNESMKFVGKWLELENIILSELTQSQKDIHGGHLHILARVSSHGLWTVGNVWLTGGWESMTAPILGDDHGSDGTGECELQNVGAQYGTQDQVTPLQGAKTLHPPPWPPIKPAKRIEHNSRRATGKDQEEGSVKNCMEDDLLVNATLKFLTILNRKGRYLASCIAFIGRIMTFFFFFVFRLLHPQNPCENAGCDGFPVRVLEACGSMQISRRYPSSSEEPVSKNQDSKNAQAAENRRETFMGLDNDVAVDGSKSTENKSNNRQKELHQIRASGHQRQVTSWKAT",
+      "domain_start": 1,
+      "domain_end": 1142,
+      "organism": "Rattus norvegicus",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087500593.1&rettype=fasta",
+        "query": "retrotransposon ORF2 AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:52Z"
+      },
+      "length": 1142,
+      "sequence_sha256": "7ffe243ca0bbe3d1eb444a2a9b10b6df93a3715714fbdf39f16d233582bea52f"
+    },
+    {
+      "id": "NCBI_XP_087420142.1",
+      "family": "ORF2_like",
+      "accession": "XP_087420142.1",
+      "description": "uncharacterized protein LOC148004034 isoform X2 [Rattus norvegicus]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MSQMELTDIYRTFYPKAKGYTFFSAPHGTFSKIDHIIGQKTGLNRYRKIEIIPCVLSDHHGLKLVFNNNKGRMPTYTWKLNNALLNDNLVKEEIKKEIKNFLEFNENEDTTYPNLWDTMKAVLRGKLIALSACRKKQERAYVNSLTAHLKALKQKEANTPRRSRRQEIIKLRAEINLVETKRTIERINRTKSWFFEKINKIDKPLARLTRGHRECVQINKIRNEKGDITTDSEEIQKIIRSYYKNLYSTKLENLQEMDNFLDRYQVSKLNQEQINQLNNPITPKEIEAVIKGLPTKKSPGPDKFIAEFYQTFIEDLIPILSKLFHKIETDGALPNSFYEATITLIPKPHKDTTKKENFRPISLMNIDAKILNKILANRIQEHIKTIIHHDQVGFIPGMQGWFNIRKTINVIHYINKLKEQNHMIISLDAEKAFDKIQHPFMIKLLERIGIQGPYLNIVKAIYSKPVANIKLNGEKLEAIPLKSGTRQGCPLSPYLFNIVLEVLARAIRQQKEIKGIQIGKEEVKISLFADDMIVYLSDPKSSIRELLKLINNFSKVAGYKINSNKSVAFLYTKEKQAEKEIGETTPFIIDPNNIKYLGVTLTKQVKDLYNKNFKILRKEIEEDLRRWKDLPCSWIGRINLVKMAILPKAIYRFNAIPIKIPIQFFKELDRTICKFIWNNKKPRIAKAILNNKRTSEGITIPELKQYYRAIVIKNCMVLVQRQTDRPME",
+      "domain_start": 1,
+      "domain_end": 728,
+      "organism": "Rattus norvegicus",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087420142.1&rettype=fasta",
+        "query": "retrotransposon ORF2 AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:52Z"
+      },
+      "length": 728,
+      "sequence_sha256": "e031de0c9a053da39ec828586f9c48aa90fd05b9f91e15f58c316f8c8eff8d00"
+    },
+    {
+      "id": "NCBI_XP_087223766.1",
+      "family": "ORF2_like",
+      "accession": "XP_087223766.1",
+      "description": "uncharacterized protein LOC147875836 [Spodoptera litura]",
+      "source": "NCBI Protein (RefSeq)",
+      "version": "as retrieved 2026-12-24",
+      "sequence": "MDINAIRDALACDPAAARRHDDPRSHGVKCATGHTGVTHRAQCGVNAAGEGGRTSRNQRSLRRVATLATWNVRGMIREVKREMIDEEQSAYKLDLLGLSETHMRGTGFYKTNRGHTVYFSGPESESKNGVAISVTAEMDKCVLEYNPVSDRIITVKLNTQPCRMNIIQVYAPTSAADEETIEAFYNKLEDTYNSLPRREINIVMGDMNAKVGSTVGDDHLREVVGRFGLGERNERGDRWLQFCAANSLTIMNTWFQHHPRRLYTWTSPGDRTRNQIDYIAVPQRWKSCIMNTKTYPGADCSSDHSLLVSRMSIKLKKCPRVTDKKKRRLTPGEQIKFKARFQQEITAAPIDGGLSVNNGWDRFKELLQVAHRESQTGTSGAPRYSWLSDETWDIIKEKKELLKHLSKDDDRERYKSLSREVQRRCRQNKNKHYNNICTEIEDHAQNMQSRELFMKIKSITREFKPRTWAVEDTNGRLITDIDGVVNRWREYCETLYADPAASEDPQDNFNSIPLEPEILKSEIEFAIKKLKANKSPGIDAIFAEDLKQIGDSGVNFLQNLCNQIWRTGCWPKEWRESVLIPLHKKGSTKSCGNYRTVALISHVSKVLLYVVNERLKAFLQWQIPVEQAGFVKGRGTREQIANIRQIIEKCREFNIPMFMCFVDYSKAFDCVRWECLWKILGEMGVPKHLVALIANLYRDGSTVVKVNSVLSHPFRPRRGVRQGCILSPILFNIYGEYIMRRALEGWERGLSVGGRRISNLRYADDTTLFASSESEMAELIARVEKESELVGLTINKNKTKVLVVDRMGTCTRSHELRDLEFVDRFIYLGSLIDGGGGSDGEIRRRIQMSKSAMTKLTKIWKDRNICRKTKVRLMRALVFSIFLYGAESWTLRKTERAKIDAFEMWCWRRMLRIPWTARRTNVSILKEIGITTRLSTVCLQRILTYFGHIARRDPNNLEKLVVVGRVNGKRPRGRSPTRWLDAVKNLTGLTVPQAIKTAEDRGVWRRVVHQVTRAPD",
+      "domain_start": 1,
+      "domain_end": 1016,
+      "organism": "Spodoptera litura",
+      "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+      "provenance": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087223766.1&rettype=fasta",
+        "query": "retrotransposon ORF2 AND refseq[filter]",
+        "retrieved_utc": "2026-12-24T07:17:52Z"
+      },
+      "length": 1016,
+      "sequence_sha256": "39aaf8e03914cdb04633607d7c1dba41a706c59591d9fefa13034b5e5b7e0237"
+    }
+  ],
+  "provenance": {
+    "profiles": [
+      {
+        "key": "RVT_1",
+        "family": "RVT_1",
+        "accession": "PF00078",
+        "label": "Reverse transcriptase (RVT_1)",
+        "hmm_file": "references/pfam/PF00078.hmm",
+        "provenance": {
+          "source": "InterPro/Pfam API",
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=hmm",
+          "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry_name": "RVT_1",
+          "description": "A reverse transcriptase gene is usually indicative of a mobile element such as a retrotransposon or retrovirus. Reverse transcriptases occur in a variety of mobile elements, including retrotransposons, retroviruses, group II introns, bacterial msDNAs, hepadnaviruses, and caulimoviruses.",
+          "retrieved_utc": "2026-12-24T07:17:49Z",
+          "release": "116"
+        }
+      },
+      {
+        "key": "RVT_2",
+        "family": "RVT_2",
+        "accession": "PF07727",
+        "label": "Reverse transcriptase (RVT_2)",
+        "hmm_file": "references/pfam/PF07727.hmm",
+        "provenance": {
+          "source": "InterPro/Pfam API",
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=hmm",
+          "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+          "entry_name": "RVT_2",
+          "description": "A reverse transcriptase gene is usually indicative of a mobile element such as a retrotransposon or retrovirus. Reverse transcriptases occur in a variety of mobile elements, including retrotransposons, retroviruses, group II introns, bacterial msDNAs, hepadnaviruses, and caulimoviruses. This Pfam entry includes reverse transcriptases not recognised by the [pfam:PF00078] model.",
+          "retrieved_utc": "2026-12-24T07:17:50Z",
+          "release": "116"
+        }
+      },
+      {
+        "key": "RNase_H",
+        "family": "RNase_H",
+        "accession": "PF00075",
+        "label": "Ribonuclease H",
+        "hmm_file": "references/pfam/PF00075.hmm",
+        "provenance": {
+          "source": "InterPro/Pfam API",
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=hmm",
+          "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry_name": "RNase_H",
+          "description": "RNase H digests the RNA strand of an RNA/DNA hybrid. Important enzyme in retroviral replication cycle, and often found as a domain associated with reverse transcriptases. Structure is a mixed alpha+beta fold with three a/b/a layers.",
+          "retrieved_utc": "2026-12-24T07:17:50Z",
+          "release": "116"
+        }
+      },
+      {
+        "key": "rve",
+        "family": "rve",
+        "accession": "PF00665",
+        "label": "Integrase core domain",
+        "hmm_file": "references/pfam/PF00665.hmm",
+        "provenance": {
+          "source": "InterPro/Pfam API",
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=hmm",
+          "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry_name": "rve",
+          "description": "Integrase mediates integration of a DNA copy of the viral genome into the host chromosome. Integrase is composed of three domains. The amino-terminal domain is a zinc binding domain [pfam:PF02022]. This domain is the central catalytic domain. The carboxyl terminal domain that is a non-specific DNA binding domain [pfam:PF00552]. The catalytic domain acts as an endonuclease when two nucleotides are removed from the 3' ends of the blunt-ended viral DNA made by reverse transcription. This domain also catalyses the DNA strand transfer reaction of the 3' ends of the viral DNA to the 5' ends of the integration site [[cite:PUB00005191]].",
+          "retrieved_utc": "2026-12-24T07:17:50Z",
+          "release": "116"
+        }
+      },
+      {
+        "key": "zf-Integrase",
+        "family": "zf-Integrase",
+        "accession": "PF02022",
+        "label": "Integrase zinc-binding domain",
+        "hmm_file": "references/pfam/PF02022.hmm",
+        "provenance": {
+          "source": "InterPro/Pfam API",
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF02022?annotation=hmm",
+          "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF02022?annotation=alignment:seed",
+          "entry_name": "Integrase_Zn",
+          "description": "Integrase mediates integration of a DNA copy of the viral genome into the host chromosome.  Integrase is composed of three domains.  This domain is the amino-terminal domain zinc binding domain. The central domain is the catalytic domain [pfam:PF00665]. The carboxyl terminal domain is a  DNA binding domain [pfam:PF00552].",
+          "retrieved_utc": "2026-12-24T07:17:50Z",
+          "release": "116"
+        }
+      },
+      {
+        "key": "RVP",
+        "family": "RVP",
+        "accession": "PF00077",
+        "label": "Retroviral aspartyl protease",
+        "hmm_file": "references/pfam/PF00077.hmm",
+        "provenance": {
+          "source": "InterPro/Pfam API",
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=hmm",
+          "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry_name": "RVP",
+          "description": "Single domain aspartyl proteases from retroviruses, retrotransposons, and badnaviruses (plant dsDNA viruses). These proteases are generally part of a larger polyprotein; usually pol, more rarely gag. Retroviral proteases appear to be homologous to a single domain of the two-domain eukaryotic aspartyl proteases such as pepsins, cathepsins, and renins ([pfam:PF00026]).",
+          "retrieved_utc": "2026-12-24T07:17:51Z",
+          "release": "116"
+        }
+      },
+      {
+        "key": "Gag_p24",
+        "family": "Gag_p24",
+        "accession": "PF00607",
+        "label": "Gag capsid p24 N-terminal domain",
+        "hmm_file": "references/pfam/PF00607.hmm",
+        "provenance": {
+          "source": "InterPro/Pfam API",
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=hmm",
+          "seed_url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry_name": "Gag_p24",
+          "description": "p24 forms inner protein layer of the nucleocapsid. ELISA tests for p24 is the most commonly used method to demonstrate virus replication both in vivo and in vitro.",
+          "retrieved_utc": "2026-12-24T07:17:51Z",
+          "release": "116"
+        }
+      }
+    ],
+    "proteins": [
+      {
+        "id": "RVT_1_Q9YGS2_TAKRU",
+        "family": "RVT_1",
+        "accession": "Q9YGS2_TAKRU",
+        "description": "Reverse transcriptase (RVT_1) seed representative (Q9YGS2_TAKRU/573-830)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "LLKKPSLDPDVLANYRPISNLPFISKVLEKVVVTQLLEHLQRNSLFEMFQSGFRAHHSTETALLKVTNDLLIASDHGLVSMLVLLDLSAAFDTVDHSILLQRLEHVIGIKGTALDWFRSYLSDRYQFAHVHGVPSSYSRVSHGVPQGSVLGPILFTLYMLPLGNIIRQHGINFHCYADDTQLYLSMKPEETEKLVKLQTCLKDIKSWMSSNFLLLNPGKTEVMVFGPEPLRDRLDHMITLDGISLTSSLSVRNLGVTF",
+        "domain_start": 573,
+        "domain_end": 830,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "Q9YGS2_TAKRU/573-830",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_O44316_DROMR",
+        "family": "RVT_1",
+        "accession": "O44316_DROMR",
+        "description": "Reverse transcriptase (RVT_1) seed representative (O44316_DROMR/394-650)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "IPKTVRANRPQDFRPISVPSIVVRQLNAILASRLTAAVSWDPRQRGFLPTDGCADNATIVDLVLRDHHKRYASCYIATLDVSKAFDSVAHDAVFNTVTAYGAPKSFVDYVRRWYSGGGTYFNGGDWRSEEFVPARGVKQGDPLSPVLFNLIIDRLLRSLPKDIGVHVGNAKVNACAFADDLMLFASTPKGLQELLNTTVKFLSSVGLTLNADKCFTISIKGQPKQKVTVVEQRTFCIGRARVQLKRSEEWKYLGIHF",
+        "domain_start": 394,
+        "domain_end": 650,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "O44316_DROMR/394-650",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_O62658_CANLF",
+        "family": "RVT_1",
+        "accession": "O62658_CANLF",
+        "description": "Reverse transcriptase (RVT_1) seed representative (O62658_CANLF/517-773)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "IPKPDKDPTKKENYRPISLMNMDAKILNKILANRIQQYIKKIIHHDQVGFIPGTQGWFNTRKTINVIHHISKRKTKNHMILSLDAEKAFDKIQHPFLIKTLQSVGIEGTFLDILKAIYEKPTANIILNGEALGAFPLRSGTRQGCPLSPLLFNIVVEVLASAIRQQKDFRGIQFGKEEVKLSLFADEMILYIENPKVSTPRLLQLMQHCGSVAGYIINAQKSVAFLYTNNETEEREIKESIPFTIAPKSIRYLGINL",
+        "domain_start": 517,
+        "domain_end": 773,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "O62658_CANLF/517-773",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_Q01379_NEUCS",
+        "family": "RVT_1",
+        "accession": "Q01379_NEUCS",
+        "description": "Reverse transcriptase (RVT_1) seed representative (Q01379_NEUCS/505-761)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "LKKPGKSAAQQKLAGAWRPISLLSNVGKILEALVAKRLTQAAEEFNLLPEGQMGNRAGRSTEFAVRVVTDAVHTAWKLGAVTSLMLLDLKGAFDRVNHRWLLHTLWEMQLPTWIIRWVASFVAGRRGSLFFDDETSRPYAITAGVPQGSPLSPILFILFITPLYRKLATIPNTITVGFADDTNVVAVARTTEENCRTLQAAWEVCSEWAGARGMEFEATKTELMHFTRTRAPRTETLQLGDTVLQPTESTRFLGVWL",
+        "domain_start": 505,
+        "domain_end": 761,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "Q01379_NEUCS/505-761",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_RTJK_DROME",
+        "family": "RVT_1",
+        "accession": "RTJK_DROME",
+        "description": "Reverse transcriptase (RVT_1) seed representative (RTJK_DROME/502-757)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "IHKTGKTPTDVDSYRPTSLLPSLGKIMERLILNRLLTCKDVTKAIPKFQFGFRLQHGTPEQLHRVVNFALEAMENKEYAVGAFLDIQQAFDRVWHPGLLYKAKRLFPPQLYLVVKSFLEERTFHVSVDGYKSSIKPIAAGVPQGSVLGPTLYSVFASDMPTHTPVTEVDEEDVLIATYADDTAVLTKSKSILAATSGLQEYLDAFQQWAENWNVRINAEKCANVTFANRTGSCPGVSLNGRLIRHHQAYKYLGITL",
+        "domain_start": 502,
+        "domain_end": 757,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "RTJK_DROME/502-757",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_O01419_BOMMO",
+        "family": "RVT_1",
+        "accession": "O01419_BOMMO",
+        "description": "Reverse transcriptase (RVT_1) seed representative (O01419_BOMMO/502-756)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "IPKEGRPRDQPSGYRPIVVLSEAGKLLERVVAGRLVRHLENVGPNLADSQYGFRRGRSTLDAVQRVRDLSDQACSRGGVLLAVSIDISNAFNTVPWSTILESLRFHRVPTGLRNLIEDYLAGRAVVFPERRGWGHKAVSCGVPQGSVLGPLLWDVGFDWVLRGANLRGVQVICYADDTLVTARGDDYRSASILAAAAVATVVARIRKLGLEVALHKSEAVCFHPARKGPPPGASITIGGTAIAVRSQLKYLGLVL",
+        "domain_start": 502,
+        "domain_end": 756,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "O01419_BOMMO/502-756",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_O96546_LYMDI",
+        "family": "RVT_1",
+        "accession": "O96546_LYMDI",
+        "description": "Reverse transcriptase (RVT_1) seed representative (O96546_LYMDI/526-780)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "IHKPGKRRTEPSSYRPISLLRGLGKIYERIVLSRLRTFAEANNLVPDAQFGFRAKHSCVQQVHRLVEYTSSQFIMNRYTGVLFLDVAKAFDKVWHEGLIYKLYLLKIPHYLIHIIHDYLSHRSFRYRVEGTLSTSHPIKAGVPQGSVLSPFLFTLYTSDMPKFNRVHKALYADDTALFCAGRSPTTVARTLQTAVTALANWFRNWRLEINPEKSQAVMFTRRTARSYSIDSIPPLKIFNKPVTWTRQAKYLGVTL",
+        "domain_start": 526,
+        "domain_end": 780,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "O96546_LYMDI/526-780",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_O93520_ORYLA",
+        "family": "RVT_1",
+        "accession": "O93520_ORYLA",
+        "description": "Reverse transcriptase (RVT_1) seed representative (O93520_ORYLA/518-771)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "IPKEGKDRLDCANYRPVSVLNIDYKLFTSIISRRLETILPMLMHKDQTGFIKQRQTQDSIRKVLNIIHQVVQQKQETLVISLDAEKAFDSVRWTFLYKVLGKFGFCKSIIETISGLYNKPTARIKINGDLTETITLERGTRQGCNMSALLFALYIEPLGQWIRQRADIKGVKVSGKEQKLSLFADDLLLTISQPTKTLPIIMDSLKDFGTLSGYKINVNKIQVLTLNYSPPQNIKDEYKWEWQADSIKYLGIAL",
+        "domain_start": 518,
+        "domain_end": 771,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "O93520_ORYLA/518-771",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_YTX2_XENLA",
+        "family": "RVT_1",
+        "accession": "YTX2_XENLA",
+        "description": "Reverse transcriptase (RVT_1) seed representative (YTX2_XENLA/513-765)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "LPKKGDLRLIKNWRPVSLLSTDYKIVAKAISLRLKSVLAEVIHPDQSYTVPGRTIFDNVFLIRDLLHFARRTGLSLAFLSLDQEKAFDRVDHQYLIGTLQAYSFGPQFVGYLKTMYASAECLVKINWSLTAPLAFGRGVRQGCPLSGQLYSLAIEPFLCLLRKRLTGLVLKEPDMRVVLSAYADDVILVAQDLVDLERAQECQEVYAAASSARINWSKSSGLLEGSLKVDFLPPAFRDISWESKIIKYLGVYL",
+        "domain_start": 513,
+        "domain_end": 765,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "YTX2_XENLA/513-765",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_Q07995_CHITU",
+        "family": "RVT_1",
+        "accession": "Q07995_CHITU",
+        "description": "Reverse transcriptase (RVT_1) seed representative (Q07995_CHITU/509-760)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "IPKHGKPASELSSYRPISLLSSISKILERVLLNRINDHLEDNNIIPNQQCGFRTGRSTSHQLIKVIKSAKENLNNKKSTGMIFLDVEKAFDRVWHPGLLYKMLKLRFPLPLIKTVRSFLSERSFAVFIKGQFSEIKVIKFGVPQGAVLSPTLYNIFTYDVVRETTNNIGLFADDTALYHSAENSADIVTHLQHTGRKVQQYMNKWKINLNKQKTQALFITNRHSRQLPGNNIKFLNENIKWETEAKYLGMVI",
+        "domain_start": 509,
+        "domain_end": 760,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "Q07995_CHITU/509-760",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_Q93139_BOMMO",
+        "family": "RVT_1",
+        "accession": "Q93139_BOMMO",
+        "description": "Reverse transcriptase (RVT_1) seed representative (Q93139_BOMMO/469-719)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "LRKSGKDSYTEPKSHRPIGLLPVLGKLYEKMLVARLKYHLLPRMSTRQFGFMPQRSTEDSLYTLMQHVKEKLKEKRIITIVSLDIEGAFDSAWWPALEVRLAEEKCPEYLRRVISSYLSDRRVSVRYAGAEYERATSKGCVQGSIGGPILWNLLLDPLIHQLQARGEYIQAFADDVVLVFDGDSALQIERQANTSLEHVQAWGVRNKLKFAPHKTCAMTITRRLKYDTPRLNMGGTEIATYKELRILGLTI",
+        "domain_start": 469,
+        "domain_end": 719,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "Q93139_BOMMO/469-719",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_1_Q26816_9TRYP",
+        "family": "RVT_1",
+        "accession": "Q26816_9TRYP",
+        "description": "Reverse transcriptase (RVT_1) seed representative (Q26816_9TRYP/545-793)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00078",
+        "sequence": "ILKAGKKAEDLDSYRPVTLTSCLCKVMERIIAARLRDTVESQLTPQQSAFRPGCSTLEQLLHVRAALCRPTHQSRTGAVFVDYKAFDTVDHDKIAREMHRMKVSPHIVKWCVSFLSNRTGRVRFKEKLSRSRTFERGVPQGIVLGPIMFIIVMNSLSQRLAEVPLLQHGFFADDLTLFSRHTERNVINHTLQCGLNVVLQWSKEYFMSVNVAKTKGTLCGCIERHPLTLQLDGERIGADRTPKLLGVTF",
+        "domain_start": 545,
+        "domain_end": 793,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00078?annotation=alignment:seed",
+          "entry": "PF00078",
+          "seed_name": "Q26816_9TRYP/545-793",
+          "retrieved_utc": "2026-12-24T07:17:49Z"
+        }
+      },
+      {
+        "id": "RVT_2_B5RTA2_DEBHA",
+        "family": "RVT_2",
+        "accession": "B5RTA2_DEBHA",
+        "description": "Reverse transcriptase (RVT_2) seed representative (B5RTA2_DEBHA/1169-1415)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF07727",
+        "sequence": "YEVYTVVKNPKNVKPIPTTWVHTHKINDLKEVQYKSRCVVQGFRQIANEHYDTSKVSSPVIELSIIRLLTAIAVEYEWPIHHLDISSAYLHADIDYEKSIFVKPPPGSNIDSGKCWQLNKSVYGMKQAGYMWYQCITKVLMDLNFEPDTAISGMFCKYFGENKKLIVALYVDDMFLTSSNITILNDFKLELAKHFDLKYFADISEFLGIEFIQIAGGYRLSQHNFLNSVIKKFNLTNNYGKYIPIIK",
+        "domain_start": 1169,
+        "domain_end": 1415,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+          "entry": "PF07727",
+          "seed_name": "B5RTA2_DEBHA/1169-1415",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RVT_2_Q2R072_ORYSJ",
+        "family": "RVT_2",
+        "accession": "Q2R072_ORYSJ",
+        "description": "Reverse transcriptase (RVT_2) seed representative (Q2R072_ORYSJ/915-1159)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF07727",
+        "sequence": "NKTWRLVDLPSGHRPIGLKWVYKLKKDAQGVVVKHKARLVAKGYVQRAGIDFDEVFAPVARLDSVRLLLALAAQEGWMVHHMDVKSAFLNGELIEEVYVVQPPGFEIDGQENKVYRLDKALYGLRQAPRAWNTKLDCTLKKLGFKQSPLEHGLYARGDGSGRLLVGVYVDDLVIVGGDSGMIKGFKEQMKAEFKMSDLGPLSFYLGIEVHQEAGIITLKQAAYASRIVEKAGLTGCNPCATPMEP",
+        "domain_start": 915,
+        "domain_end": 1159,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+          "entry": "PF07727",
+          "seed_name": "Q2R072_ORYSJ/915-1159",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RVT_2_B5RTR8_DEBHA",
+        "family": "RVT_2",
+        "accession": "B5RTR8_DEBHA",
+        "description": "Reverse transcriptase (RVT_2) seed representative (B5RTR8_DEBHA/1021-1256)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF07727",
+        "sequence": "NNTWDLVSLPKDRKAIGNRWVFTKKDDGRYKARLVAQGFSQVPGEDYLDTFSPVIRYESVKLLLAFSAVDNRVVHQMDVDTAFLNGTVEETLYMKQPVGFINENEPEKVCKLNKSLYGLKQAPICWNTTISDFLAEHRFNRIDTELGIYVRGNIIIGLYVDDILISGKDMKEIEDVKKMLASKFKMKDLGVAKKFLGINIAQDTNGIKICLYDYIGKVLQDFEMTDANTVTTPTLA",
+        "domain_start": 1021,
+        "domain_end": 1256,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF07727?annotation=alignment:seed",
+          "entry": "PF07727",
+          "seed_name": "B5RTR8_DEBHA/1021-1256",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_Q57XA9_TRYB2",
+        "family": "RNase_H",
+        "accession": "Q57XA9_TRYB2",
+        "description": "Ribonuclease H seed representative (Q57XA9_TRYB2/119-297)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "REAVVVYVDGACRNNGSRSRERRPRAGFGGFYGDGDSRNFKFPLPAHEPQTNQRAELSALIHVLRVALDSHPCYNLCVYSDSKYTVMGVNSYLHRWERNGFKTAGGGDVANIDLWSQLTKLRNRHLSRCAERFTMEFRFKASLAAIAARAVALQLKHVPGHAGVYGNEMADRLAVEACE",
+        "domain_start": 119,
+        "domain_end": 297,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "Q57XA9_TRYB2/119-297",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH1_YEAST",
+        "family": "RNase_H",
+        "accession": "RNH1_YEAST",
+        "description": "Ribonuclease H seed representative (RNH1_YEAST/185-346)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "NKSMNVYCDGSSFGNGTSSSRAGYGAYFEGAPEENISEPLLSGAQTNNRAEIEAVSEALKKIWEKLTNEKEKVNYQIKTDSEYVTKLLNDRYMTYDNKKLEGLPNSDLIVPLVQRFVKVKKYYELNKECFKNNGKFQIEWVKGHDGDPGNEMADFLAKKGAS",
+        "domain_start": 185,
+        "domain_end": 346,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH1_YEAST/185-346",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_POL_WDSV",
+        "family": "RNase_H",
+        "accession": "POL_WDSV",
+        "description": "Ribonuclease H seed representative (POL_WDSV/1223-1368)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "DPDMTLFSDGSYTTGRGGAAVVMHRPVTDDFIIIHQQPGGASAQTAELLALAAACHLATDKTVNIYTDSRYAYGVVHDFGHLWMHRGFVTSAGTPIKNHKEIEYLLKQIMKPKQVSVIKIEAHTKGVSMEVRGNAAADEAAKNAVF",
+        "domain_start": 1223,
+        "domain_end": 1368,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "POL_WDSV/1223-1368",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH1_MOUSE",
+        "family": "RNase_H",
+        "accession": "RNH1_MOUSE",
+        "description": "Ribonuclease H seed representative (RNH1_MOUSE/136-281)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "GESVIVYTDGCCSSNGRKRARAGIGVYWGPGHPLNVGIRLPGRQTNQRAEIHAACKAIMQAKAQNISKLVLYTDSMFTINGITNWVQGWKKNGWRTSTGKDVINKEDFMELDELTQGMDIQWMHIPGHSGFVGNEEADRLAREGAK",
+        "domain_start": 136,
+        "domain_end": 281,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH1_MOUSE/136-281",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_A1Z769_DROME",
+        "family": "RNase_H",
+        "accession": "A1Z769_DROME",
+        "description": "Ribonuclease H seed representative (A1Z769_DROME/181-325)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "YVIVYTDGSCIGNGRAGACAGYGVYFGKNHQLNAAKPVEGRVTNNVGEIQAAIHAIKTALDLGIQKLCISTDSQFLINSITLWVAGWKKRDWKLKNNQPVKNVVDFKELDKLLQENNITVKWNYVEAHKGIEGNEMADKLARQGS",
+        "domain_start": 181,
+        "domain_end": 325,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "A1Z769_DROME/181-325",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_POL_XMRV6",
+        "family": "RNase_H",
+        "accession": "POL_XMRV6",
+        "description": "Ribonuclease H seed representative (POL_XMRV6/1175-1317)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "DYTWYTDGSSFLQEGQRRAGAAVTTETEVIWARALPAGTSAQRAELIALTQALKMAEGKKLNVYTDSRYAFATAHVHGEIYRRRGLLTSEGREIKNKNEILALLKALFLPKRLSIIHCPGHQKGNSAEARGNRMADQAAREAA",
+        "domain_start": 1175,
+        "domain_end": 1317,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "POL_XMRV6/1175-1317",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH1_SCHPO",
+        "family": "RNase_H",
+        "accession": "RNH1_SCHPO",
+        "description": "Ribonuclease H seed representative (RNH1_SCHPO/122-263)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "DRQVVYADGSSLRNGKKGAVAGCGVFFGNDDPRNISVPLAGEEQTNNRAELQAIILALENTSGDLTIRSDSNYSIKSLTTWLPKWKKNDFKTSNSQPVKNLDLINRASDLMSDRNVSLEYVKGHSTDYGNQQADMLARRGAS",
+        "domain_start": 122,
+        "domain_end": 263,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH1_SCHPO/122-263",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH_SYNY3",
+        "family": "RNase_H",
+        "accession": "RNH_SYNY3",
+        "description": "Ribonuclease H seed representative (RNH_SYNY3/5-146)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "PNSVTLYTDGACSMNPGPGGYGAVILYGDGRREELSAGYKMTTNNRMEIMGAIAALSHLQEPSQVLLYTDSRYMVDAMSKGWAKKWKANGWQRNAKEKAKNPDLWETMLTLCEKHQVTFQWVKAHAGNKENERCDRLAVAAY",
+        "domain_start": 5,
+        "domain_end": 146,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH_SYNY3/5-146",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH_THET8",
+        "family": "RNase_H",
+        "accession": "RNH_THET8",
+        "description": "Ribonuclease H seed representative (RNH_THET8/6-147)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "RKRVALFTDGACLGNPGPGGWAALLRFHAHEKLLSGGEACTTNNRMELKAAIEGLKALKEPCEVDLYTDSHYLKKAFTEGWLEGWRKRGWRTAEGKPVKNRDLWEALLLAMAPHRVRFHFVKGHTGHPENERVDREARRQAQ",
+        "domain_start": 6,
+        "domain_end": 147,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH_THET8/6-147",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH_HAEIN",
+        "family": "RNase_H",
+        "accession": "RNH_HAEIN",
+        "description": "Ribonuclease H seed representative (RNH_HAEIN/2-142)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "PKQIEIFTDGSCLGNPGAGGIGAVLRYKQHEKTLSKGYFQTTNNRMELRAVIEALNTLKEPCLITLYSDSQYMKNGITKWIFNWKKNNWKASSGKPVKNQDLWIALDESIQRHKINWQWVKGHAGHRENEICDELAKKGAE",
+        "domain_start": 2,
+        "domain_end": 142,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH_HAEIN/2-142",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH_RICPR",
+        "family": "RNase_H",
+        "accession": "RNH_RICPR",
+        "description": "Ribonuclease H seed representative (RNH_RICPR/2-142)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "DSKVVIYTDGACSGNPGPGGWGALLHFNDTSKKIFGYELVTTNNRMEMTAALEALRILKKSSVVEIYTDSKYLQHGITVWIHNWIKNNWCKSNNAPVKNADLWQKLYSELSKHTIMWKWVKGHASNSGNIAADKLAVQGRE",
+        "domain_start": 2,
+        "domain_end": 142,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH_RICPR/2-142",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RNase_H_RNH_ZYMMO",
+        "family": "RNase_H",
+        "accession": "RNH_ZYMMO",
+        "description": "Ribonuclease H seed representative (RNH_ZYMMO/8-148)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00075",
+        "sequence": "DKIVMIATDGACKGNPGFGGWGALLRYQGHEKAISGSENPTTNNRMELQAVIEALSCLKKPCQIELSTDSKYVMDGLTRWIHGWQKNGWLTAAKKPVKNADLWKQLLALTRQHDIAWKWVKGHAGHPDNERADQLASDAAI",
+        "domain_start": 8,
+        "domain_end": 148,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00075?annotation=alignment:seed",
+          "entry": "PF00075",
+          "seed_name": "RNH_ZYMMO/8-148",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_B7JB79_ACIF2",
+        "family": "rve",
+        "accession": "B7JB79_ACIF2",
+        "description": "Integrase core domain seed representative (B7JB79_ACIF2/271-473)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "GSSTAETVGPASRYQIDATIADVYLVSRYDRTKIVGRPVLYIVIDVFSRMITGVYVGFEGPSWVGAMMALSNTATEKVEYCRQFGVEIGAADWPCQALPDALLGDRGEIAGSAIETLINNFQVRVENAAPYRADWKGIVEQRFRLIPARFKAYVAGYVAPDFQERGARDYRLDATLDIDQFTRIVLYCILYYNNQHLLRDYEK",
+        "domain_start": 271,
+        "domain_end": 473,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "B7JB79_ACIF2/271-473",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_Q4JUC9_CORJK",
+        "family": "rve",
+        "accession": "Q4JUC9_CORJK",
+        "description": "Integrase core domain seed representative (Q4JUC9_CORJK/125-315)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "PLRRYEHPHPGSLIHVDVTKFGNIPDGGGHRYVGRQQGARNKLATPGLPRGKDHKPRTGTAFVHTVIDDHSRVAYAEIWSDEQASTAVGVLERAVAWFAERGVTVERVLSDNGSAYRSHAWRDFCARLGIRHKRTRPYRPQTNGKIERFHRTLGDGWAYARFYGSEAERRLALPGWLHFYNHHRHHSAIGG",
+        "domain_start": 125,
+        "domain_end": 315,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "Q4JUC9_CORJK/125-315",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_O86758_STRCO",
+        "family": "rve",
+        "accession": "O86758_STRCO",
+        "description": "Integrase core domain seed representative (O86758_STRCO/125-303)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "PVRRYERARPGELVHIDVKKLGRIPDGGGHKTLGRAEGHRSRTNGAGWAYLHTALDDHSRIAYTEDLPDETAPTCAAFLVRATAYFASLGIRIERVLTDNAWAYSKNTWRNTCRDLDISPRWTRPWRPQTNGKVERFHRTLLDEWAYQKPYTSDHERREAFTHWLHWYNYHRPHTGIGG",
+        "domain_start": 125,
+        "domain_end": 303,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "O86758_STRCO/125-303",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_Q7ARN5_YERPE",
+        "family": "rve",
+        "accession": "Q7ARN5_YERPE",
+        "description": "Integrase core domain seed representative (Q7ARN5_YERPE/111-286)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "EPAVRFETEPGRQMQVDWGTMRNGRSPLHVFVAVLGYSRMLYIEFTDNMRYDTLETCHRNAFRFFGGVPREVLYDNMKTVVLQRDAYQTGQHRFHPSLWQFGKEMGFSPRLCRPFRAQTKGKVERMVQYTRNSFYIPLMTRLRPMGITVDVETANRHGLRWLHDVANQRKHETIQA",
+        "domain_start": 111,
+        "domain_end": 286,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "Q7ARN5_YERPE/111-286",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_INTG_SPV1C",
+        "family": "rve",
+        "accession": "INTG_SPV1C",
+        "description": "Integrase core domain seed representative (INTG_SPV1C/174-348)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "KQHSRYEVKEIGLLQMDAKYFVPSKFSVDKKYYVYDFIDEKTRLALGYVYDKLSTDNAIDAVKKAISDFKNIFGIIITRIRTDNGSEFINNYRNNQKISVKKTNFTQFLTDKNILHQTTPVRSPQSNGKIERFHQNYTKLFVFEEKILNAVSLQNKLNDYYYFYNFERVHKSLNF",
+        "domain_start": 174,
+        "domain_end": 348,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "INTG_SPV1C/174-348",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_A4VHC8_STUS1",
+        "family": "rve",
+        "accession": "A4VHC8_STUS1",
+        "description": "Integrase core domain seed representative (A4VHC8_STUS1/126-296)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "RQEHRVGEKLFVDYAGQTVPVIDRHSGEIRRAQVFVAVLGASSYTFAEATWSQQLPDWLGSHTRCFAFLGGVPEIVVPDNLRSAVSKAHRYEPDINPSYRDLAEHYGVAVVPARARKPRDKAKAEVGVQVVERWILAALRNRQFFSLDELNSAISVLLERLNRRPFRKLPG",
+        "domain_start": 126,
+        "domain_end": 296,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "A4VHC8_STUS1/126-296",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_YD11B_YEAST",
+        "family": "rve",
+        "accession": "YD11B_YEAST",
+        "description": "Integrase core domain seed representative (YD11B_YEAST/655-824)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "RLKYQNSYEPFQYLHTDIFGPVHNLPNSAPSYFISFTDETTKFRWVYPLHDRREDSILDVFTTILAFIKNQFQASVLVIQMDRGSEYTNRTLHKFLEKNGITPCYTTTADSRAHGVAERLNRTLLDDCRTQLQCSGLPNHLWFSAIEFSTIVRNSLASPKSKKSARQHAG",
+        "domain_start": 655,
+        "domain_end": 824,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "YD11B_YEAST/655-824",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_YJ41B_YEAST",
+        "family": "rve",
+        "accession": "YJ41B_YEAST",
+        "description": "Integrase core domain seed representative (YJ41B_YEAST/615-784)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "MNNHSTDHEPGSSWCMDIFGPVSSSNADTKRYMLIMVDNNTRYCMTSTHFNKNAETILAQVRKNIQYVETQFDRKVREINSDRGTEFTNDQIEEYFISKGIHHILTSTQDHAANGRAERYIRTIITDATTLLRQSNLRVKFWEYAVTSATNIRNYLEHKSTGKLPLKAIS",
+        "domain_start": 615,
+        "domain_end": 784,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "YJ41B_YEAST/615-784",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_I6X5T4_MYCTU",
+        "family": "rve",
+        "accession": "I6X5T4_MYCTU",
+        "description": "Integrase core domain seed representative (I6X5T4_MYCTU/111-278)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "TTYVAGEIAQCDFWFPPIELPVGFGQTRTAKQLPVLTMVCAYSRWLLAMLLPSRCAEDLFAGWWRLIEALGAVPRVLVWDGEGAIGRWRGGRSELTTECQAFRGTLAAKVLICRPADPEAKGLIERAHDYLERSFLPGRVFASPADFNAQLGAWLALVNTRTRRALGC",
+        "domain_start": 111,
+        "domain_end": 278,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "I6X5T4_MYCTU/111-278",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_O69924_STRCO",
+        "family": "rve",
+        "accession": "O69924_STRCO",
+        "description": "Integrase core domain seed representative (O69924_STRCO/147-313)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "RFEVVPGAQAQVDWGDEGKILAHVGIPKVYSFHMTLSYSRDPFCCFTTSQDLATFFDCHRKAFAHFGGVPMSVVYDRTKTVVRRHVAPGEAVPLHPEAVAFAGHYDFDIDVLAAYRPQGKGRVERQVGIVRDHVLAGRAFSSVEEMNAAFAAWVPFRRAKVHGTHGE",
+        "domain_start": 147,
+        "domain_end": 313,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "O69924_STRCO/147-313",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_P71639_MYCTU",
+        "family": "rve",
+        "accession": "P71639_MYCTU",
+        "description": "Integrase core domain seed representative (P71639_MYCTU/152-317)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "VFGRFEAEHPNALWTGDVLHGIRIDLRKTYLFAFLDDHSRLVPGYRWGHAEDTVRLAAALRPALASRGVPNAVYVDNGSPYVDAWLLRACAKLGVRLVHSTPGRPQGRGKIERFFRTVREQFLVEITGEPDVVGRHYVADLAELNRLFTAWVETVYHRSVHSETGQ",
+        "domain_start": 152,
+        "domain_end": 317,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "P71639_MYCTU/152-317",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "rve_Q9RI04_YERPE",
+        "family": "rve",
+        "accession": "Q9RI04_YERPE",
+        "description": "Integrase core domain seed representative (Q9RI04_YERPE/28-193)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00665",
+        "sequence": "RVETQPGYQLQHDWGEVELEVAGQRCKVNFAVNTLGFSRRFHVFAAPKQDAEHTYESLVRAFRYFGGSVKTVLVDNQKAAVLKNNNGKVVFNSGFLLLAEHYDFLPRACRPRRARTKGKVERMVKYLKDNVFVRYRRFDSFTHVNQQLEQWMADVADKRELRQFRQ",
+        "domain_start": 28,
+        "domain_end": 193,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00665?annotation=alignment:seed",
+          "entry": "PF00665",
+          "seed_name": "Q9RI04_YERPE/28-193",
+          "retrieved_utc": "2026-12-24T07:17:50Z"
+        }
+      },
+      {
+        "id": "RVP_GAG_ALVA",
+        "family": "RVP",
+        "accession": "GAG_ALVA",
+        "description": "Retroviral aspartyl protease seed representative (GAG_ALVA/584-699)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00077",
+        "sequence": "HKDRPLVRVILTNTGSHPVKQRSVYITALLDSGADITIISEEDWPTDWPVMEAANPQIHGIGGGIPMRKSRDMIEVGVINRDGSLERPLLLFPAVAMVRGSILGRDCLQGLGLRLT",
+        "domain_start": 584,
+        "domain_end": 699,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry": "PF00077",
+          "seed_name": "GAG_ALVA/584-699",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "RVP_POL_COYMV",
+        "family": "RVP",
+        "accession": "POL_COYMV",
+        "description": "Retroviral aspartyl protease seed representative (POL_COYMV/1192-1305)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00077",
+        "sequence": "KAEYNGLYNVKVGIKPDNMEPYYINAIVDTGATACLIQISAIPENYYEDAKVTVNFRSVLGIGTSTQMIKAGRILIGEQYFRMPVTYVMNMGLSPGIQMIIGCSFIRSLEGGLR",
+        "domain_start": 1192,
+        "domain_end": 1305,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry": "PF00077",
+          "seed_name": "POL_COYMV/1192-1305",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "RVP_PRO_HTLV2",
+        "family": "RVP",
+        "accession": "PRO_HTLV2",
+        "description": "Retroviral aspartyl protease seed representative (PRO_HTLV2/452-560)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00077",
+        "sequence": "RQQQQPILGVRISVMGQTPQPTQALLDTGADLTVIPQTLVPGPVKLHDTLILGASGQTNTQFKLLQTPLHIFLPFRRSPVILSSCLLDTHNKWTIIGRDALQQCQGLLY",
+        "domain_start": 452,
+        "domain_end": 560,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry": "PF00077",
+          "seed_name": "PRO_HTLV2/452-560",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "RVP_VPK19_HUMAN",
+        "family": "RVP",
+        "accession": "VPK19_HUMAN",
+        "description": "Retroviral aspartyl protease seed representative (VPK19_HUMAN/6-105)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00077",
+        "sequence": "SENRPVCKAIIQGKQFEGLVDTGADVSIIALNQWPKNWPKQKAVTGLVGIGTASEVYQSTEILHCLGPDNQESTVQPMITSIPLNLWGRDLLQQWGAEIT",
+        "domain_start": 6,
+        "domain_end": 105,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry": "PF00077",
+          "seed_name": "VPK19_HUMAN/6-105",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "RVP_PRO_MMTVC",
+        "family": "RVP",
+        "accession": "PRO_MMTVC",
+        "description": "Retroviral aspartyl protease seed representative (PRO_MMTVC/752-849)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00077",
+        "sequence": "DSRPMLHISLNGRRFLGLLDTGADKTCIAGRDWPANWPIHQTESSLQGLGMACGVARSSQPLRWQHEDKSGIIHPFVIPTLPFTLWGRDIMKEIKVRL",
+        "domain_start": 752,
+        "domain_end": 849,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry": "PF00077",
+          "seed_name": "PRO_MMTVC/752-849",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "RVP_POL_HV1H2",
+        "family": "RVP",
+        "accession": "POL_HV1H2",
+        "description": "Retroviral aspartyl protease seed representative (POL_HV1H2/493-586)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00077",
+        "sequence": "LWQRPLVTIKIGGQLKEALLDTGADDTVLEEMSLPGRWKPKMIGGIGGFIKVRQYDQILIEICGHKAIGTVLVGPTPVNIIGRNLLTQIGCTLN",
+        "domain_start": 493,
+        "domain_end": 586,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry": "PF00077",
+          "seed_name": "POL_HV1H2/493-586",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "RVP_POL_XMRV6",
+        "family": "RVP",
+        "accession": "POL_XMRV6",
+        "description": "Retroviral aspartyl protease seed representative (POL_XMRV6/546-638)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00077",
+        "sequence": "PEPRITLKVGGQPVTFLVDTGAQHSVLTQNPGPLSDKSAWVQGATGGKRYRWTTDRKVHLATGKVTHSFLHVPDCPYPLLGRDLLTKLKAQIH",
+        "domain_start": 546,
+        "domain_end": 638,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00077?annotation=alignment:seed",
+          "entry": "PF00077",
+          "seed_name": "POL_XMRV6/546-638",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A3M0L9P3_HIRRU",
+        "family": "Gag_p24",
+        "accession": "A0A3M0L9P3_HIRRU",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0L9P3_HIRRU/98-231)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "EYLPFSYQDKKELCKMQKQFGRSSEIFKGMMKATFNSNEMVPSDIKDLFRCLLTPSEYDLWEGLWKKALKTVLQEIQQTPDAQDSDDNDITHDHLCGEGDLSSANEQIRLLSKSVLDKICNAAEKTFYQIPSPE",
+        "domain_start": 98,
+        "domain_end": 231,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A3M0L9P3_HIRRU/98-231",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A1V4JAM4_PATFA",
+        "family": "Gag_p24",
+        "accession": "A0A1V4JAM4_PATFA",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A1V4JAM4_PATFA/277-407)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "QWSPFDWKKVKQLQSAVMQYSMDNKHVMQLINSFFKGQVLTPTDIRALMELLLPPTGYLLFLDKWQRKVELAVLENVHLPADDPLQLASMDQLLGRRQYADGAAQAALHPRILQQTQVLALAAVKELSNIG",
+        "domain_start": 277,
+        "domain_end": 407,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A1V4JAM4_PATFA/277-407",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A3M0KVQ2_HIRRU",
+        "family": "Gag_p24",
+        "accession": "A0A3M0KVQ2_HIRRU",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0KVQ2_HIRRU/27-157)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "TYSLVNPKDVQAIVKAITDRGINSAMVSTLIDSVFGGDDMLPFDIKQTCRLIFDGAGMIVFKQEWEDNCAKQLALVTGADHPLHGSSLQRLMGTDPTTITPQAQAKGLRAHEVMTTTRAAREAIRSASMVI",
+        "domain_start": 27,
+        "domain_end": 157,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A3M0KVQ2_HIRRU/27-157",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A493TP09_ANAPP",
+        "family": "Gag_p24",
+        "accession": "A0A493TP09_ANAPP",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A493TP09_ANAPP/152-282)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "PGNAFQWDLIKELRKAVSTHGLRAPFTQSLLEYVMAGQLLVPYDCRQIAALILTPKHKLLWEQTWEAGCRLAALGNMQRQPGDPLRGAGVPQLMGTGPFLDPRLQARLNAAILRQAASLALQAMLKLPGAG",
+        "domain_start": 152,
+        "domain_end": 282,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A493TP09_ANAPP/152-282",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A1V4JEW4_PATFA",
+        "family": "Gag_p24",
+        "accession": "A0A1V4JEW4_PATFA",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A1V4JEW4_PATFA/300-429)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "KHVPYSWKVIQDLQKASAQYGPNSPAVMQLIRLLSLEAMTPYDIAHLAQIIFQPVQHELFRNIWQQRAEAQAVVNLQYPETDPRSGNGVDVFLGLGQFSNPQHQAQWPPLVLEQAKAIGFEAIIRTAQLA",
+        "domain_start": 300,
+        "domain_end": 429,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A1V4JEW4_PATFA/300-429",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A218UJA7_9PASE",
+        "family": "Gag_p24",
+        "accession": "A0A218UJA7_9PASE",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A218UJA7_9PASE/182-311)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "THQPFSFKVLKEIRDTVAQHGLGSDEVMHMIRLLVTDLLTPSDIRSVAQALFNPVQFDVFEDKWVSLVASAVRKNATRGQQDPRRVVNADMLMGTGNYVDPRGQAGYDPLVLDQCRTLGLAAMIQALEMA",
+        "domain_start": 182,
+        "domain_end": 311,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A218UJA7_9PASE/182-311",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A3M0JBE0_HIRRU",
+        "family": "Gag_p24",
+        "accession": "A0A3M0JBE0_HIRRU",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0JBE0_HIRRU/136-265)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "TYQPLAWQALTELRDVVRKYGLGSAEVMQVLRSFNASLLTPFDIRSLARALFPPVEYDFFENKWTQLAVRAVERNTTLGPGDPRRMVNIDMLMGTGNYTRAEGQAGYEPLVQEQCQQTGMAALVQTLQLA",
+        "domain_start": 136,
+        "domain_end": 265,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A3M0JBE0_HIRRU/136-265",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A3M0JTL0_HIRRU",
+        "family": "Gag_p24",
+        "accession": "A0A3M0JTL0_HIRRU",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A3M0JTL0_HIRRU/152-281)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "TWTAIPSQDIKELRKAIKDSGICSPYFKQLLKSTLEGHTLTPNDCKTLAGIILTDSQYMLWEFKWRRLLTNVLQMYRQCPDVDLRTLTMSKLTGDPPDDQNDNQVNLPRIALDDIKKMAREAFVPIQPAG",
+        "domain_start": 152,
+        "domain_end": 281,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A3M0JTL0_HIRRU/152-281",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A443S0X1_9ACAR",
+        "family": "Gag_p24",
+        "accession": "A0A443S0X1_9ACAR",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A443S0X1_9ACAR/349-478)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "RYKRLKFKPLKELNSAVKNYGPNAPFTQSMLDSLAEGGYLTPGEWTKVTQAVLSRGQFLSWKADFFDRCQALAQRNQRDPQAPEATWTMDKLTGQGHYLSETRQLRLPTGLLAQVKEAALGAWRMIPSKG",
+        "domain_start": 349,
+        "domain_end": 478,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A443S0X1_9ACAR/349-478",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_GAG_HV1EL",
+        "family": "Gag_p24",
+        "accession": "GAG_HV1EL",
+        "description": "Gag capsid p24 N-terminal domain seed representative (GAG_HV1EL/143-272)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "VHQAISPRTLNAWVKVIEEKAFSPEVIPMFSALSEGATPQDLNTMLNTVGGHQAAMQMLKETINEEAAEWDRLHPVHAGPIAPGQMREPRGSDIAGTTSTLQEQIAWMTSNPPIPVGEIYKRWIIVGLNK",
+        "domain_start": 143,
+        "domain_end": 272,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "GAG_HV1EL/143-272",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A0Q3P3Q0_AMAAE",
+        "family": "Gag_p24",
+        "accession": "A0A0Q3P3Q0_AMAAE",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A0Q3P3Q0_AMAAE/70-198)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "QWEAIDWKLLEKARTAVTQYGLHSQLSRQIITYILHSDLPVPHDINQLVSILLTPSQKIIFERNWQKLCDMEQAKPRRQEDPLYGIQSQMLRGSGQWTHVDSQVTFANEVLYLSRDLALQALFSVPDGN",
+        "domain_start": 70,
+        "domain_end": 198,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A0Q3P3Q0_AMAAE/70-198",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "Gag_p24_A0A0Q3UT56_AMAAE",
+        "family": "Gag_p24",
+        "accession": "A0A0Q3UT56_AMAAE",
+        "description": "Gag capsid p24 N-terminal domain seed representative (A0A0Q3UT56_AMAAE/276-404)",
+        "source": "Pfam seed alignment (InterPro)",
+        "version": "PF00607",
+        "sequence": "NYEKRDWKTLHQAIRTVREQGHKSETGRALIDWLHASEPNIPIDCAELARLLLTPSQYIIWHKEWERLAILEANRPRTPQDPLFGLTSDMLLGRGQYESAVDQVQFPQHLLDVIGQTALRAYSAVPDAG",
+        "domain_start": 276,
+        "domain_end": 404,
+        "organism": "",
+        "license": "Pfam data freely available (CC0); underlying UniProt sequences CC BY 4.0",
+        "provenance": {
+          "url": "https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/PF00607?annotation=alignment:seed",
+          "entry": "PF00607",
+          "seed_name": "A0A0Q3UT56_AMAAE/276-404",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_089185451.1",
+        "family": "ERVK_Pol",
+        "accession": "XP_089185451.1",
+        "description": "uncharacterized protein LOC108176921 [Oryctolagus cuniculus]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MAPMGALQPGIPTPVAIPNGYYKIIIDLKDCFFTIPLHPDDRPYFAFSLPRVNFQGPMQRFHWKVLPQGMANSPTLCQKFVAQAVDPVRLHWPHIYILHYMDDILLAAQNKSDLQDCFTALSKAFLALGLQIAPDKVQLQDPFTYLGLKLQQDLVFVPRIQFRLDCLHTLNDFQKLLGDIQWLRPYLKISNNVLLPLNDILRGDPDPSSPRELTPAAGDALNQVAQAISQQFVSQISYTLPLLFVVLATPHTPTGVFWQKSLMPNKKGQPLFWVHLPISSSKVIAVYLSQVASIIIKARFLSRQYFGKDPDVVVVPYTREQTQFLLQTSDDWGIAMSGFMGVIDNHLPDDPVLQFAQSYSFIFPKNTKSNPIPKAVTVFTDGSSNGMAAFMADNRSHVFKTSYQSAQLVELYAILQVFTQFSSQAVNIYTDSAYVAHSIPLLETSPFLKTTSNAMPLFIQIQKLIRERQQPFYLGHIRAHTSLPGSLSEGNAQADAATRLTFPTTVGSVQEAQNSEGNAQTDAATRLTFPTTVGSVQEAQNSEGNAQTDAATRLTFPIIVGSVQEAQNLHRLHHLNAQSLRLFCKISREQAREIVKKCPSCVTSQPVPHLGVNPRGLLPNQLWQMDVTHFPKFGKLKYLHVSIDTYSGFVFASPHTGEAAKDVISHLITALSVLGKPVKIKTDNGPAYVSTKFKQFCEALHINHITGIPYNPQGQGIVERAHQTLKTWLTRLEATSLSFASPRDRLNHALFVLNFLTLDNNNHSAADRHWHPSPDTAPPMVMWRDPLTSSWHGPDPVLIWGRGSACILDQKQSAPRWLPERLIKQVNPPIPTNNDVVPEPVLGPENAFSLYPQE",
+        "domain_start": 1,
+        "domain_end": 854,
+        "organism": "Oryctolagus cuniculus",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_089185451.1&rettype=fasta",
+          "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_031756329.1",
+        "family": "ERVK_Pol",
+        "accession": "XP_031756329.1",
+        "description": "endogenous retrovirus group K member 6 Pol protein [Xenopus tropicalis]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MKPGDQRPYISVAIYWQGQSKPQTVTALLDTGAEVTLFHGNQKRQSAGIVAIEGLGGQHTLAHKVHCRLQIGKGPIFKARVLISELPDNILGMDILRGQTIHTDAGMYVFGTSVRSFSVSAVKPILRGHAKWTPVYIPPPKHPVNLKQYRIPGGHKEITETIQALLEVGVFRPAVSPFNAPVKKKDGSWRMTVDYRGLNKAAPPLAAAVPDIVSIVEDIAQTAGDWHAVLDLANAFFSIPIAEESQDQFAFTWEGKQYTLTVVPQGYMHSPTLCHGLVARDLAMLPNMDCKFYHYIDDVMISGSSEEQVRKDLQTVVTYMQKRGWAINPEKIQGPATSVRFLGMIWAGPVKSIPQPVLDSIAALKPPKNVKEAQSLLGLLGFWRPFIPHLGLILRPIYNITRKKTEFTWGSEQQLALDTAKETVRTHHSLGPIHPDKPFFLDVAVTDHGMSWGLWQKGPNPRDRKIPLGFWSKQFSTAQKKYSPLEKQLLAAYTALQHVEPTTKQQSVTVRTDLPIAGWVRQEGLQSRTGVAQKQTLQKWKWYLSERGGISSQDPSQLSQQIAGFVNFESNVNQLPPLHAEESLFKEAPPWIELSAEDKLRAWFTDGSAKVTYKGRIWTAAAFQPSSETIIHQTGEGGSSQYAELQAVYMVVQETSGDLIIYTDSWAVFKGLTTWLCIWKKDNWQVNGKELWGGPQVWDFLWCQGKKRCIQVGHVNAHTGNLNNEIVDGLAQVSTAQQEETTLEVLGKWAHSQTGHKGVQGTWQWAQQRGIPLTQIQVKDIIAKCPVCQEAKKWPPLTPLPGKIHRGQKPGQVWQVDYIGPLPGGRGGLKYCATAVDTYSGLVQVFPTKSADQKTTLRLMQLLIQHYGMPQEVQSDNGTHFTGQTVKQWAEDNGVYWVFHIPYYPQGAALIERMNGLLKEQMRKLTPTHTLRGWDKVLQEAVYLLNNRSVGHFTPIQRMLGESGENSSDWVVTVTTKGSTVPLSQSIPVFIHKDLVVGGEEEHTMLQITSISVPTGILDIDPTCDLQFIPDFDLTTQCDWDVDVRKDELGEYCVTIVPFGRAQFKKGQKIGQIVILPKRLQVKGNIYSTQLGTKVWIAPSVTDRGRKTGRKGEIVAWGPGSTALVLIDAEDKPVYVPLHRLLPLP",
+        "domain_start": 1,
+        "domain_end": 1145,
+        "organism": "Xenopus tropicalis",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_031756329.1&rettype=fasta",
+          "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_NP_001133397.1",
+        "family": "ERVK_Pol",
+        "accession": "NP_001133397.1",
+        "description": "endogenous retrovirus group K member 19, envelope [Salmo salar]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MMSSTHQFKVPEVRFHGHILSFTGLKADPEKVKAVLEMPHPSDVKAVQRFVGFVTYLAKFLPRLSEVCEPLRRLMDKDTIWHWLPKHDAAVREIKQLVTQTPVLRYYDVSKPVTIQSDSSQYGLGCCLMQEGQPVAFASRALTPTEQNYAQIEKECLSIVCMPTLPPLPVRAQQYYRRDRSQAPYCYIQQASPECPEMTAEHATGPTKLQPQGGVQARARDVCE",
+        "domain_start": 1,
+        "domain_end": 224,
+        "organism": "Salmo salar",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_001133397.1&rettype=fasta",
+          "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_088387518.1",
+        "family": "ERVK_Pol",
+        "accession": "XP_088387518.1",
+        "description": "uncharacterized protein LOC104578550 [Tinamus guttatus]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MSSVPRAFARVLDPSGGLVLFDQDQQGNCRGTHTPVNWKLLSQLRNTVNESGLHGEPTKQLLNYIWGATVLCAEDIKVIMRMIMTQSQLLLWQAHWQRLCEQSAQVQRDPQDPLHAVTVEQLMGTGPFVTVQMQMYLGPELCVESMRLAREAIAAVKTAPSAPSYMSIKQGREESFNSFIDRVTAAIDRANIPSWMKAALLRQCVLENTNSATRAIILTLPADASVEDMLERMSRIPVGAQAMLVEAVRDVGRDLVQAQQQAFAALAPLRPTERPRQPPQQPTARGNKCFRCGQEGHIRRHCQANNVWCDSCRNASHSTAACSRSGNEAVTASWKFPIPLQWITDRPVWIEQWPLKRESLSAAHELVQEQFRQGHLQLSTSPWNTPIFVIKKKSGKNRLLHDLRAVNAQMQPMGALQPGLPNPAMLPEKWHLLIIDLKDCFYTIHLHPQDSQRFAFTLPSINKEAPAQRFEWVVLPQGMKNSPTLCQLFVDDALRPVRSAWADAIIYHYMDDILIAQELPFTMSQLTFLDKTLKERGLVIAQEKIQQKPPWQYLGWQITDSQVRPQKLEIHTAIRTLNDAQKLLGDLQWLRPIVGIDNDALNRLRPLLQGVDPARPVFLTPEQKTTIWDIAAQITQRWVARRDPTLPVDLTILNTPTQLIGALTQCKKKKGEKTRVLEWLYTSLQPHTTIQQKVEKLAELIMKGRTRVVQITGMEPGVIRIPIKRDLLEWYLQHSGELQASLLSTAADIKVDSIKSPELQWVSRNEWIMPHKRSEVPLADAVTAFTDAGKKSRRAAIAWMEGVEWHHHLLEAEAGDSLQTLELAAVVWAVLRWQNERLNLVTDSLYVAGIVTRIEGARVWDVKNPRLNELLRRLQTALQQRLCPYAVIHIRSHLWTQGLGEGNHRADQLVATAVPLSDFVKAREAHHMFHQNAKGLKSQFNVTMEEARGIVRACPECSHHGPGLGIGVNPRGQGPCELWQMDVTHVPEFGRLKYLHVTIDTFSHFIWATPQAGEKAVHVIRHLTACFAVMGVPNKLKTDNGPAYISEKLRKFYQLWGISHTTGIPHSPTGQAIVERANQTLKRYLQKFQDIRDIQERVLKVLFVLNYLCVFGESEEVPVKKHSGTSNRSNPQEMKVYYRDPCTGKWEGPVEVQFIGRGYMCVITPSGSQWGPARWTRPAIGRSPKADNNSNEESPVSNSSDMGPADAVSTQPRFPCTDRL",
+        "domain_start": 1,
+        "domain_end": 1220,
+        "organism": "Tinamus guttatus",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_088387518.1&rettype=fasta",
+          "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_088376071.1",
+        "family": "ERVK_Pol",
+        "accession": "XP_088376071.1",
+        "description": "uncharacterized protein LOC104577269 [Tinamus guttatus]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MGLFVLPGVIDADYTGEIQIMAYTPYPPLKIERGQRIAQLVPLPQITAGLIPEGMDSRGTKAFGSTGLTLLTLDLKDRPRKTVNIAYKGEEIATTALLDTGADTSIISPDTWPDHWPSHASTHTVTGVGGYTLARRTPTVCLKLDDQQLTVIFSIVPGSADKCAPFGVAAIAWTFPIPITWITEEPVMVKQWPLKRESLEQAHMLVKEQLQQGHLKLSTSPWNTPIFVIKKKSGKYRLLHDLRAVNSQMEPMGALQPGLPNPAMIPENWPILIIDLKDCFYTINLHPNDSKRFAFTLPAINRGEPDKRFEWTVLPQGMRNSPTLCQLYVDAALQPLRQKMSDTVIYHYMDDILFARSREFTEEDLRGISTTLAQYSLVVAPEKIQRSTPWKYLGWTITEQKVRPQKLLLDVKISTLHEAQKLLGDLQWLKPVTGIPNTLLQKLQPLLKGTDPCTPVIVTPTQEKALQHIGRCITDGFVSRRIQDCPIDLTIWHGDDHLLGALTQYKKETGEPRVLEWLSPPLQSRKTIIQKIENLAKLIQKGRLRVIEVTGREPAVIHLPIEKPTLDWYLLNSSDFAEALLGLGAEIRTGSIAPKALQWIGEWSWITRTLREKEPIPNATTAFTDAGKRARRAAVVWKDKEEWKQQILEATPEDSLQTLELLAVTWAVTHLEGPLNVVSDSLYVVGVASRIEDASVKEVSNKRLYQLFLQLKRALKGRTEPYAVIHIRSHKWEVGLGEGNARADRLVMPAENSPLISKELMAREAHSTYHQNAKGLVRQLGIGISEAKAIVRACPICSNHNGGVGLGCGVNPRGLKFNEIWQMDVTHFPSFGRLKYLHVTIDTYSKFIWATAQAGEKATHVIRHLSSCFATMGVPERIKTDNGPAYVSVRVKRWLSVWGVEHVTGIPHSPTGQAIIERAHRTLKQYISKQEDQQDPHTKLNKALYVVNHLCVFGDDRDPAAVKHRAGDDRNESAPDVWVRYRDPRTGVWQGPARVLYWGRGYLCVATPSGTTWVPAKWTKPALPSVESAQVPVQTTDVPEHDEQSSTSEEPAPST",
+        "domain_start": 1,
+        "domain_end": 1055,
+        "organism": "Tinamus guttatus",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_088376071.1&rettype=fasta",
+          "query": "\"endogenous retrovirus group K\" pol AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_KAO3516990.1",
+        "family": "ERVK_Pol",
+        "accession": "KAO3516990.1",
+        "description": "endogenous retrovirus group K member 9 Pol protein [Corchorus olitorius]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MAEFDFLQSLARKELETSPVFPVEEQPSPCVRRAEGDSFSRPSFKDVLIKPTDSLFKVNGDAPLEVSDDEEEEDSDIPCIKLSAEDKRRVRAPWVNALLIYFKGKSLPFKVIYDRIKVLWRLVGRYQAFTLDKGVMLIPKASGGIFDKKTLVQVGNAIGSFIKCDFHTDNNSRVQFARLCVQVPKDKPLIDRVKIGRTKLNVQYENVAMCFSCGLLGHKEENCTKEENVLKLPEADKKGPWMIVSNKRDKREKSRGRSRRRSSVRRRSGTRNRRSRSTQKEGTYWANQDVGPGGYGSNTSSVSKLANNVRPGEEIMLKASLEKLSPTPYCNPKVASCSIDFSSLLEAAGYSPRTVKKSLEQPPSEAPISDNGRIDQLSQLPSQLETSSGGHSESVDRRPDGKRAEPQGVDGRDATIGGLAGYSNPDGGRGPAVAGKTRSQKGDDGKGDLDPNPKEVCPEELSSRSDKDADCSTGDDLPLKGKSEQSLSDGRGTGSGLRMRKVLRCARGRIPKGLFGSIGEGWDGEGEGLGGGLRTTDPIVQIIGHKVVHKMRVIAEFCLQFLTKEMPIA",
+        "domain_start": 1,
+        "domain_end": 569,
+        "organism": "Corchorus olitorius",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=KAO3516990.1&rettype=fasta",
+          "query": "\"endogenous retrovirus group K\" pol",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_KAO3491227.1",
+        "family": "ERVK_Pol",
+        "accession": "KAO3491227.1",
+        "description": "endogenous retrovirus group K member 9 Pol protein [Corchorus olitorius]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MKDNEILKEKLEELLWKGLIRESMSPCDVPTLLTSKKDESWRMRVDSRTKRYVLQEDHSNVSTIAAQMMEMFEEGEKLNEARRKWSNYDKEFYSVVCALETWEHYLVAKGFVLYSDHEALKRVALLVTLRSDILGFDQLRREYAADDDFAEIRNKVFDNQTSGDFYIHDRYLMHENHLCMRRTSLMQQVIRDLHAGGLGRDKTCSIGLSCGEICTGLSQTQLGVDLEFVVVDRFSKMAHLSRTDGQTEAVNRTSGNMVVEMQNDVKQKLEAADKHYRHETFEVGDEVMSYLCAGSILPPAHGLVQKLSTKEKGYGPTHAWIAPRGVPPGRARSKL",
+        "domain_start": 1,
+        "domain_end": 335,
+        "organism": "Corchorus olitorius",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=KAO3491227.1&rettype=fasta",
+          "query": "\"endogenous retrovirus group K\" pol",
+          "retrieved_utc": "2026-12-24T07:17:51Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_088612404.1",
+        "family": "ORF2_like",
+        "accession": "XP_088612404.1",
+        "description": "uncharacterized protein LOC111333413 [Stylophora pistillata]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MCPGLSADLKQIDDSRKTAIINKELTRLNIDVACLQETRLADSGSLRESDYTFFWQGLSQDKPRLHGVGFAVRNSLLATTETPIGGSERILVLRMKTPTGFVNFMSVYAPTLTSSTEAKDQFYEDLEETVSQIPRSESVYLLGDFNARTGSDWQAWPTCLGHFGVGKLNENGQRLLELCCNRGLCITNTYFKCKELHKVSWRHPRSRHWHQLDLVITRRADLSSVLHTRSYHSADCDTDHSLVGSKIRLKPCKIHHAKTKGRPRINTCATADAAKAQSFVETLQEKLANQPTTDVADAKWCHLRDAIYDSAMSAFGRKAHKNADWFEAHWKEMQPVTEAKRIALLAYKQNPCHSTRDALRAAKSKAQQTARRCANKYWQTLCAKIQTAADCGHIRGMYEGIKTATGPMSIKTAPLKAKSGEVITDQSKQLQRWVEHYLELYSTQNIVTDAALDALPRLPVMEELDEMPTLEELSKALDNLACGKAPGKDGIPSEVLKHGKPSILQPLHELLSQCWVEGHIPQDMRDASIVTIYKNKGDRSDCNNYRGISLLSTVGKVFARVTLSRLQSLASRVYPESQCGFRAARSTVDMIFSLRQLQEKCREQQQPLFLAFVDLTKAFDLVSRSGLFQILQKIGCPPKLLAIIAAFHEDMQSTVCFDGATSDAFPVRSGVKQGCVLAPTLFGIFFSMLLQYAFADSSDGVYIRTRADGKLFNIARLRAKTKTFEVLIRELLFADDAALASHSEAGLQRLVDKLSHACKEFGLTISLKKTNILAQDALTPPVITIDNTELEVVDSFTYLGSTVSNKASLDVEISSRIAKAAGVMAKLNKRVWSNDLLSARTKLQVYQSCVLSTLLYGSESWPTYARQEKRLNGFHLRCLRRILLIKWQDRVPNTEVLGRADMPSISTLLIQRRLRWLGHVHRMDPGRLPRQILYGVLREGVRRTGRPLLRFKDVCKRDLQLTEIIPNTWEILASDRNAWRRGVKDGAHRAEMKARAEATIKRGTRKKRQRSDQEATNYICSSCNKDCHSRIGLLSHSRAHQH",
+        "domain_start": 1,
+        "domain_end": 1042,
+        "organism": "Stylophora pistillata",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_088612404.1&rettype=fasta",
+          "query": "retrotransposon ORF2 AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:52Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_087469366.1",
+        "family": "ORF2_like",
+        "accession": "XP_087469366.1",
+        "description": "uncharacterized protein LOC147995338 isoform X1 [Rattus norvegicus]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MDITRSNNHYSLISLNINGLNSPIKRNRLTNWIRNEDPAFCCLQETHLRDKDRHYLRVKGWKTTFQANGQKKQAGVAILISNKINFQLKVIKKDKEGHFIFIKGKIHQDELSILNIYAPNTRAPTYEKETLLKLKTHIAPHTIIVGDFNTPLSSMDRSWKQKLNSDVDRVREVMSQMDLTDIYRTFYPKAKGYTFFSAPHGTFSKIDHIIGQKTGLNRYRKIEIIACVLSDHHGLKLVLNNNKGRMPTYTWKLNNALLNDNLVKEEIKKEIKNFLEFNENEGTTYPNLWDTMKAVLRGKLIALSACRKKQERAYVSSLTAHLKALEQKEANTPRRSRRQEIIKLRAEINQVETKRTIERINRTKSWFFEKINKIDKPLARLRRGHRECVQINKIRNEKGDITTDSEEIQKIIRSYYKNLYSTKLENLQEMDNFLDRYQVSKLNQEQINQLNNPITPKEIEAVIKGLPTKKSPGPDGFSAEFYQTFIEDLIPILTKLFHKIETNGSLPNTFYEATITLIPKPHKDTTKKENFRPISLMNIDAKILNKILANRIQEHIKTIIHHDQVGFIPGMQGWFNIRKTINVIHYINKLKEQNHMIISLDAEKAFDKIQHPFMIKVLERIGIQGPYLKIVKSHIQQTSC",
+        "domain_start": 1,
+        "domain_end": 640,
+        "organism": "Rattus norvegicus",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087469366.1&rettype=fasta",
+          "query": "retrotransposon ORF2 AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:52Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_087500593.1",
+        "family": "ORF2_like",
+        "accession": "XP_087500593.1",
+        "description": "uncharacterized protein LOC148000282 isoform X1 [Rattus norvegicus]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MVQQTRSEVISQWESQDERGKNYTFNFLLLQTGFSPNTVKKLLNSVDTGMEKQHEKRVVNDEIYIHRSCIFKPKMKLKDSQVFLDISSGSGGIGEDPRASGFRAVKCRDDTIRQNSFRDQCILCSTLYQMQRYQVSKLNQEQINQLNNPIPPKEIEAVIKGLPTKKSPGPDGFSAEFYQTFIEDLIPILSKLFHKIETDGPLPNSFYEATITLIPKPHKDTTKKENFRPISLMNIDAKILNKILANRIQEHIKTIIHHDQVGFIPGMQGWFNIRKTINVIHYINKLKEQNHMIISLDAEKAFDKIQHPFMIKVLERIGIQGPYLNIVKAIYSKPVANIKLNGEKLEAIPLKSGTRQGCPLSPYLFNIVLEVLARAIRQQKEIKGIQIGKEEVKISLFADDMIVYLSDPKSSTRELLKLINNFSKVAGYKINSNKSVAFLYTKEKQAEKEIRETTPFIIDPNNIKYLGVTLTKQVKDLYNKNFKTLRKEIEEDLRRWKDLPCSWIGRINIVKMAILPKAIYRFNAIPIKIPIQFFKELDRTICKFIWNNKKPRIAKAILNNKRTSGGITIPELKQYYRAIVIKTAWYWYRDRQIDQWNRIEDPEMNPHTYGHLIFDKGAKTIQWKKDSIFSKWCWFNWRSTCRRMQIDPCLSPCTKLKSKWIKDLHIKPDTLKLIEEKLGKHLEHMGTGKNFLNKTPMAYALRSRIDKWDLIKLQSFCKAKDTVVRTKRQPTDWEKIFTNPTTDRGLISKIYKELKKLDRRETNNPIKKWGSELNKQFTAEECRMAEKHLKKCSTSLVIREMQIKTTLRFHLTPVRMAKIKNSALFIIARKWKEPRCPSTEEWIQKMWYIYTMEYYSAIKNNESMKFVGKWLELENIILSELTQSQKDIHGGHLHILARVSSHGLWTVGNVWLTGGWESMTAPILGDDHGSDGTGECELQNVGAQYGTQDQVTPLQGAKTLHPPPWPPIKPAKRIEHNSRRATGKDQEEGSVKNCMEDDLLVNATLKFLTILNRKGRYLASCIAFIGRIMTFFFFFVFRLLHPQNPCENAGCDGFPVRVLEACGSMQISRRYPSSSEEPVSKNQDSKNAQAAENRRETFMGLDNDVAVDGSKSTENKSNNRQKELHQIRASGHQRQVTSWKAT",
+        "domain_start": 1,
+        "domain_end": 1142,
+        "organism": "Rattus norvegicus",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087500593.1&rettype=fasta",
+          "query": "retrotransposon ORF2 AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:52Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_087420142.1",
+        "family": "ORF2_like",
+        "accession": "XP_087420142.1",
+        "description": "uncharacterized protein LOC148004034 isoform X2 [Rattus norvegicus]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MSQMELTDIYRTFYPKAKGYTFFSAPHGTFSKIDHIIGQKTGLNRYRKIEIIPCVLSDHHGLKLVFNNNKGRMPTYTWKLNNALLNDNLVKEEIKKEIKNFLEFNENEDTTYPNLWDTMKAVLRGKLIALSACRKKQERAYVNSLTAHLKALKQKEANTPRRSRRQEIIKLRAEINLVETKRTIERINRTKSWFFEKINKIDKPLARLTRGHRECVQINKIRNEKGDITTDSEEIQKIIRSYYKNLYSTKLENLQEMDNFLDRYQVSKLNQEQINQLNNPITPKEIEAVIKGLPTKKSPGPDKFIAEFYQTFIEDLIPILSKLFHKIETDGALPNSFYEATITLIPKPHKDTTKKENFRPISLMNIDAKILNKILANRIQEHIKTIIHHDQVGFIPGMQGWFNIRKTINVIHYINKLKEQNHMIISLDAEKAFDKIQHPFMIKLLERIGIQGPYLNIVKAIYSKPVANIKLNGEKLEAIPLKSGTRQGCPLSPYLFNIVLEVLARAIRQQKEIKGIQIGKEEVKISLFADDMIVYLSDPKSSIRELLKLINNFSKVAGYKINSNKSVAFLYTKEKQAEKEIGETTPFIIDPNNIKYLGVTLTKQVKDLYNKNFKILRKEIEEDLRRWKDLPCSWIGRINLVKMAILPKAIYRFNAIPIKIPIQFFKELDRTICKFIWNNKKPRIAKAILNNKRTSEGITIPELKQYYRAIVIKNCMVLVQRQTDRPME",
+        "domain_start": 1,
+        "domain_end": 728,
+        "organism": "Rattus norvegicus",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087420142.1&rettype=fasta",
+          "query": "retrotransposon ORF2 AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:52Z"
+        }
+      },
+      {
+        "id": "NCBI_XP_087223766.1",
+        "family": "ORF2_like",
+        "accession": "XP_087223766.1",
+        "description": "uncharacterized protein LOC147875836 [Spodoptera litura]",
+        "source": "NCBI Protein (RefSeq)",
+        "version": "as retrieved 2026-12-24",
+        "sequence": "MDINAIRDALACDPAAARRHDDPRSHGVKCATGHTGVTHRAQCGVNAAGEGGRTSRNQRSLRRVATLATWNVRGMIREVKREMIDEEQSAYKLDLLGLSETHMRGTGFYKTNRGHTVYFSGPESESKNGVAISVTAEMDKCVLEYNPVSDRIITVKLNTQPCRMNIIQVYAPTSAADEETIEAFYNKLEDTYNSLPRREINIVMGDMNAKVGSTVGDDHLREVVGRFGLGERNERGDRWLQFCAANSLTIMNTWFQHHPRRLYTWTSPGDRTRNQIDYIAVPQRWKSCIMNTKTYPGADCSSDHSLLVSRMSIKLKKCPRVTDKKKRRLTPGEQIKFKARFQQEITAAPIDGGLSVNNGWDRFKELLQVAHRESQTGTSGAPRYSWLSDETWDIIKEKKELLKHLSKDDDRERYKSLSREVQRRCRQNKNKHYNNICTEIEDHAQNMQSRELFMKIKSITREFKPRTWAVEDTNGRLITDIDGVVNRWREYCETLYADPAASEDPQDNFNSIPLEPEILKSEIEFAIKKLKANKSPGIDAIFAEDLKQIGDSGVNFLQNLCNQIWRTGCWPKEWRESVLIPLHKKGSTKSCGNYRTVALISHVSKVLLYVVNERLKAFLQWQIPVEQAGFVKGRGTREQIANIRQIIEKCREFNIPMFMCFVDYSKAFDCVRWECLWKILGEMGVPKHLVALIANLYRDGSTVVKVNSVLSHPFRPRRGVRQGCILSPILFNIYGEYIMRRALEGWERGLSVGGRRISNLRYADDTTLFASSESEMAELIARVEKESELVGLTINKNKTKVLVVDRMGTCTRSHELRDLEFVDRFIYLGSLIDGGGGSDGEIRRRIQMSKSAMTKLTKIWKDRNICRKTKVRLMRALVFSIFLYGAESWTLRKTERAKIDAFEMWCWRRMLRIPWTARRTNVSILKEIGITTRLSTVCLQRILTYFGHIARRDPNNLEKLVVVGRVNGKRPRGRSPTRWLDAVKNLTGLTVPQAIKTAEDRGVWRRVVHQVTRAPD",
+        "domain_start": 1,
+        "domain_end": 1016,
+        "organism": "Spodoptera litura",
+        "license": "NCBI/RefSeq data are in the public domain (US Government work)",
+        "provenance": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=XP_087223766.1&rettype=fasta",
+          "query": "retrotransposon ORF2 AND refseq[filter]",
+          "retrieved_utc": "2026-12-24T07:17:52Z"
+        }
+      }
+    ],
+    "release": "116",
+    "created_utc": "2026-12-24T07:17:49Z"
+  }
+}

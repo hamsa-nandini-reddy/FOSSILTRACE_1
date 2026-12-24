@@ -1,0 +1,632 @@
+[
+  {
+    "family": "RVT_1",
+    "accession": "A0A010R5B0",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 1098,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010R5B0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A010R791",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 1125,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010R791.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A010RIR4",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 757,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010RIR4.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A011MSW7",
+    "organism": "Candidatus Accumulibacter adjunctus",
+    "length": 316,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011MSW7.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A011NS48",
+    "organism": "Accumulibacter regalis",
+    "length": 260,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011NS48.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A011NVZ0",
+    "organism": "Accumulibacter regalis",
+    "length": 397,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011NVZ0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A011P5C5",
+    "organism": "Accumulibacter regalis",
+    "length": 353,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011P5C5.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A011QIV2",
+    "organism": "Accumulibacter regalis",
+    "length": 305,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011QIV2.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A011QLJ0",
+    "organism": "Accumulibacter regalis",
+    "length": 269,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011QLJ0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_1",
+    "accession": "A0A011QME3",
+    "organism": "Accumulibacter regalis",
+    "length": 445,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011QME3.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A015J5I9",
+    "organism": "Rhizophagus irregularis (strain DAOM 197198w)",
+    "length": 1303,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A015J5I9.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A015NAW4",
+    "organism": "Rhizophagus irregularis (strain DAOM 197198w)",
+    "length": 514,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A015NAW4.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A017S049",
+    "organism": "Aspergillus ruber (strain CBS 135680)",
+    "length": 1220,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A017S049.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A017S0R5",
+    "organism": "Aspergillus ruber (strain CBS 135680)",
+    "length": 1446,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A017S0R5.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A023F102",
+    "organism": "Triatoma infestans",
+    "length": 1311,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A023F102.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A024GIW0",
+    "organism": "Albugo candida",
+    "length": 1876,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A024GIW0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A024GK71",
+    "organism": "Albugo candida",
+    "length": 474,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A024GK71.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A024GL75",
+    "organism": "Albugo candida",
+    "length": 504,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A024GL75.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A059QBK0",
+    "organism": "Phaseolus vulgaris",
+    "length": 1471,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059QBK0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVT_2",
+    "accession": "A0A060S241",
+    "organism": "Pycnoporus cinnabarinus",
+    "length": 1053,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A060S241.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A010Q9R7",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 295,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010Q9R7.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A010R6B3",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 421,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010R6B3.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A010RCF0",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 219,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010RCF0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A010RE64",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 326,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010RE64.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A010RKN3",
+    "organism": "Colletotrichum fioriniae PJ7",
+    "length": 415,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010RKN3.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A010ZTM1",
+    "organism": "Cryptosporangium arvum DSM 44712",
+    "length": 671,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A010ZTM1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A011LX29",
+    "organism": "Mannheimia granulomatis",
+    "length": 153,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011LX29.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A011M7G1",
+    "organism": "Candidatus Accumulibacter adjunctus",
+    "length": 153,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011M7G1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A011QN04",
+    "organism": "Accumulibacter regalis",
+    "length": 151,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011QN04.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RNase_H",
+    "accession": "A0A011U170",
+    "organism": "Aquamicrobium defluvii",
+    "length": 174,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011U170.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011LY99",
+    "organism": "Mannheimia granulomatis",
+    "length": 600,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011LY99.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011MMD5",
+    "organism": "Candidatus Accumulibacter adjunctus",
+    "length": 512,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011MMD5.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011NGV6",
+    "organism": "Candidatus Accumulibacter adjunctus",
+    "length": 217,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011NGV6.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011NPZ5",
+    "organism": "Accumulibacter regalis",
+    "length": 251,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011NPZ5.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011PFI0",
+    "organism": "Accumulibacter regalis",
+    "length": 499,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011PFI0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011PQX2",
+    "organism": "Accumulibacter regalis",
+    "length": 153,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011PQX2.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011PT21",
+    "organism": "Accumulibacter regalis",
+    "length": 442,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011PT21.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011QCA6",
+    "organism": "Accumulibacter regalis",
+    "length": 322,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011QCA6.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011QDV9",
+    "organism": "Accumulibacter regalis",
+    "length": 132,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011QDV9.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "rve",
+    "accession": "A0A011QHI4",
+    "organism": "Accumulibacter regalis",
+    "length": 137,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A011QHI4.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A024AGE4",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 1003,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A024AGE4.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A059WBJ1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 938,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WBJ1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A059WBM1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 902,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WBM1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A059WGI6",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 902,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WGI6.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A059WGL1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 902,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WGL1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A059XIB4",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 912,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059XIB4.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A059XMJ3",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 902,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059XMJ3.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A068A9T4",
+    "organism": "Human immunodeficiency virus 2",
+    "length": 987,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A068A9T4.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A068A9T5",
+    "organism": "Human immunodeficiency virus 2",
+    "length": 987,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A068A9T5.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "zf-Integrase",
+    "accession": "A0A068AA84",
+    "organism": "Human immunodeficiency virus 2",
+    "length": 985,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A068AA84.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A022PPM0",
+    "organism": "Erythranthe guttata",
+    "length": 1098,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A022PPM0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A023PR13",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 499,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A023PR13.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A023PR18",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 499,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A023PR18.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A023PR31",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 499,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A023PR31.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A023PRR2",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 499,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A023PRR2.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A023PSW5",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 499,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A023PSW5.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A024AGE4",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 1003,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A024AGE4.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A059UAG7",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 99,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059UAG7.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A059WBJ1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 938,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WBJ1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "RVP",
+    "accession": "A0A059WBM1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 902,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WBM1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A024AFZ0",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 507,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A024AFZ0.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A059WBI1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 502,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WBI1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A059WBK8",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 497,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WBK8.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A059WHK1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 500,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WHK1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A059WHM7",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 479,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WHM7.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A059WMC2",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 508,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A059WMC2.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A068ETE1",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 504,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A068ETE1.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A068ETP8",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 503,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A068ETP8.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A068ETR6",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 504,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A068ETR6.fasta",
+    "license": "UniProt CC BY 4.0"
+  },
+  {
+    "family": "Gag_p24",
+    "accession": "A0A068EYU3",
+    "organism": "Human immunodeficiency virus type 1",
+    "length": 498,
+    "source": "InterPro/Pfam UniProt members + UniProt REST",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A068EYU3.fasta",
+    "license": "UniProt CC BY 4.0"
+  }
+]

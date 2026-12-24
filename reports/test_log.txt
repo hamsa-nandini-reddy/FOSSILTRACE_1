@@ -1,0 +1,41 @@
+........................................................................ [ 82%]
+...............                                                          [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                       Stmts   Miss  Cover
+--------------------------------------------------------------
+fossiltrace\__init__.py                        4      0   100%
+fossiltrace\acquisition.py                   624    526    16%
+fossiltrace\align.py                         164      0   100%
+fossiltrace\benchmark.py                     430    324    25%
+fossiltrace\candidates.py                     74      2    97%
+fossiltrace\config.py                         81      4    95%
+fossiltrace\dashboard\__init__.py              1      0   100%
+fossiltrace\dashboard\common.py              125     17    86%
+fossiltrace\dashboard\pages_bench.py         227     74    67%
+fossiltrace\dashboard\pages_evolution.py     252     86    66%
+fossiltrace\dashboard\pages_genome.py        238     30    87%
+fossiltrace\dashboard\pages_homology.py      248     54    78%
+fossiltrace\dashboard\pages_overview.py      206     28    86%
+fossiltrace\dashboard\pages_user.py          261    140    46%
+fossiltrace\evolution.py                      58      2    97%
+fossiltrace\experiments.py                   129     13    90%
+fossiltrace\genome.py                        343     74    78%
+fossiltrace\hmm.py                           311     29    91%
+fossiltrace\homology.py                       47      4    91%
+fossiltrace\phylogeny.py                     260     58    78%
+fossiltrace\pipeline.py                      700    247    65%
+fossiltrace\references.py                    176     43    76%
+fossiltrace\reporting.py                     311     16    95%
+fossiltrace\simulation.py                    316    226    28%
+fossiltrace\statistics.py                    114     36    68%
+fossiltrace\translate.py                     153     17    89%
+fossiltrace\utils.py                          92     29    68%
+fossiltrace\validation.py                    175     37    79%
+--------------------------------------------------------------
+TOTAL                                       6120   2116    65%
+Coverage HTML written to dir reports/coverage_html
+Coverage XML written to file reports/coverage.xml
+87 passed in 38.41s
+EXIT:0

@@ -1,0 +1,89 @@
+[  2.0%] Building fragments from genomic regions / uploaded sequences
+[  8.8%] Profile-HMM scan: 200/10550 fragments
+[ 10.0%] Profile-HMM scan: 500/10550 fragments
+[ 11.2%] Profile-HMM scan: 800/10550 fragments
+[ 12.4%] Profile-HMM scan: 1100/10550 fragments
+[ 13.6%] Profile-HMM scan: 1400/10550 fragments
+[ 14.8%] Profile-HMM scan: 1700/10550 fragments
+[ 16.0%] Profile-HMM scan: 2000/10550 fragments
+[ 17.2%] Profile-HMM scan: 2300/10550 fragments
+[ 18.4%] Profile-HMM scan: 2600/10550 fragments
+[ 19.5%] Profile-HMM scan: 2900/10550 fragments
+[ 20.7%] Profile-HMM scan: 3200/10550 fragments
+[ 21.9%] Profile-HMM scan: 3500/10550 fragments
+[ 23.1%] Profile-HMM scan: 3800/10550 fragments
+[ 23.9%] Profile-HMM scan: 4000/10550 fragments
+[ 25.1%] Profile-HMM scan: 4300/10550 fragments
+[ 25.5%] Profile-HMM scan: 4400/10550 fragments
+[ 26.7%] Profile-HMM scan: 4700/10550 fragments
+[ 27.9%] Profile-HMM scan: 5000/10550 fragments
+[ 29.1%] Profile-HMM scan: 5300/10550 fragments
+[ 29.9%] Profile-HMM scan: 5500/10550 fragments
+[ 31.1%] Profile-HMM scan: 5800/10550 fragments
+[ 32.3%] Profile-HMM scan: 6100/10550 fragments
+[ 33.5%] Profile-HMM scan: 6400/10550 fragments
+[ 34.7%] Profile-HMM scan: 6700/10550 fragments
+[ 35.9%] Profile-HMM scan: 7000/10550 fragments
+[ 37.1%] Profile-HMM scan: 7300/10550 fragments
+[ 38.7%] Profile-HMM scan: 7700/10550 fragments
+[ 39.8%] Profile-HMM scan: 8000/10550 fragments
+[ 41.0%] Profile-HMM scan: 8300/10550 fragments
+[ 42.2%] Profile-HMM scan: 8600/10550 fragments
+[ 43.4%] Profile-HMM scan: 8900/10550 fragments
+[ 44.6%] Profile-HMM scan: 9200/10550 fragments
+[ 45.8%] Profile-HMM scan: 9500/10550 fragments
+[ 47.0%] Profile-HMM scan: 9800/10550 fragments
+[ 48.2%] Profile-HMM scan: 10100/10550 fragments
+[ 49.8%] Profile-HMM scan: 10500/10550 fragments
+[ 51.5%] Pairwise alignment: 800/10550 fragments
+[ 53.4%] Pairwise alignment: 1800/10550 fragments
+[ 65.7%] Pairwise alignment: 8300/10550 fragments
+[ 72.0%] Selecting candidate fragments for empirical calibration
+[ 72.0%] Empirical calibration: 0/200 candidates
+[ 73.2%] Empirical calibration: 10/200 candidates
+[ 74.5%] Empirical calibration: 20/200 candidates
+[ 75.8%] Empirical calibration: 30/200 candidates
+[ 77.0%] Empirical calibration: 40/200 candidates
+[ 78.2%] Empirical calibration: 50/200 candidates
+[ 79.5%] Empirical calibration: 60/200 candidates
+[ 80.8%] Empirical calibration: 70/200 candidates
+[ 82.0%] Empirical calibration: 80/200 candidates
+[ 83.2%] Empirical calibration: 90/200 candidates
+[ 84.5%] Empirical calibration: 100/200 candidates
+[ 85.8%] Empirical calibration: 110/200 candidates
+[ 87.0%] Empirical calibration: 120/200 candidates
+[ 88.2%] Empirical calibration: 130/200 candidates
+[ 89.5%] Empirical calibration: 140/200 candidates
+[ 90.8%] Empirical calibration: 150/200 candidates
+[ 92.0%] Empirical calibration: 160/200 candidates
+[ 93.2%] Empirical calibration: 170/200 candidates
+[ 94.5%] Empirical calibration: 180/200 candidates
+[ 95.8%] Empirical calibration: 190/200 candidates
+[ 99.0%] Scan complete
+[ 95.0%] Exploratory phylogenetic analysis
+[100.0%] Built-in investigation completed
+experiment_id: FT-BUILTIN-20261224-074547-3f37
+{
+  "regions": 44,
+  "focal_erv_elements": 15,
+  "fragments": 10550,
+  "hmm_scanned": 10550,
+  "pairwise_screened": 679,
+  "calibrated_candidates": 200,
+  "focal_candidates": 150,
+  "categories": {
+    "Independently supported candidate": 18,
+    "Statistically supported candidate": 44,
+    "Exploratory candidate": 114,
+    "Uninformative similarity": 24
+  },
+  "focal_categories": {
+    "Uninformative similarity": 24,
+    "Independently supported candidate": 18,
+    "Statistically supported candidate": 0,
+    "Exploratory candidate": 108
+  },
+  "statistically_supported_or_higher": 62,
+  "focal_statistically_supported_or_higher": 18
+}
+EXIT:0

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Caches and download cache (reproducible with scripts/build_dataset.py)
+build_cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Local logs and scratch
+*.log
+*.tmp
+dist/
+*.zip
+
+# Tool metadata
+.freebuff/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.streamlit/secrets.toml
+
+# Local user uploads are private: never commit real user experiments
+experiments/user/*
+!experiments/user/.gitkeep

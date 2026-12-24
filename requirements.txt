@@ -1,0 +1,18 @@
+# FOSSILTRACE runtime requirements (Python 3.11+; tested on Python 3.12.10)
+# The core pipeline and dashboard need only these packages. No external
+# bioinformatics executables (BLAST+, HMMER, MAFFT) are required.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+matplotlib==3.11.2
+streamlit==1.69.0
+reportlab==5.2.0
+pillow==13.0.0
+requests==2.34.2
+
+# Optional acceleration/back-ends. FOSSILTRACE runs without them (own ftpv
+# profile-HMM engine and Smith-Waterman BLOSUM62 aligner) and reports their
+# availability truthfully on the Documentation page. Uncomment only if your
+# environment permits their compiled extensions.
+# biopython==1.89
+# pyhmmer==0.12.1

@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use FOSSILTRACE, please cite this software and the primary sources listed in docs/references.md."
+title: "FOSSILTRACE: Reconstructing Ancient Mobile-Element Evolution from Degraded Genomic Protein Fossils"
+abstract: >-
+  FOSSILTRACE is an independent computational genomics and evolutionary biology
+  platform for detecting degraded protein-coding remnants of ancient mobile
+  genetic elements and viral integrations in vertebrate genomes. It combines
+  six-frame translation, a custom profile-HMM engine, Smith-Waterman alignment,
+  composition-preserving empirical calibration with Benjamini-Hochberg FDR,
+  cross-species comparative evidence and an explicit five-level evidence
+  framework, with separate pathways for built-in real biological data and
+  user-uploaded datasets.
+type: software
+version: "1.0.0"
+date-released: "2026-12-24"
+license: MIT
+keywords:
+  - endogenous retroviruses
+  - transposable elements
+  - protein fossils
+  - profile hidden Markov models
+  - homology detection
+  - comparative genomics
+  - evolutionary biology
+  - bioinformatics
+authors:
+  - name: "FOSSILTRACE contributors"
+repository-code: "https://example.org/fossiltrace"
+preferred-citation:
+  type: software
+  title: "FOSSILTRACE"
+  year: 2026
+  authors:
+    - name: "FOSSILTRACE contributors"
+  version: "1.0.0"
+  license: MIT
+references:
+  - type: article
+    title: "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs"
+    authors:
+      - family-names: Altschul
+        given-names: S.
+    year: 1997
+    journal: "Nucleic Acids Research"
+    volume: 25
+    start: 3389
+    end: 3402
+    doi: "10.1093/nar/25.17.3389"
+  - type: article
+    title: "Origin and evolution of retroelements based upon their reverse transcriptase sequences."
+    authors:
+      - family-names: Xiong
+        given-names: Y.
+      - family-names: Eickbush
+        given-names: T. H.
+    year: 1990
+    journal: "The EMBO Journal"
+    volume: 9
+    start: 3353
+    end: 3362
+    doi: "10.1002/j.1460-2075.1990.tb07536.x"

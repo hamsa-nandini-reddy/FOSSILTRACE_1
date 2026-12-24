@@ -1,0 +1,211 @@
+level,condition,parameter,seed,sequence_id,hmm_bits,pairwise_score,pairwise_ref,pairwise_pct_identity,low_complexity_fraction,integrated_score,detected_hmm,detected_pairwise,detected_integrated,substitution_rate,n_fragments,frames_used
+protein,substitution,0.0,11,A0A010R5B0,106.885,337.0,RVT_1_Q01379_NEUCS,0.0,0.0,6.8787,True,True,True,,,
+protein,substitution,0.0,11,A0A010R791,78.75,270.0,RVT_1_Q01379_NEUCS,0.0,0.0258,5.2771,True,True,True,,,
+protein,substitution,0.0,11,A0A010RIR4,73.557,268.0,RVT_1_Q01379_NEUCS,0.0,0.0,5.1028,True,True,True,,,
+protein,substitution,0.0,11,A0A011MSW7,42.272,54.0,RVT_1_Q93139_BOMMO,0.0,0.0443,1.8877,True,True,True,,,
+protein,substitution,0.0,29,A0A010R5B0,106.885,337.0,RVT_1_Q01379_NEUCS,0.0,0.0,6.8787,True,True,True,,,
+protein,substitution,0.0,29,A0A010R791,78.75,270.0,RVT_1_Q01379_NEUCS,0.0,0.0258,5.2771,True,True,True,,,
+protein,substitution,0.0,29,A0A010RIR4,73.557,268.0,RVT_1_Q01379_NEUCS,0.0,0.0,5.1028,True,True,True,,,
+protein,substitution,0.0,29,A0A011MSW7,42.272,54.0,RVT_1_Q93139_BOMMO,0.0,0.0443,1.8877,True,True,True,,,
+protein,substitution,0.0,47,A0A010R5B0,106.885,337.0,RVT_1_Q01379_NEUCS,0.0,0.0,6.8787,True,True,True,,,
+protein,substitution,0.0,47,A0A010R791,78.75,270.0,RVT_1_Q01379_NEUCS,0.0,0.0258,5.2771,True,True,True,,,
+protein,substitution,0.0,47,A0A010RIR4,73.557,268.0,RVT_1_Q01379_NEUCS,0.0,0.0,5.1028,True,True,True,,,
+protein,substitution,0.0,47,A0A011MSW7,42.272,54.0,RVT_1_Q93139_BOMMO,0.0,0.0443,1.8877,True,True,True,,,
+protein,substitution,0.2,11,A0A010R5B0,25.873,151.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.375,True,True,True,,,
+protein,substitution,0.2,11,A0A010R791,26.636,157.0,RVT_1_Q01379_NEUCS,0.0,0.0124,2.4546,True,True,True,,,
+protein,substitution,0.2,11,A0A010RIR4,50.284,188.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.5373,True,True,True,,,
+protein,substitution,0.2,11,A0A011MSW7,17.643,47.0,RVT_1_YTX2_XENLA,0.0,0.0,1.0472,True,False,True,,,
+protein,substitution,0.2,29,A0A010R5B0,63.585,195.0,RVT_1_Q01379_NEUCS,0.0,0.0373,4.0174,True,True,True,,,
+protein,substitution,0.2,29,A0A010R791,17.958,175.0,RVT_1_Q01379_NEUCS,0.0,0.0116,2.3604,True,True,True,,,
+protein,substitution,0.2,29,A0A010RIR4,44.533,187.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.3424,True,True,True,,,
+protein,substitution,0.2,29,A0A011MSW7,31.147,41.0,RVT_1_Q07995_CHITU,0.0,0.038,1.4006,True,False,True,,,
+protein,substitution,0.2,47,A0A010R5B0,51.826,196.0,RVT_1_Q01379_NEUCS,0.0,0.0109,3.6632,True,True,True,,,
+protein,substitution,0.2,47,A0A010R791,50.129,179.0,RVT_1_Q01379_NEUCS,0.0,0.0116,3.4345,True,True,True,,,
+protein,substitution,0.2,47,A0A010RIR4,32.665,186.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.951,True,True,True,,,
+protein,substitution,0.2,47,A0A011MSW7,20.175,39.0,RVT_1_YTX2_XENLA,0.0,0.038,1.0278,True,False,True,,,
+protein,substitution,0.4,11,A0A010R5B0,18.638,103.0,RVT_1_Q01379_NEUCS,0.0,0.0109,1.6463,True,True,True,,,
+protein,substitution,0.4,11,A0A010R791,20.486,84.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.5169,True,True,True,,,
+protein,substitution,0.4,11,A0A010RIR4,15.304,116.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.6776,False,True,True,,,
+protein,substitution,0.4,11,A0A011MSW7,18.703,46.0,RVT_1_Q26816_9TRYP,0.0,0.0411,1.0505,True,False,True,,,
+protein,substitution,0.4,29,A0A010R5B0,21.912,108.0,RVT_1_Q01379_NEUCS,0.0,0.0118,1.8021,True,True,True,,,
+protein,substitution,0.4,29,A0A010R791,19.24,81.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.4462,True,True,True,,,
+protein,substitution,0.4,29,A0A010RIR4,45.727,113.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.6241,True,True,True,,,
+protein,substitution,0.4,29,A0A011MSW7,18.906,41.0,RVT_1_O62658_CANLF,0.0,0.0,1.0265,True,False,True,,,
+protein,substitution,0.4,47,A0A010R5B0,19.795,105.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.7094,True,True,True,,,
+protein,substitution,0.4,47,A0A010R791,15.855,73.0,RVT_1_Q01379_NEUCS,0.0,0.0107,1.2503,True,True,True,,,
+protein,substitution,0.4,47,A0A010RIR4,41.239,116.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.5106,True,True,True,,,
+protein,substitution,0.4,47,A0A011MSW7,11.623,39.0,RVT_1_YTX2_XENLA,0.0,0.0,0.7721,False,False,False,,,
+protein,substitution,0.6,11,A0A010R5B0,20.491,70.0,RVT_1_Q01379_NEUCS,0.0,0.0219,1.363,True,True,True,,,
+protein,substitution,0.6,11,A0A010R791,20.061,67.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.3294,True,True,True,,,
+protein,substitution,0.6,11,A0A010RIR4,13.743,53.0,RVT_1_Q26816_9TRYP,0.0,0.0,0.9833,False,True,False,,,
+protein,substitution,0.6,11,A0A011MSW7,12.325,35.0,RVT_1_RTJK_DROME,0.0,0.0,0.7537,False,False,False,,,
+protein,substitution,0.6,29,A0A010R5B0,16.902,53.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.0848,True,True,True,,,
+protein,substitution,0.6,29,A0A010R791,16.305,60.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.1372,True,True,True,,,
+protein,substitution,0.6,29,A0A010RIR4,11.698,45.0,RVT_1_Q9YGS2_TAKRU,0.0,0.0,0.8358,False,False,False,,,
+protein,substitution,0.6,29,A0A011MSW7,12.304,41.0,RVT_1_O96546_LYMDI,0.0,0.0,0.8144,False,False,False,,,
+protein,substitution,0.6,47,A0A010R5B0,14.789,43.0,RVT_1_Q26816_9TRYP,0.0,0.0,0.9147,False,False,False,,,
+protein,substitution,0.6,47,A0A010R791,12.651,40.0,RVT_1_Q9YGS2_TAKRU,0.0,0.0,0.8153,False,False,False,,,
+protein,substitution,0.6,47,A0A010RIR4,12.722,50.0,RVT_1_Q07995_CHITU,0.0,0.0198,0.9099,False,True,False,,,
+protein,substitution,0.6,47,A0A011MSW7,13.413,47.0,RVT_1_O01419_BOMMO,0.0,0.0,0.9114,False,False,False,,,
+protein,indel,0.01,11,A0A010R5B0,64.763,258.0,RVT_1_Q01379_NEUCS,0.0,0.0,4.7181,True,True,True,,,
+protein,indel,0.01,11,A0A010R791,52.602,168.0,RVT_1_Q01379_NEUCS,0.0,0.015,3.3997,True,True,True,,,
+protein,indel,0.01,11,A0A010RIR4,33.324,160.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.7063,True,True,True,,,
+protein,indel,0.01,11,A0A011MSW7,18.756,43.0,RVT_1_O44316_DROMR,0.0,0.0,1.0421,True,False,True,,,
+protein,indel,0.01,29,A0A010R5B0,46.867,200.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.5502,True,True,True,,,
+protein,indel,0.01,29,A0A010R791,59.482,170.0,RVT_1_Q01379_NEUCS,0.0,0.0178,3.6397,True,True,True,,,
+protein,indel,0.01,29,A0A010RIR4,34.484,156.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.7027,True,True,True,,,
+protein,indel,0.01,29,A0A011MSW7,20.7,36.0,RVT_1_Q9YGS2_TAKRU,0.0,0.0,1.0329,True,False,True,,,
+protein,indel,0.01,47,A0A010R5B0,64.806,180.0,RVT_1_Q01379_NEUCS,0.0,0.0108,3.9165,True,True,True,,,
+protein,indel,0.01,47,A0A010R791,38.365,187.0,RVT_1_Q01379_NEUCS,0.0,0.0106,3.139,True,True,True,,,
+protein,indel,0.01,47,A0A010RIR4,47.611,212.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.6969,True,True,True,,,
+protein,indel,0.01,47,A0A011MSW7,16.465,37.0,RVT_1_Q26816_9TRYP,0.0,0.0381,0.8881,True,False,False,,,
+protein,indel,0.03,11,A0A010R5B0,28.957,160.0,RVT_1_Q01379_NEUCS,0.0,0.0108,2.5606,True,True,True,,,
+protein,indel,0.03,11,A0A010R791,33.236,135.0,RVT_1_Q01379_NEUCS,0.0,0.0105,2.4426,True,True,True,,,
+protein,indel,0.03,11,A0A010RIR4,30.911,167.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.7004,True,True,True,,,
+protein,indel,0.03,11,A0A011MSW7,19.624,44.0,RVT_1_Q9YGS2_TAKRU,0.0,0.0,1.0802,True,False,True,,,
+protein,indel,0.03,29,A0A010R5B0,53.807,198.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.7527,True,True,True,,,
+protein,indel,0.03,29,A0A010R791,39.507,137.0,RVT_1_Q01379_NEUCS,0.0,0.0232,2.6581,True,True,True,,,
+protein,indel,0.03,29,A0A010RIR4,32.351,176.0,RVT_1_Q01379_NEUCS,0.0,0.0159,2.8307,True,True,True,,,
+protein,indel,0.03,29,A0A011MSW7,14.281,43.0,RVT_1_RTJK_DROME,0.0,0.0,0.8984,False,False,False,,,
+protein,indel,0.03,47,A0A010R5B0,23.615,111.0,RVT_1_Q01379_NEUCS,0.0,0.0252,1.8808,True,True,True,,,
+protein,indel,0.03,47,A0A010R791,26.594,120.0,RVT_1_Q01379_NEUCS,0.0,0.0105,2.0759,True,True,True,,,
+protein,indel,0.03,47,A0A010RIR4,27.905,126.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.1846,True,True,True,,,
+protein,indel,0.03,47,A0A011MSW7,10.333,35.0,RVT_1_Q07995_CHITU,0.0,0.0456,0.6669,False,False,False,,,
+protein,indel,0.06,11,A0A010R5B0,48.53,173.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.3276,True,True,True,,,
+protein,indel,0.06,11,A0A010R791,17.464,115.0,RVT_1_Q01379_NEUCS,0.0,0.0211,1.7262,True,True,True,,,
+protein,indel,0.06,11,A0A010RIR4,39.851,138.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.691,True,True,True,,,
+protein,indel,0.06,11,A0A011MSW7,17.906,45.0,RVT_1_O01419_BOMMO,0.0,0.0,1.0352,True,False,True,,,
+protein,indel,0.06,29,A0A010R5B0,37.356,128.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.5086,True,True,True,,,
+protein,indel,0.06,29,A0A010R791,35.479,97.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.1313,True,True,True,,,
+protein,indel,0.06,29,A0A010RIR4,28.718,117.0,RVT_1_Q01379_NEUCS,0.0,0.0173,2.11,True,True,True,,,
+protein,indel,0.06,29,A0A011MSW7,19.645,49.0,RVT_1_Q93139_BOMMO,0.0,0.0,1.132,True,True,True,,,
+protein,indel,0.06,47,A0A010R5B0,20.427,102.0,RVT_1_Q01379_NEUCS,0.0,0.0,1.699,True,True,True,,,
+protein,indel,0.06,47,A0A010R791,14.251,71.0,RVT_1_Q01379_NEUCS,0.0,0.0229,1.1722,False,True,True,,,
+protein,indel,0.06,47,A0A010RIR4,32.427,148.0,RVT_1_Q01379_NEUCS,0.0,0.0172,2.5462,True,True,True,,,
+protein,indel,0.06,47,A0A011MSW7,13.822,36.0,RVT_1_RTJK_DROME,0.0,0.0,0.812,False,False,False,,,
+protein,truncation,0.75,11,A0A010R5B0,76.94,267.0,RVT_1_Q01379_NEUCS,0.0,0.0352,5.1836,True,True,True,,,
+protein,truncation,0.75,11,A0A010R791,43.072,187.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.2954,True,True,True,,,
+protein,truncation,0.75,11,A0A010RIR4,52.979,225.0,RVT_1_Q01379_NEUCS,0.0,0.0212,3.9916,True,True,True,,,
+protein,truncation,0.75,11,A0A011MSW7,23.567,43.0,RVT_1_RTJK_DROME,0.0,0.0,1.1966,True,False,True,,,
+protein,truncation,0.75,29,A0A010R5B0,67.546,236.0,RVT_1_Q01379_NEUCS,0.0,0.0146,4.5752,True,True,True,,,
+protein,truncation,0.75,29,A0A010R791,48.775,240.0,RVT_1_Q01379_NEUCS,0.0,0.0142,4.0134,True,True,True,,,
+protein,truncation,0.75,29,A0A010RIR4,36.765,163.0,RVT_1_Q01379_NEUCS,0.0,0.0212,2.8369,True,True,True,,,
+protein,truncation,0.75,29,A0A011MSW7,35.508,54.0,RVT_1_Q93139_BOMMO,0.0,0.0,1.6926,True,True,True,,,
+protein,truncation,0.75,47,A0A010R5B0,76.189,262.0,RVT_1_Q01379_NEUCS,0.0,0.0389,5.1065,True,True,True,,,
+protein,truncation,0.75,47,A0A010R791,59.022,201.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.9509,True,True,True,,,
+protein,truncation,0.75,47,A0A010RIR4,38.065,202.0,RVT_1_Q01379_NEUCS,0.0,0.0212,3.2774,True,True,True,,,
+protein,truncation,0.75,47,A0A011MSW7,17.782,41.0,RVT_1_RTJK_DROME,0.0,0.0591,0.9608,True,False,False,,,
+protein,truncation,0.5,11,A0A010R5B0,30.543,117.0,RVT_1_Q01379_NEUCS,0.0,0.0237,2.1655,True,True,True,,,
+protein,truncation,0.5,11,A0A010R791,13.565,50.0,RVT_1_RTJK_DROME,0.0,0.0427,0.9256,False,True,False,,,
+protein,truncation,0.5,11,A0A010RIR4,58.741,187.0,RVT_1_Q01379_NEUCS,0.0,0.0344,3.7815,True,True,True,,,
+protein,truncation,0.5,11,A0A011MSW7,16.88,44.0,RVT_1_YTX2_XENLA,0.0,0.0,0.992,True,False,False,,,
+protein,truncation,0.5,29,A0A010R5B0,52.668,153.0,RVT_1_Q01379_NEUCS,0.0,0.0,3.256,True,True,True,,,
+protein,truncation,0.5,29,A0A010R791,13.063,43.0,RVT_1_RTJK_DROME,0.0,0.0267,0.8459,False,False,False,,,
+protein,truncation,0.5,29,A0A010RIR4,42.244,146.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.8496,True,True,True,,,
+protein,truncation,0.5,29,A0A011MSW7,14.169,37.0,RVT_1_RTJK_DROME,0.0,0.0,0.8334,False,False,False,,,
+protein,truncation,0.5,47,A0A010R5B0,35.609,112.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.2889,True,True,True,,,
+protein,truncation,0.5,47,A0A010R791,17.668,50.0,RVT_1_RTJK_DROME,0.0,0.0463,1.0556,True,True,True,,,
+protein,truncation,0.5,47,A0A010RIR4,31.103,130.0,RVT_1_Q01379_NEUCS,0.0,0.0,2.3282,True,True,True,,,
+protein,truncation,0.5,47,A0A011MSW7,17.895,43.0,RVT_1_O93520_ORYLA,0.0,0.0,1.0144,True,False,True,,,
+protein,truncation,0.35,11,A0A010R5B0,12.91,45.0,RVT_1_Q93139_BOMMO,0.0,0.0,0.8748,False,False,False,,,
+protein,truncation,0.35,11,A0A010R791,14.128,39.0,RVT_1_Q07995_CHITU,0.0,0.0,0.8525,False,False,False,,,
+protein,truncation,0.35,11,A0A010RIR4,12.885,39.0,RVT_1_O62658_CANLF,0.0,0.0,0.8126,False,False,False,,,
+protein,truncation,0.35,11,A0A011MSW7,13.716,39.0,RVT_1_RTJK_DROME,0.0,0.0,0.8393,False,False,False,,,
+protein,truncation,0.35,29,A0A010R5B0,13.289,46.0,RVT_1_Q9YGS2_TAKRU,0.0,0.0,0.8971,False,False,False,,,
+protein,truncation,0.35,29,A0A010R791,13.476,41.0,RVT_1_Q07995_CHITU,0.0,0.0,0.8521,False,False,False,,,
+protein,truncation,0.35,29,A0A010RIR4,10.497,39.0,RVT_1_Q9YGS2_TAKRU,0.0,0.0,0.7359,False,False,False,,,
+protein,truncation,0.35,29,A0A011MSW7,17.174,36.0,RVT_1_Q9YGS2_TAKRU,0.0,0.0,0.9197,True,False,False,,,
+protein,truncation,0.35,47,A0A010R5B0,13.416,39.0,RVT_1_O62658_CANLF,0.0,0.0,0.8297,False,False,False,,,
+protein,truncation,0.35,47,A0A010R791,13.007,46.0,RVT_1_O62658_CANLF,0.0,0.0407,0.8677,False,False,False,,,
+protein,truncation,0.35,47,A0A010RIR4,13.85,38.0,RVT_1_RTJK_DROME,0.0,0.0,0.8334,False,False,False,,,
+protein,truncation,0.35,47,A0A011MSW7,11.739,38.0,RVT_1_RTJK_DROME,0.0,0.0,0.7656,False,False,False,,,
+protein,fragmentation,2.0,11,A0A010R5B0,62.641,225.0,,,0.0,4.3125,True,True,True,,,
+protein,fragmentation,2.0,11,A0A010R791,38.203,202.0,,,0.0,3.2857,True,True,True,,,
+protein,fragmentation,2.0,11,A0A010RIR4,32.462,183.0,,,0.0,2.9138,True,True,True,,,
+protein,fragmentation,2.0,11,A0A011MSW7,14.507,40.0,,,0.0,0.8749,False,False,False,,,
+protein,fragmentation,2.0,29,A0A010R5B0,75.536,277.0,,,0.0,5.2522,True,True,True,,,
+protein,fragmentation,2.0,29,A0A010R791,58.918,215.0,,,0.0,4.0814,True,True,True,,,
+protein,fragmentation,2.0,29,A0A010RIR4,43.454,210.0,,,0.0,3.5429,True,True,True,,,
+protein,fragmentation,2.0,29,A0A011MSW7,18.396,38.0,,,0.0,0.9794,True,False,False,,,
+protein,fragmentation,2.0,47,A0A010R5B0,74.55,262.0,,,0.0,5.0635,True,True,True,,,
+protein,fragmentation,2.0,47,A0A010R791,46.736,179.0,,,0.0,3.3313,True,True,True,,,
+protein,fragmentation,2.0,47,A0A010RIR4,52.717,211.0,,,0.0,3.8506,True,True,True,,,
+protein,fragmentation,2.0,47,A0A011MSW7,29.338,45.0,,,0.0,1.4024,True,False,True,,,
+protein,fragmentation,3.0,11,A0A010R5B0,62.421,283.0,,,0.0,4.8927,True,True,True,,,
+protein,fragmentation,3.0,11,A0A010R791,24.278,114.0,,,0.0,1.9324,True,True,True,,,
+protein,fragmentation,3.0,11,A0A010RIR4,32.835,140.0,,,0.0,2.4861,True,True,True,,,
+protein,fragmentation,3.0,11,A0A011MSW7,11.989,35.0,,,0.0,0.7429,False,False,False,,,
+protein,fragmentation,3.0,29,A0A010R5B0,45.661,196.0,,,0.0,3.4706,True,True,True,,,
+protein,fragmentation,3.0,29,A0A010R791,56.865,219.0,,,0.0,4.0581,True,True,True,,,
+protein,fragmentation,3.0,29,A0A010RIR4,36.33,192.0,,,0.0,3.13,True,True,True,,,
+protein,fragmentation,3.0,29,A0A011MSW7,37.391,55.0,,,0.0,1.7633,True,True,True,,,
+protein,fragmentation,3.0,47,A0A010R5B0,71.927,262.0,,,0.0,4.9821,True,True,True,,,
+protein,fragmentation,3.0,47,A0A010R791,29.673,142.0,,,0.0,2.3677,True,True,True,,,
+protein,fragmentation,3.0,47,A0A010RIR4,53.563,229.0,,,0.0,4.0471,True,True,True,,,
+protein,fragmentation,3.0,47,A0A011MSW7,23.656,41.0,,,0.0,1.179,True,False,True,,,
+protein,fragmentation,4.0,11,A0A010R5B0,31.771,122.0,,,0.0,2.2679,True,True,True,,,
+protein,fragmentation,4.0,11,A0A010R791,35.959,148.0,,,0.0,2.6682,True,True,True,,,
+protein,fragmentation,4.0,11,A0A010RIR4,41.717,210.0,,,0.0,3.4871,True,True,True,,,
+protein,fragmentation,4.0,11,A0A011MSW7,24.94,48.0,,,0.0,1.2563,True,False,True,,,
+protein,fragmentation,4.0,29,A0A010R5B0,38.782,182.0,,,0.0,3.1066,True,True,True,,,
+protein,fragmentation,4.0,29,A0A010R791,42.688,191.0,,,0.0,3.313,True,True,True,,,
+protein,fragmentation,4.0,29,A0A010RIR4,47.466,203.0,,,0.0,3.5855,True,True,True,,,
+protein,fragmentation,4.0,29,A0A011MSW7,33.461,48.0,,,0.0,1.5655,True,False,True,,,
+protein,fragmentation,4.0,47,A0A010R5B0,71.496,291.0,,,0.0,5.2556,True,True,True,,,
+protein,fragmentation,4.0,47,A0A010R791,61.468,208.0,,,0.0,4.101,True,True,True,,,
+protein,fragmentation,4.0,47,A0A010RIR4,53.261,171.0,,,0.0,3.4591,True,True,True,,,
+protein,fragmentation,4.0,47,A0A011MSW7,12.227,43.0,,,0.0,0.8034,False,False,False,,,
+dna_six_frame,substitutions+frameshifts,0.0,11,A0A010R5B0,57.19,169.0,,,0.0,3.5649,True,True,True,0.0,70.0,"['f1', 'f2', 'r1', 'r2']"
+dna_six_frame,substitutions+frameshifts,0.0,11,A0A010R791,70.705,235.0,,,0.0,4.6738,True,True,True,0.0,76.0,"['f1', 'f2']"
+dna_six_frame,substitutions+frameshifts,0.0,29,A0A010R5B0,53.301,205.0,,,0.0,3.808,True,True,True,0.0,66.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,29,A0A010R791,29.086,109.0,,,0.0,2.0487,True,True,True,0.0,71.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,47,A0A010R5B0,78.96,285.0,,,0.0,5.4501,True,True,True,0.0,70.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,47,A0A010R791,53.011,186.0,,,0.0,3.5643,True,True,True,0.0,66.0,['f1']
+dna_six_frame,substitutions+frameshifts,2.0,11,A0A010R5B0,100.607,338.0,,,0.0,6.6873,True,True,True,0.0,72.0,"['f2', 'f3']"
+dna_six_frame,substitutions+frameshifts,2.0,11,A0A010R791,55.942,230.0,,,0.0,4.1485,True,True,True,0.0,70.0,"['f1', 'r2']"
+dna_six_frame,substitutions+frameshifts,2.0,29,A0A010R5B0,78.204,243.0,,,0.0,4.9964,True,True,True,0.0,68.0,"['f1', 'f3']"
+dna_six_frame,substitutions+frameshifts,2.0,29,A0A010R791,36.431,143.0,,,0.0,2.6322,True,True,True,0.0,71.0,"['f1', 'r2']"
+dna_six_frame,substitutions+frameshifts,2.0,47,A0A010R5B0,52.276,149.0,,,0.0,3.2025,True,True,True,0.0,73.0,"['f1', 'r2']"
+dna_six_frame,substitutions+frameshifts,2.0,47,A0A010R791,32.721,94.0,,,0.0,2.0121,True,True,True,0.0,72.0,"['f1', 'r2']"
+dna_six_frame,substitutions+frameshifts,6.0,11,A0A010R5B0,41.332,97.0,,,0.0,2.3193,True,True,True,0.0,69.0,"['f1', 'f3', 'r2']"
+dna_six_frame,substitutions+frameshifts,6.0,11,A0A010R791,34.326,108.0,,,0.0,2.2068,True,True,True,0.0,69.0,['f1']
+dna_six_frame,substitutions+frameshifts,6.0,29,A0A010R5B0,58.952,169.0,,,0.0,3.6214,True,True,True,0.0,62.0,"['f1', 'f2']"
+dna_six_frame,substitutions+frameshifts,6.0,29,A0A010R791,58.527,252.0,,,0.0,4.4101,True,True,True,0.0,73.0,['f3']
+dna_six_frame,substitutions+frameshifts,6.0,47,A0A010R5B0,76.64,269.0,,,0.0,5.212,True,True,True,0.0,65.0,"['f2', 'f3']"
+dna_six_frame,substitutions+frameshifts,6.0,47,A0A010R791,53.649,168.0,,,0.0,3.4409,True,True,True,0.0,62.0,"['f1', 'f3']"
+dna_six_frame,substitutions+frameshifts,0.0,11,A0A010R5B0,27.807,128.0,,,0.0,2.2019,True,True,True,0.02,61.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,11,A0A010R791,32.029,103.0,,,0.0,2.0819,True,True,True,0.02,81.0,"['f1', 'f3', 'r1']"
+dna_six_frame,substitutions+frameshifts,0.0,29,A0A010R5B0,50.793,137.0,,,0.0,2.9811,True,True,True,0.02,76.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,29,A0A010R791,31.975,100.0,,,0.0,2.0495,True,True,True,0.02,75.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,47,A0A010R5B0,68.697,260.0,,,0.0,4.8649,True,True,True,0.02,74.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,47,A0A010R791,19.004,63.0,,,0.0,1.1936,True,True,True,0.02,76.0,"['f1', 'r3']"
+dna_six_frame,substitutions+frameshifts,2.0,11,A0A010R5B0,102.486,344.0,,,0.0,6.809,True,True,True,0.02,61.0,"['f3', 'r2']"
+dna_six_frame,substitutions+frameshifts,2.0,11,A0A010R791,44.998,154.0,,,0.0,3.0013,True,True,True,0.02,58.0,"['f2', 'f3']"
+dna_six_frame,substitutions+frameshifts,2.0,29,A0A010R5B0,71.056,249.0,,,0.0,4.8282,True,True,True,0.02,57.0,"['f2', 'r2']"
+dna_six_frame,substitutions+frameshifts,2.0,29,A0A010R791,75.909,243.0,,,0.0,4.9227,True,True,True,0.02,62.0,"['f1', 'f2']"
+dna_six_frame,substitutions+frameshifts,2.0,47,A0A010R5B0,92.248,314.0,,,0.0,6.1734,True,True,True,0.02,60.0,['f2']
+dna_six_frame,substitutions+frameshifts,2.0,47,A0A010R791,50.507,164.0,,,0.0,3.2859,True,True,True,0.02,65.0,"['f1', 'f3', 'r1']"
+dna_six_frame,substitutions+frameshifts,6.0,11,A0A010R5B0,54.419,170.0,,,0.0,3.431,True,True,True,0.02,65.0,"['f1', 'f3', 'r3']"
+dna_six_frame,substitutions+frameshifts,6.0,11,A0A010R791,71.808,260.0,,,0.0,4.937,True,True,True,0.02,74.0,"['f2', 'r3']"
+dna_six_frame,substitutions+frameshifts,6.0,29,A0A010R5B0,51.103,158.0,,,0.0,3.2569,True,True,True,0.02,62.0,"['f2', 'f3']"
+dna_six_frame,substitutions+frameshifts,6.0,29,A0A010R791,64.926,250.0,,,0.0,4.6415,True,True,True,0.02,72.0,['f3']
+dna_six_frame,substitutions+frameshifts,6.0,47,A0A010R5B0,47.142,250.0,,,0.0,4.0607,True,True,True,0.02,66.0,"['f1', 'f3', 'r3']"
+dna_six_frame,substitutions+frameshifts,6.0,47,A0A010R791,24.199,81.0,,,0.0,1.5484,True,True,True,0.02,66.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,11,A0A010R5B0,47.265,160.0,,,0.0,3.1045,True,True,True,0.05,76.0,"['f1', 'r1']"
+dna_six_frame,substitutions+frameshifts,0.0,11,A0A010R791,39.119,148.0,,,0.0,2.7697,True,True,True,0.05,72.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,29,A0A010R5B0,31.613,69.0,,,0.0,1.578,True,True,True,0.05,77.0,"['f1', 'r3']"
+dna_six_frame,substitutions+frameshifts,0.0,29,A0A010R791,25.282,100.0,,,0.0,1.8345,True,True,True,0.05,75.0,['f1']
+dna_six_frame,substitutions+frameshifts,0.0,47,A0A010R5B0,34.613,111.0,,,0.0,2.0217,True,True,True,0.05,80.0,"['f1', 'f2', 'f3', 'r2']"
+dna_six_frame,substitutions+frameshifts,0.0,47,A0A010R791,50.995,125.0,,,0.0,2.916,True,True,True,0.05,75.0,"['f1', 'r1']"
+dna_six_frame,substitutions+frameshifts,2.0,11,A0A010R5B0,30.352,75.0,,,0.0,1.7417,True,True,True,0.05,68.0,"['f1', 'r3']"
+dna_six_frame,substitutions+frameshifts,2.0,11,A0A010R791,55.013,184.0,,,0.0,3.6483,True,True,True,0.05,67.0,"['f1', 'r2']"
+dna_six_frame,substitutions+frameshifts,2.0,29,A0A010R5B0,93.758,311.0,,,0.0,6.1748,True,True,True,0.05,62.0,['f2']
+dna_six_frame,substitutions+frameshifts,2.0,29,A0A010R791,46.053,195.0,,,0.0,3.4571,True,True,True,0.05,64.0,['f3']
+dna_six_frame,substitutions+frameshifts,2.0,47,A0A010R5B0,56.489,252.0,,,0.0,4.391,True,True,True,0.05,56.0,['f2']
+dna_six_frame,substitutions+frameshifts,2.0,47,A0A010R791,61.475,220.0,,,0.0,4.2239,True,True,True,0.05,58.0,['f2']
+dna_six_frame,substitutions+frameshifts,6.0,11,A0A010R5B0,56.33,140.0,,,0.0,3.2286,True,True,True,0.05,58.0,"['f2', 'f3']"
+dna_six_frame,substitutions+frameshifts,6.0,11,A0A010R791,38.294,107.0,,,0.0,2.324,True,True,True,0.05,72.0,['f1']
+dna_six_frame,substitutions+frameshifts,6.0,29,A0A010R5B0,25.991,74.0,,,0.0,1.5505,True,True,True,0.05,64.0,"['f1', 'f2']"
+dna_six_frame,substitutions+frameshifts,6.0,29,A0A010R791,52.094,208.0,,,0.0,3.7763,True,True,True,0.05,71.0,"['f1', 'f3']"
+dna_six_frame,substitutions+frameshifts,6.0,47,A0A010R5B0,40.439,106.0,,,0.0,2.3104,True,True,True,0.05,65.0,"['f1', 'f2', 'f3']"
+dna_six_frame,substitutions+frameshifts,6.0,47,A0A010R791,49.697,179.0,,,0.0,3.4264,True,True,True,0.05,65.0,['f2']

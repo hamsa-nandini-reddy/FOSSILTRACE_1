@@ -1,0 +1,24 @@
+Options: {'family': 'RVT_1', 'n_sequences': 4, 'seeds': [11, 29, 47], 'substitution_rates': [0.0, 0.2, 0.4, 0.6], 'indel_rate': 0.0, 'frameshift_counts': [0, 2, 6], 'stop_rate': 0.02, 'level': 'both', 'min_fragment_aa': 30, 'random_seed': 20261224}
+[  5.0%] Simulating protein-level degradation
+[ 45.0%] Simulating DNA-level reading-frame disruption (six-frame translation)
+[ 80.0%] Summarising detection rates
+[100.0%] Simulation completed
+Experiment: FT-SIM-20261224-081230-e4f0
+        level                 condition  parameter  n  hmm_detection_rate  pairwise_detection_rate  integrated_detection_rate  mean_hmm_bits  mean_pairwise_score
+dna_six_frame substitutions+frameshifts       0.00 18              1.0000                   1.0000                     1.0000          44.52               149.61
+dna_six_frame substitutions+frameshifts       2.00 18              1.0000                   1.0000                     1.0000          63.14               216.78
+dna_six_frame substitutions+frameshifts       6.00 18              1.0000                   1.0000                     1.0000          49.99               169.22
+      protein             fragmentation       2.00 12              0.9167                   0.7500                     0.8333          45.62               173.92
+      protein             fragmentation       3.00 12              0.9167                   0.8333                     0.9167          40.55               159.00
+      protein             fragmentation       4.00 12              0.9167                   0.7500                     0.9167          41.27               155.42
+      protein                     indel       0.01 12              1.0000                   0.7500                     0.9167          41.52               150.58
+      protein                     indel       0.03 12              0.8333                   0.7500                     0.8333          28.43               121.00
+      protein                     indel       0.06 12              0.8333                   0.8333                     0.9167          27.16               101.58
+      protein              substitution       0.00 12              1.0000                   1.0000                     1.0000          75.37               232.25
+      protein              substitution       0.20 12              1.0000                   0.7500                     1.0000          36.04               145.08
+      protein              substitution       0.40 12              0.8333                   0.7500                     0.9167          22.29                85.42
+      protein              substitution       0.60 12              0.3333                   0.5000                     0.3333          14.78                50.33
+      protein                truncation       0.35 12              0.0833                   0.0000                     0.0000          13.34                40.42
+      protein                truncation       0.50 12              0.7500                   0.6667                     0.6667          28.68                92.67
+      protein                truncation       0.75 12              1.0000                   0.8333                     0.9167          48.02               176.75
+EXIT:0

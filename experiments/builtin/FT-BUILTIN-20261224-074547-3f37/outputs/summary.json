@@ -1,0 +1,75 @@
+{
+  "experiment_id": "FT-BUILTIN-20261224-074547-3f37",
+  "dataset_id": "FOSSILTRACE_BUILTIN_v1",
+  "mode": "builtin_biological",
+  "created_utc": "2026-12-24T07:57:40Z",
+  "elapsed_seconds": 711.36,
+  "counts": {
+    "regions": 44,
+    "focal_erv_elements": 15,
+    "fragments": 10550,
+    "hmm_scanned": 10550,
+    "pairwise_screened": 679,
+    "calibrated_candidates": 200,
+    "focal_candidates": 150,
+    "categories": {
+      "Independently supported candidate": 18,
+      "Statistically supported candidate": 44,
+      "Exploratory candidate": 114,
+      "Uninformative similarity": 24
+    },
+    "focal_categories": {
+      "Uninformative similarity": 24,
+      "Independently supported candidate": 18,
+      "Statistically supported candidate": 0,
+      "Exploratory candidate": 108
+    },
+    "statistically_supported_or_higher": 62,
+    "focal_statistically_supported_or_higher": 18
+  },
+  "params": {
+    "min_fragment_aa": 50,
+    "min_aa": 50,
+    "hmm_prescreen_bits": 5.0,
+    "pairwise_min_score_prescreen": 25.0,
+    "calibration_replicates": 199,
+    "pairwise_replicates": 49,
+    "calibration_cap": 200,
+    "nonfocal_cap": 50,
+    "random_seed": 20261224,
+    "fdr_threshold": 0.05,
+    "min_coverage": 0.2
+  },
+  "engine": "ftpv_profile_viterbi (FOSSILTRACE profile-HMM engine; not HMMER)",
+  "pyhmmer_status": [
+    false,
+    "PyHMMER not usable on this host: ImportError: DLL load failed while importing plan7: An Application Control policy has blocked this file."
+  ],
+  "reference_library_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "checked": 77,
+    "n_profiles": 7,
+    "n_proteins": 70
+  },
+  "warnings": [
+    "Calibration capped at 200 candidates (381 passed prescreen); lower-ranked candidates were not calibrated."
+  ],
+  "phylogeny_status": {
+    "RVT_1": "insufficient_similarity",
+    "RVT_2": "insufficient_taxa",
+    "rve": "ok"
+  },
+  "optional_tools": {
+    "blastp": false,
+    "blastx": false,
+    "tblastn": false,
+    "hmmsearch": false,
+    "mafft": false,
+    "pyhmmer": false
+  },
+  "metric_definitions": {
+    "path": "gap-inclusive p-distance (differing or gapped columns / alignment columns); mean pairwise identity is gap-inclusive"
+  }
+}
