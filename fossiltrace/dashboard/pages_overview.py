@@ -197,7 +197,7 @@ def page_builtin_investigation() -> None:
 
 
 def page_data_acquisition() -> None:
-    page_header("Data Acquisition", "Real public biological records, provenance register and integrity verification")
+    page_header("Data Provenance", "Real public biological records, provenance register, database versions and integrity verification")
     cfg = get_cfg()
     ds = load_dataset()
     if not ds:

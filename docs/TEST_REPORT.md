@@ -1,69 +1,47 @@
-# FOSSILTRACE — Automated Test Report
+# FOSSILTRACE v1.1.0 — Test Report
 
-Run date: 2026-12-24 (log timestamp 13:47 local). Command:
-
-```
-.venv\Scripts\python.exe -m pytest tests -q --junitxml=reports/test_results.xml \
-    --cov=fossiltrace --cov-report=term --cov-report=xml:reports/coverage.xml \
-    --cov-report=html:reports/coverage_html
-```
+Date 2026-12-25. Final full-suite run on the delivered working tree.
 
 ## Summary
 
-| Metric | Value |
+| Result | Value |
 |---|---|
-| Tests collected / run | **87** |
-| Passed | **87** |
-| Failed | 0 |
-| Errors | 0 |
-| Skipped | 0 |
-| Duration | 38.4 s |
-| Overall line coverage (`fossiltrace`) | **65%** (4034 statements, 2116 missed) |
+| Command | `.venv/Scripts/python.exe -m pytest tests -q --junitxml=reports/test_results.xml --cov=fossiltrace --cov-report=term --cov-report=xml:reports/coverage.xml --cov-report=html:reports/coverage_html` |
+| Exit status | 0 |
+| Tests | 122 collected: **121 passed, 1 skipped, 0 failed** |
+| Duration | 74.14 s |
+| Coverage (statement) | 68% (6,922 statements, 2,216 missed) |
+| Artifacts | `reports/test_log.txt`, `reports/test_results.xml`, `reports/coverage.xml`, `reports/coverage_html/index.html` |
 
-Machine-readable artefacts: `reports/test_results.xml` (JUnit XML),
-`reports/coverage.xml` (Cobertura), `reports/coverage_html/index.html`,
-`reports/test_log.txt` (full console log).
+The one skipped test is `tests/test_v11_scientific.py::test_user_upload_candidates_cannot_reach_category_4_without_cross_species_evidence`: it asserts on saved user-upload experiment outputs and skips because no user experiment outputs are present in the delivered workspace (user uploads are not shipped in the release). The user pathway itself is covered by `tests/test_integration_user.py`, which passed.
 
-## Tests by module
+## Test modules and what they cover
 
-| File | Tests | What is covered |
-|---|---|---|
-| `test_genome_translate.py` | 16 | FASTA multi-line/empty/malformed/invalid/duplicate handling; nucleotide and protein validation; GC, entropy, low complexity; reverse complement; `slice_region`/`map_coordinates` plus and minus strand; codon and six-frame translation; stop-delimited segments; plus-strand and minus-strand fragment genomic coordinates cross-checked against the sequence; ambiguous codons; multiple fragments; protein→genomic mapping; GFF3/GTF parsing, invalid lines, out-of-bounds errors, attribute round-trip; GenBank minimal parser (Biopython/fallback) |
-| `test_hmm_align.py` | 11 | ftpv HMM parse structure and garbage rejection; true-protein score vs composition-preserving shuffle; determinism; edge cases (empty, short, X-rich); `scan_profiles`/`profile_scan` agreement and string-free mode; PyHMMER availability triple; BLOSUM62 load; identical-sequence alignment (100% identity/coverage, coordinates); gapped homologue; unrelated and empty alignments; score-only mode; pairwise hit/search metadata; 3-mer prefilter |
-| `test_statistics_candidates.py` | 13 | Composition-preserving shuffle; empirical p formula; never zero; tail calibration method switches only above null max; degenerate constant null; empty null; BH monotonicity, bounds and known value; null distribution reproducibility and seed sensitivity; null diagnostics percentile/tail p; bootstrap CI; five evidence categories with threshold edge cases; composition-bias penalty; alternative explanations |
-| `test_validation_experiments.py` | 10 | Format detection; valid uploads; empty, header-less, invalid-character, duplicate-ID, oversized, mixed-type FASTA; GFF3/GTF/GenBank annotation validation and out-of-bounds error; metadata validation; experiment store categories, overwrite refusal, traversal guard, delete; manifest output verification (mismatch/missing); dataset checksum validation; reference library validity, family counts, deduplication, tampered-HMM detection; Stockholm parsing; verified-reference file integrity (35 references) |
-| `test_integration_user.py` | 9 | Real protein upload end to end (engine, outputs, checksum, manifest verification, isolation from built-in mirror); real DNA upload with GFF3 annotation and labels CSV; rerun creates a new experiment without touching the original and reproduces counts; tamper detection and refusal to rerun tampered inputs; experiment deletion; phylogeny gates (insufficient taxa, insufficient similarity, valid tree + bootstrap); simulation determinism; protein detection on real RVT_1 vs scrambled control; ORF erosion and evolution table logic |
-| `test_benchmark_sim.py` | 6 | ROC-AUC/PR-AUC/confusion metrics on perfect and partial separation, single-class edge case; bootstrap CI bounds; bundled benchmark outputs (3 methods, pooled metrics, 420 scores, control sets, synthetic protein and DNA summaries, calibration, figure, manifest, limitation text); bundled simulation outputs (levels, conditions, detection rates in [0,1], figure, manifest); dashboard text helpers |
-| `test_reporting.py` | 3 | Built-in results completeness (10,550 fragments, categories, p>0, manifest completed, evolution/phylogeny/figures); all 17 report sections present, real numbers and verified references rendered; PDF starts with `%PDF-` and is > 20 KB; minimal-results report still renders |
-| `test_dashboard.py` | 19 | `app.py` loads with exactly 18 sidebar pages in the required order; every page renders through `streamlit.testing.v1.AppTest` without exception or error banner against real bundled data |
+| Module | Focus |
+|---|---|
+| `tests/test_v11_scientific.py` (new) | Smith-Waterman vs Biopython PairwiseAligner; profile scoring vs shuffled controls; profile parameters; training-only profile builder separation; leakage audit (identical, near-duplicate excluded, remote kept); training/test disjointness; cross-species support rules (calibrated threshold + anchor orthology + N fraction; hit without anchor; not detected; legacy 15-bit flag rejection); window-max family null reproducibility and `insufficient_null`; historical v1.0.0 results separate from current; synthetic results separate from biological; user-upload isolation; dataset tampering detected; acquisition failure raises `DownloadError` |
+| `tests/test_statistics_candidates.py` | Empirical p resolution; adaptive calibration reproducibility; monomer/dinucleotide/reversed/random nulls; BH ties and edge cases; BY; resolution-limited candidates not promoted; tail-model gating on Gumbel vs exponential samples; category rules 1-5; composition-bias guard; legacy cross-species flag rejection |
+| `tests/test_dashboard.py` | 20 pages exactly; every page renders under Streamlit AppTest without exception against real bundled results; labels and navigation |
+| `tests/test_reporting.py` | 26 section keys including version comparison; all required sections present and non-trivial; Markdown has 25. Conclusions and 26. References; PDF starts with `%PDF-` and is > 20 KB; references present; benchmark metrics appear |
+| `tests/test_benchmark_sim.py` | Leakage audit counts equal labelled scores; per-family score counts; audit and training-profile files written; degradation conditions; simulation uses training-only profile; synthetic separation |
+| `tests/test_integration_user.py` | User upload pathway end to end (explicit replicate options disable adaptive extension; cross-species status `not_assessed`; category <= 3) |
+| Engine, genome, alignment, reference, validation, experiment and utility test modules | Parsing, six-frame translation, coordinate mapping, HMM traceback, pairwise alignment, empirical helper functions, manifests and checksums |
 
-## Coverage by module (from the run)
+## Independent checks run outside pytest
 
-100%: `align.py`, `dashboard/__init__.py`. ≥90%: `candidates.py` (97), `evolution.py` (97), `config.py` (95), `reporting.py` (95), `hmm.py` (91), `homology.py` (91), `experiments.py` (90).
-80–89%: `translate.py` (89), `pages_genome.py` (87), `dashboard/common.py` (86), `pages_overview.py` (86), `validation.py` (79), `genome.py` (78), `pages_homology.py` (78), `phylogeny.py` (78), `references.py` (76).
-Below 70%: `statistics.py` (68), `utils.py` (68), `pages_bench.py` (67), `pages_evolution.py` (66), `pipeline.py` (65), `pages_user.py` (46), `simulation.py` (28), `benchmark.py` (25), `acquisition.py` (16).
+| Check | Result |
+|---|---|
+| `scripts/validate_tail_model.py` | 120 Gumbel nulls accepted 120/120; 120 exponential nulls rejected 120/120; fitted/true ratio at null max + 0.5 beta: median 1.03 (q05 0.68, q95 1.59); written to `reports/tail_model_validation.json` |
+| `scripts/validate_engine_vs_pyhmmer.py` | Compared on 3 families: RVT_1 train min 142.2 bits vs shuffled max 18.6; rve 47.2 vs 14.5; RNase_H 115.6 vs 14.6; Spearman rho 1.0 / 1.0 / 0.6; PyHMMER reported 0 shuffled sequences; written to `reports/engine_validation.json` |
+| `validate_dataset('data/builtin')` | valid, 168 files checked, 141 provenance entries |
+| `pip check` | No broken requirements found |
+| `launchers/setup.ps1 -CheckOnly` | exit 0 (environment diagnostics OK) |
+| `launchers/run.ps1 -CheckOnly` | exit 0 (after replacing removed `sklearn` import with `fossiltrace` version check) |
+| Streamlit local start | `127.0.0.1:8501` index HTTP 200 (2,943 bytes), `/_stcore/health` HTTP 200 body `ok`; server stopped after check |
+| Data pipeline runs | Built-in v1.1.0 (`FT-BUILTIN-20261225-070429-64f7`, 1,003 s), benchmark (`FT-BENCH-20261225-074006-fd97`), simulation (`FT-SIM-20261225-074555-8b40`), report generation (Markdown + PDF) all exited 0 |
 
-Interpretation: the low coverage of `acquisition.py` and parts of `benchmark.py`/`simulation.py` reflects that dataset download and full benchmark/simulation runs are executed by scripts (real runs performed; results bundled and checked by tests) rather than inside unit tests, to keep the test suite fast. The untested parts are download/HTTP retry paths and the long benchmark loops, which were exercised by the actual script runs on the build machine (`builtin_run.log`, `bench_run.log`, `sim_run.log`).
+## Notes
 
-## Tests of malformed inputs that are covered
-
-Empty FASTA (error), data before header (error), duplicate identifiers (error),
-missing identifier, invalid nucleotide/protein characters (error in validation,
-warning in parser), empty sequence record (error), oversized upload (error),
-GFF3 bad column count / non-integer coordinates / end<start / out-of-bounds
-(errors), empty annotation, empty metadata table, metadata header without rows,
-unknown experiment category, path traversal experiment id, tampered manifest
-outputs (checksum mismatch/missing), tampered HMM file, tampered uploaded
-input on rerun, invalid configuration category, insufficient sequence data for
-a tree, single-class benchmark metrics, degenerate null distribution.
-
-## Not covered by automated tests (and why)
-
-- Live HTTP downloads in `acquisition.py` (network-dependent; exercised by the
-  actual dataset build, checksums verified by tests).
-- PyHMMER and Biopython compiled back-ends (blocked by host application-control
-  policy; the fallback paths are tested).
-- Live Streamlit browser clicks (verified by AppTest rendering of all 18 pages
-  and by starting the real server; not by a headless browser).
-- A clean-machine run of the `.bat` launchers (the PowerShell scripts were run
-  with `-CheckOnly`; the server was started directly).
+- The host allows `Bio.Align` and `pyhmmer` imports at test time; if a host blocks them the related tests skip or the fallback paths are used, and the pipeline remains on the FOSSILTRACE ftpv engine.
+- One Biopython `GenBank` parser warning appears from a minimal test fixture; it does not affect results.
+- Tests were not run on Linux or macOS.

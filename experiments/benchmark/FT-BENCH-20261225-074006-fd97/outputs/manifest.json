@@ -1,0 +1,255 @@
+{
+  "experiment_id": "FT-BENCH-20261225-074006-fd97",
+  "category": "benchmark",
+  "description": "Independent benchmark: family-separated held-out controls and synthetic degradation",
+  "created_utc": "2026-12-25T07:40:06Z",
+  "fossiltrace_version": "1.1.0",
+  "status": "completed",
+  "inputs": [
+    {
+      "name": "positives_Gag_p24",
+      "path": "benchmark/positives_Gag_p24.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RNase_H",
+      "path": "benchmark/positives_RNase_H.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RVP",
+      "path": "benchmark/positives_RVP.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RVT_1",
+      "path": "benchmark/positives_RVT_1.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_RVT_2",
+      "path": "benchmark/positives_RVT_2.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_rve",
+      "path": "benchmark/positives_rve.fasta",
+      "sha256": ""
+    },
+    {
+      "name": "positives_zf-Integrase",
+      "path": "benchmark/positives_zf-Integrase.fasta",
+      "sha256": ""
+    }
+  ],
+  "input_checksums": {
+    "positives_Gag_p24": "",
+    "positives_RNase_H": "",
+    "positives_RVP": "",
+    "positives_RVT_1": "",
+    "positives_RVT_2": "",
+    "positives_rve": "",
+    "positives_zf-Integrase": ""
+  },
+  "parameters": {
+    "families": [
+      "Gag_p24",
+      "RNase_H",
+      "RVP",
+      "RVT_1",
+      "RVT_2",
+      "rve",
+      "zf-Integrase"
+    ],
+    "seed_master": 20261224,
+    "identity_exclusion": 0.4,
+    "coverage_exclusion": 0.5
+  },
+  "random_seeds": {
+    "master_seed": null,
+    "per_candidate": "master_seed + stable hash of fragment id (modulo 1e6)"
+  },
+  "software_versions": {
+    "fossiltrace": "1.1.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "reportlab": "5.2.0",
+    "biopython": "1.89",
+    "pyhmmer": "0.12.1",
+    "streamlit": "1.69.0"
+  },
+  "database_versions": {
+    "builtin_dataset_id": "FOSSILTRACE_BUILTIN_v1",
+    "ensembl_release": "116",
+    "ucsc_genome": "hg38 (GRCh38)",
+    "reference_library_version": "1.0.0",
+    "pfam_profiles": [
+      "PF00078",
+      "PF07727",
+      "PF00075",
+      "PF00665",
+      "PF02022",
+      "PF00077",
+      "PF00607"
+    ]
+  },
+  "data_sources": [
+    "Pfam seed representative proteins (training partition only)",
+    "UniProt held-out family members (test partition after leakage audit)",
+    "globin unrelated proteins (UniProt)",
+    "composition-preserving shuffles, reversed, low-complexity and random synthetic controls"
+  ],
+  "processing_steps": [
+    "Family-level separation audit: align every held-out test positive to every training sequence; exclude near-duplicates",
+    "Build training-partition-only profile for each family (FOSSILTRACE profile builder) and check separation from shuffled controls",
+    "Score held-out test positives and negative controls (globin, shuffled decoys, reversed, low-complexity, random) with training-only profile, training-only pairwise and integrated score",
+    "Derive per-family thresholds (95th percentile of negative-control scores); compute metrics with bootstrap CIs per family, pooled and by degradation condition",
+    "Leave-one-family-out logistic calibration of the integrated score (Brier score, reliability bins)",
+    "Reference-only comparison: full Pfam HMM on the same test set (contains related family members; reported separately, not leakage-free)",
+    "Synthetic protein-level degradation (substitutions, insertions, deletions, truncation, fragmentation, low-complexity insertion)",
+    "Synthetic DNA-level degradation with frameshift indels, premature stops, truncation and fragmentation",
+    "Save biological and synthetic tables separately with manifest"
+  ],
+  "statistical_assumptions": {
+    "family_separation": "Test sequences related to any training sequence (>=40% identity over >=50% query coverage, or identical identifier/sequence) are excluded. Profiles are built only from training sequences with the FOSSILTRACE profile builder. Full Pfam HMMs are not used for primary numbers.",
+    "thresholds": "Per-family 95th percentile of negative-control scores (empirical)",
+    "confidence_intervals": "non-parametric bootstrap (400 resamples)",
+    "synthetic": "Synthetic degradation tests algorithmic behaviour only; it is not biological validation."
+  },
+  "warnings": [],
+  "errors": [],
+  "outputs": [
+    {
+      "path": "benchmark_calibration.csv",
+      "bytes": 290,
+      "sha256": "6ac143d915c1315f2630920fae910ea2404e85a998ecb0b5043d66658858f436"
+    },
+    {
+      "path": "benchmark_degradation.csv",
+      "bytes": 192195,
+      "sha256": "80a23d829e10449d0fbffbe2b754a8d84937a8e24955d2bbc58e144df334963b"
+    },
+    {
+      "path": "benchmark_degradation_summary.csv",
+      "bytes": 8449,
+      "sha256": "fcec1d3fb72a6bf507b48daeb71841184208a5ee394edaf45344ae958f00bc0e"
+    },
+    {
+      "path": "benchmark_dna.csv",
+      "bytes": 37417,
+      "sha256": "333fb26891cf98337a8014f5b1a7cf75367a72efd8dd366ee9f153b3b76d02a9"
+    },
+    {
+      "path": "benchmark_dna_summary.csv",
+      "bytes": 2707,
+      "sha256": "b42b9b26cd07b32c1336c222018b918899383da3be59f791cace53909439917b"
+    },
+    {
+      "path": "benchmark_leakage_audit.csv",
+      "bytes": 5297,
+      "sha256": "fe450466ef602672b85db1f43bbc92f5cb3059d68c23a1635ae15166ca35ed33"
+    },
+    {
+      "path": "benchmark_metrics.csv",
+      "bytes": 6711,
+      "sha256": "c6e62b779115dd9edf0b7bcb78318b125828c06d1808ef1c899ca286adf3a941"
+    },
+    {
+      "path": "benchmark_reference_leaky.csv",
+      "bytes": 2209,
+      "sha256": "abd4e7c24d3d2a90f3066c3efc78361e645c69bcd39953ad412a61e216e863d1"
+    },
+    {
+      "path": "benchmark_scores.csv",
+      "bytes": 34358,
+      "sha256": "dc8152c14cfe46adeab896cca8ed201095c86202550201c91400ee6996090c64"
+    },
+    {
+      "path": "benchmark_summary.json",
+      "bytes": 81102,
+      "sha256": "a512b3fc1e8fd618ed41b66b811b1c74450e5c2a2b5852a29764ec132faa8198"
+    },
+    {
+      "path": "benchmark_training_profiles.json",
+      "bytes": 3685,
+      "sha256": "b8d90fc6498940f85ec86e9e6026a10c5d487ead18c7636066f48fb0adb72c57"
+    },
+    {
+      "path": "figures/benchmark_dna.png",
+      "bytes": 49897,
+      "sha256": "74a29bc952394aec055b131d4adb4e66dfa1d930be6727af1efd646ee4029254"
+    },
+    {
+      "path": "figures/benchmark_dna.svg",
+      "bytes": 50282,
+      "sha256": "35d5953d2de1bcb7e60a2754ba59cb9c28a26c37261e2938f0266f5cdc40b60e"
+    },
+    {
+      "path": "figures/benchmark_overview.png",
+      "bytes": 81199,
+      "sha256": "1335cce378e6c64506ab925a892abf0931f3ca8adfd7dcecbe6065a49be25181"
+    },
+    {
+      "path": "figures/benchmark_overview.svg",
+      "bytes": 61356,
+      "sha256": "981a247ff9dc7a3c3a35598ee3f5eae4bfd50d8ec2c9662a3713366a43073400"
+    }
+  ],
+  "output_checksums": {
+    "benchmark_calibration.csv": "6ac143d915c1315f2630920fae910ea2404e85a998ecb0b5043d66658858f436",
+    "benchmark_degradation.csv": "80a23d829e10449d0fbffbe2b754a8d84937a8e24955d2bbc58e144df334963b",
+    "benchmark_degradation_summary.csv": "fcec1d3fb72a6bf507b48daeb71841184208a5ee394edaf45344ae958f00bc0e",
+    "benchmark_dna.csv": "333fb26891cf98337a8014f5b1a7cf75367a72efd8dd366ee9f153b3b76d02a9",
+    "benchmark_dna_summary.csv": "b42b9b26cd07b32c1336c222018b918899383da3be59f791cace53909439917b",
+    "benchmark_leakage_audit.csv": "fe450466ef602672b85db1f43bbc92f5cb3059d68c23a1635ae15166ca35ed33",
+    "benchmark_metrics.csv": "c6e62b779115dd9edf0b7bcb78318b125828c06d1808ef1c899ca286adf3a941",
+    "benchmark_reference_leaky.csv": "abd4e7c24d3d2a90f3066c3efc78361e645c69bcd39953ad412a61e216e863d1",
+    "benchmark_scores.csv": "dc8152c14cfe46adeab896cca8ed201095c86202550201c91400ee6996090c64",
+    "benchmark_summary.json": "a512b3fc1e8fd618ed41b66b811b1c74450e5c2a2b5852a29764ec132faa8198",
+    "benchmark_training_profiles.json": "b8d90fc6498940f85ec86e9e6026a10c5d487ead18c7636066f48fb0adb72c57",
+    "figures/benchmark_dna.png": "74a29bc952394aec055b131d4adb4e66dfa1d930be6727af1efd646ee4029254",
+    "figures/benchmark_dna.svg": "35d5953d2de1bcb7e60a2754ba59cb9c28a26c37261e2938f0266f5cdc40b60e",
+    "figures/benchmark_overview.png": "1335cce378e6c64506ab925a892abf0931f3ca8adfd7dcecbe6065a49be25181",
+    "figures/benchmark_overview.svg": "981a247ff9dc7a3c3a35598ee3f5eae4bfd50d8ec2c9662a3713366a43073400"
+  },
+  "extra": {
+    "summary": {
+      "n_metrics_rows": 24,
+      "n_synthetic_protein": 1836,
+      "n_synthetic_dna": 392,
+      "test_positives_included": 59,
+      "test_positives_excluded": 11
+    },
+    "leakage_audit": {
+      "n_test_sequences_total": 70,
+      "n_included": 59,
+      "n_excluded_related": 11,
+      "per_family_tested": {
+        "Gag_p24": 10,
+        "RNase_H": 6,
+        "RVP": 9,
+        "RVT_1": 9,
+        "RVT_2": 10,
+        "rve": 5,
+        "zf-Integrase": 10
+      },
+      "per_family_excluded": {
+        "Gag_p24": 0,
+        "RNase_H": 4,
+        "RVP": 1,
+        "RVT_1": 1,
+        "RVT_2": 0,
+        "rve": 5,
+        "zf-Integrase": 0
+      },
+      "identity_threshold": 0.4,
+      "coverage_threshold": 0.5,
+      "rule": "Test positives are excluded if identical (ID or sequence) or >=40% identity over >=50% query coverage to any training sequence of the same family. Training-only profiles are built exclusively from training sequences."
+    }
+  },
+  "completed_utc": "2026-12-25T07:45:03Z"
+}

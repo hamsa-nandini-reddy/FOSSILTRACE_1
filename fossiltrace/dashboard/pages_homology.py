@@ -155,17 +155,17 @@ def page_statistical_significance() -> None:
     metric_row(
         [
             ("Calibrated candidates", len(cands)),
-            ("HMM replicates", params.get("calibration_replicates", "NA")),
-            ("Pairwise replicates", params.get("pairwise_replicates", "NA")),
-            ("FDR threshold", params.get("fdr_threshold", "NA")),
+            ("HMM replicates (stage 1 → max)", f"{params.get('calibration_replicates_stage1', params.get('calibration_replicates', 'NA'))} → {params.get('adaptive_hmm_replicates_max', 'NA')}"),
+            ("Pairwise replicates (stage 1 → max)", f"{params.get('pairwise_replicates_stage1', params.get('pairwise_replicates', 'NA'))} → {params.get('adaptive_pairwise_replicates_max', 'NA')}"),
+            ("FDR threshold (declared family)", params.get("fdr_threshold", "NA")),
             ("Master seed", params.get("random_seed", "NA")),
             ("HMM q ≤ 0.05", int((cands["hmm_q"] <= 0.05).sum()) if "hmm_q" in cands.columns else "NA"),
         ]
     )
     st.markdown(
-        "**Empirical p-value estimator:** p = (1 + #{null ≥ observed}) / (1 + n_replicates). The null model is a composition-preserving monomer shuffle of the query fragment. "
-        "When an observed score exceeds the largest null score, a Gumbel extreme-value tail fitted to the null sample provides resolution; the non-parametric value is stored separately (`hmm_p_empirical`, `pairwise_p_empirical`). "
-        "Benjamini-Hochberg FDR is applied across the calibrated candidate family, separately for each method."
+        "**Empirical p-value estimator (v1.1.0):** p = (1 + #{null ≥ observed}) / (1 + n_replicates); never zero. The null model is a composition-preserving monomer shuffle of the query fragment. "
+        "The smallest attainable p-value at n replicates is 1/(n+1) and is recorded per candidate (`hmm_resolution`, `pairwise_resolution`). No extrapolated tail probability replaces the empirical p-value; an optional Gumbel diagnostic is reported separately only when its fit passes diagnostics and is never used for classification. "
+        "Promising candidates at the stage-1 resolution floor get adaptive replicate extension with independent seeds. Benjamini-Hochberg FDR is applied across the declared testing family (calibrated candidates), separately for each method, conditional on the prescreen selection."
     )
     tabs = st.tabs(["Null distributions", "p-value and FDR table", "Threshold robustness", "Null-model diagnostics"])
     with tabs[0]:
@@ -193,9 +193,9 @@ def page_statistical_significance() -> None:
                 ax.legend()
             show_fig(fig, "null_distributions", 10.5, 3.4)
             emp = empirical_p(float(row["hmm_score_bits"]), nr.get("hmm", []))
-            st.caption(f"Null summary (profile-HMM): mean {emp['null_mean']:.2f}, sd {emp['null_sd']:.2f}, max {emp['null_max']:.2f}, z = {emp['z_score']:.1f}, p_empirical = {emp.get('p_empirical', 0):.4g}, p_tail = {emp.get('p_tail')}, method = {emp.get('p_method')}.")
+            st.caption(f"Null summary (profile-HMM): mean {emp['null_mean']:.2f}, sd {emp['null_sd']:.2f}, max {emp['null_max']:.2f}, z = {emp['z_score']:.1f}, p_empirical = {emp.get('p_empirical', 0):.4g}, resolution = {emp.get('resolution')}, method = {emp.get('p_method')}. Optional tail diagnostic: {row.get('hmm_tail_status', 'NA')} (never used for classification).")
     with tabs[1]:
-        cols = [c for c in ["query_id", "role", "hmm_profile", "hmm_score_bits", "hmm_p", "hmm_p_empirical", "hmm_p_method", "hmm_z", "hmm_q", "pair_ref", "pairwise_score", "pairwise_p", "pairwise_p_empirical", "pairwise_p_method", "pairwise_z", "pairwise_q", "category_label"] if c in cands.columns]
+        cols = [c for c in ["query_id", "role", "hmm_profile", "hmm_score_bits", "hmm_p", "hmm_resolution", "hmm_replicates", "hmm_at_resolution_floor", "hmm_q", "pair_ref", "pairwise_score", "pairwise_p", "pairwise_resolution", "pairwise_replicates", "pairwise_q", "inconclusive_resolution", "category_label"] if c in cands.columns]
         view = cands[cols].copy()
         view.insert(0, "rank", range(1, len(view) + 1))
         st.dataframe(view, use_container_width=True, hide_index=True, height=360)
@@ -230,12 +230,13 @@ def page_statistical_significance() -> None:
         ax.legend()
         show_fig(fig, "threshold_robustness", 7.2, 3.4)
     with tabs[3]:
-        cols = [c for c in ["query_id", "hmm_replicates", "hmm_null_mean", "hmm_null_sd", "hmm_z", "pairwise_replicates", "pairwise_null_mean", "pairwise_null_sd", "pairwise_z", "low_complexity_fraction", "entropy_bits"] if c in cands.columns]
+        cols = [c for c in ["query_id", "hmm_replicates", "hmm_resolution", "hmm_null_mean", "hmm_null_sd", "hmm_z", "hmm_tail_status", "hmm_tail_p_optional", "pairwise_replicates", "pairwise_resolution", "pairwise_null_mean", "pairwise_null_sd", "pairwise_z", "pairwise_tail_status", "adaptive_extended", "low_complexity_fraction", "entropy_bits"] if c in cands.columns]
         st.dataframe(cands[cols], use_container_width=True, hide_index=True, height=320)
         st.caption("Null diagnostics: the mean, standard deviation, z-score and replicate count of each candidate's own composition-preserving null distribution. Low-complexity fraction and Shannon entropy of the query are reported alongside the evidence table.")
     with st.expander("Sensitivity analyses: threshold and replicate choices"):
         st.markdown(
-            "- **Replicates.** Increasing profile-HMM shuffles from 19 to 199 reduces the smallest attainable empirical p-value from 1/20 to 1/200; beyond the null maximum the Gumbel tail estimate takes over.\n"
+            "- **Replicates.** The smallest attainable empirical p-value is 1/(n+1): stage 1 uses 99 profile-HMM and 49 pairwise replicates, and promising candidates at the resolution floor are extended up to 499 profile-HMM and 99 pairwise replicates (resolution 0.002 and 0.01). Resolution is never promised beyond the reached replicate count, and resolution-limited candidates are labelled inconclusive.\n"
+            "- **Extreme-value diagnostic.** An optional Gumbel fit is reported separately only when n ≥ 500, the KS goodness-of-fit test passes and the observation is close to the fitted support; it never changes q-values or categories.\n"
             "- **Composition constraints.** Shuffles preserve the exact amino-acid composition of the query, so biased fragments are compared with equally biased controls.\n"
             "- **Coverage thresholds.** Category 3 requires ≥ 20% query coverage for pairwise evidence and ≥ 20% profile coverage for profile-HMM evidence; the `domain_intact` flag uses ≥ 50% profile coverage.\n"
             "- **Labelled candidates.** Category assignment is rule-based (see `fossiltrace/candidates.py`); a numerical score alone never produces a validated call."

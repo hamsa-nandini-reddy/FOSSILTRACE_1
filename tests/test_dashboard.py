@@ -10,13 +10,14 @@ from fossiltrace.config import ROOT
 PAGES = [
     "Research Overview",
     "Built-in Research Investigation",
-    "Data Acquisition",
+    "Data Provenance",
     "Genome Explorer",
     "Six-Frame Translation",
     "Protein Reference Library",
     "Homology Search",
     "Statistical Significance",
     "Candidate Discovery",
+    "Cross-Species Evidence",
     "Evolutionary Comparison",
     "Phylogenetic Analysis",
     "Benchmark Laboratory",
@@ -25,7 +26,8 @@ PAGES = [
     "Analyze Your Own Dataset",
     "Experiment Manager",
     "Report Generator",
-    "Documentation and Reproducibility",
+    "Reproducibility",
+    "Documentation and Limitations",
 ]
 
 
@@ -37,12 +39,12 @@ def _app_test():
     return at
 
 
-def test_app_has_exactly_eighteen_pages():
+def test_app_has_exactly_twenty_pages():
     at = _app_test()
     radios = at.sidebar.radio
     assert len(radios) == 1
     assert list(radios[0].options) == PAGES
-    assert len(radios[0].options) == 18
+    assert len(radios[0].options) == 20
 
 
 @pytest.mark.parametrize("page", PAGES)

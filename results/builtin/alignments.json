@@ -539,6 +539,33 @@
     },
     "query_aligned": "VSSCFNTDNLIVCCTQCFEILKKNQAGGDIHKEYYKIAVDLKDCFSTIPLHPHDCERFAFSVLSINFKEPMKRYQWIVLSQGMANSPTLCQKFVAQAIQPNRQQ"
   },
+  "L3_chr4_ERV1_erv2__f3_69060942_69061467": {
+    "query_id": "L3_chr4_ERV1_erv2__f3_69060942_69061467",
+    "length_aa": 175,
+    "hmm": {
+      "profile_key": "RNase_H",
+      "profile_accession": "PF00075.32",
+      "score_bits": 72.303,
+      "q_aligned": "DIEYFTDGSSFILEGVHQTGYAVVTLDSAVEAQSLSTGTASQKAKLIGLIRALWLA--KDQKANIYTDSKYAFATLHVHGAIYKEKRL-LTPGGKEIKCNEEILRLLDVVWAPKQVAVMHCRQKAGTLEAKGNRKADKEAKQAA",
+      "t_aligned": "QVTVYTDGSCNGNPKPGGWGY-VMYREHNISKQYE-EQQTNNRMELQAVIEALQ-ALKEHCKVNIYTDSQYVMQGITQWVHNWKKNNWKTQSNQKPVKN-KDLWQQMKQCMKKHQVQWQWVKGHKGH--PKGNEMCDKLAKQGA",
+      "hmm_start": 3,
+      "hmm_end": 140
+    },
+    "pairwise": {
+      "ref_id": "NCBI_XP_088387518.1",
+      "ref_accession": "XP_088387518.1",
+      "family": "ERVK_Pol",
+      "score": 55,
+      "pct_identity": 25.74,
+      "q_aligned": "GTASQKAKLIGLIRALWLAKDQKANIYTDSKYAFATLHVHGAIYKEKRLLTPGGKEIKCNEEILRLLDVVWAPK--QVAVMHCRQKAGTLE-AKGNRKADK",
+      "r_aligned": "GDSLQTLELAAVVWAVLRWQNERLNLVTDS------LYVAGIVTRIEGARVWDVKNPRLN-ELLRRLQTALQQRLCPYAVIHIRSHLWTQGLGEGNHRADQ",
+      "q_start": 59,
+      "q_end": 157,
+      "r_start": 814,
+      "r_end": 908
+    },
+    "query_aligned": "VDVVDEVFSSQRDLTDRPLGDLDIEYFTDGSSFILEGVHQTGYAVVTLDSAVEAQSLSTGTASQKAKLIGLIRALWLAKDQKANIYTDSKYAFATLHVHGAIYKEKRLLTPGGKEIKCNEEILRLLDVVWAPKQVAVMHCRQKAGTLEAKGNRKADKEAKQAAMATPPSILKKKP"
+  },
   "L4_chrX_ERV1_erv4__r1_73261786_73262146": {
     "query_id": "L4_chrX_ERV1_erv4__r1_73261786_73262146",
     "length_aa": 120,
@@ -781,6 +808,33 @@
       "r_end": 392
     },
     "query_aligned": "TEPMKKKHMIISIDAEKAFDKIQQCFMLKTLNKLDIDGMYLKIIRTIYDKPTANIILNRQKLEAFPLKTGTRQGCLLSLLLFNRVLEVLTRAIRQDKEIKDIQLGGSQIVAVCR"
+  },
+  "L4_chrX_ERV1_erv4__r2_73260498_73260984": {
+    "query_id": "L4_chrX_ERV1_erv4__r2_73260498_73260984",
+    "length_aa": 162,
+    "hmm": {
+      "profile_key": "RNase_H",
+      "profile_accession": "PF00075.32",
+      "score_bits": 58.913,
+      "q_aligned": "SGRLPNDWSAQMCELFALSQALGHL-QNQEGTIYTDSKYTFGMAHIFGKICMDRGL-IKSRGQVLVHRELITSVLNNLQLREEIDIVHVPGHHGDLSLTSWGNNLADQIAKQ",
+      "t_aligned": "SKQYEEQQTNNRMELQAVIEALQALKEHCKVNIYTDSQYVMQGITQWVHNWKKNNWKTQSNQKPVKNKDLWQQMKQCMK-KHQVQWQWVKGHKGH----PKGNEMCDKLAKQ",
+      "hmm_start": 32,
+      "hmm_end": 138
+    },
+    "pairwise": {
+      "ref_id": "NCBI_XP_089185451.1",
+      "ref_accession": "XP_089185451.1",
+      "family": "ERVK_Pol",
+      "score": 67,
+      "pct_identity": 46.67,
+      "q_aligned": "SAQMCELFALSQALGHLQNQEGTIYTDSKY",
+      "r_aligned": "SAQLVELYAILQVFTQFSSQAVNIYTDSAY",
+      "q_start": 15,
+      "q_end": 45,
+      "r_start": 404,
+      "r_end": 434
+    },
+    "query_aligned": "ETPEEVESGRLPNDWSAQMCELFALSQALGHLQNQEGTIYTDSKYTFGMAHIFGKICMDRGLIKSRGQVLVHRELITSVLNNLQLREEIDIVHVPGHHGDLSLTSWGNNLADQIAKQVAVSSAMPVFHLTPCLPSPTATPIFSSIEKERLTKIGAKENVEGK"
   },
   "L3_chr4_ERV1__macaca_mulatta__r1_64730859_64731183": {
     "query_id": "L3_chr4_ERV1__macaca_mulatta__r1_64730859_64731183",
@@ -1349,6 +1403,33 @@
     },
     "query_aligned": "NFRPISLMNIDANILNKILANRIQQHIKKLIHHDQVCFIPGIQGWFNIRKSINVNHYIKRTNDKNHMIDRCRKGL"
   },
+  "L2_chr19_ERV1_ERVK__human_window__r2_21896213_21896417": {
+    "query_id": "L2_chr19_ERV1_ERVK__human_window__r2_21896213_21896417",
+    "length_aa": 68,
+    "hmm": {
+      "profile_key": "RVT_1",
+      "profile_accession": "PF00078.34",
+      "score_bits": 40.445,
+      "q_aligned": "NFRPISLMNVDANILNKILANRIQQHIKKLIHHDQVCFIPG",
+      "t_aligned": "KWRMISLPSCDYRKMNKMMKNRLKQH--NHFHYPQPGFRPG",
+      "hmm_start": 8,
+      "hmm_end": 46
+    },
+    "pairwise": {
+      "ref_id": "NCBI_XP_087500593.1",
+      "ref_accession": "XP_087500593.1",
+      "family": "ORF2_like",
+      "score": 282,
+      "pct_identity": 77.27,
+      "q_aligned": "NFRPISLMNVDANILNKILANRIQQHIKKLIHHDQVCFIPGIQGWFNIRKSINVNHYIKRTNNKNH",
+      "r_aligned": "NFRPISLMNIDAKILNKILANRIQEHIKTIIHHDQVGFIPGMQGWFNIRKTINVIHYINKLKEQNH",
+      "q_start": 0,
+      "q_end": 66,
+      "r_start": 225,
+      "r_end": 291
+    },
+    "query_aligned": "NFRPISLMNVDANILNKILANRIQQHIKKLIHHDQVCFIPGIQGWFNIRKSINVNHYIKRTNNKNHDR"
+  },
   "L4_chrX_ERV1_erv4__r1_73262149_73262815": {
     "query_id": "L4_chrX_ERV1_erv4__r1_73262149_73262815",
     "length_aa": 222,
@@ -1484,139 +1565,58 @@
     },
     "query_aligned": "EEIKLSLFSDYMIVYLENPIISAQYVLKLISNFSKVSGYKINVQKSQAFLYTNNRQTESQIMSELPFTIASKVIKYLGIQLTRDVKDLFKENYKTLLNEIKEDTNKRKNIPCSWI"
   },
-  "L3_chr4_ERV1_erv2__f2_69061772_69061943": {
-    "query_id": "L3_chr4_ERV1_erv2__f2_69061772_69061943",
-    "length_aa": 57,
-    "hmm": {
-      "profile_key": "rve",
-      "profile_accession": "PF00665.34",
-      "score_bits": 34.274,
-      "q_aligned": "QEKGAMPCENLLMDFSELPQAGVYRYILVLVCTFSGWVMAFSVRTEKA",
-      "t_aligned": "HFEPHHPNQHWQMDFTHFKNCKGWYYLCVMVDDYSRWCICWCMSRMDT",
-      "hmm_start": 4,
-      "hmm_end": 51
-    },
-    "pairwise": {
-      "ref_id": "NCBI_XP_088387518.1",
-      "ref_accession": "XP_088387518.1",
-      "family": "ERVK_Pol",
-      "score": 88,
-      "pct_identity": 35.71,
-      "q_aligned": "GPTQPPGIQEKGAMPCENLLMDFSELPQAGVYRYILVLVCTFSGWVMAFSVRTEKA",
-      "r_aligned": "GPGLGIGVNPRGQGPCELWQMDVTHVPEFGRLKYLHVTIDTFSHFIWATPQAGEKA",
-      "q_start": 1,
-      "q_end": 57,
-      "r_start": 960,
-      "r_end": 1016
-    },
-    "query_aligned": "KGPTQPPGIQEKGAMPCENLLMDFSELPQAGVYRYILVLVCTFSGWVMAFSVRTEKA"
-  },
-  "L4_chrX_ERV1_erv4__r2_73262739_73262934": {
-    "query_id": "L4_chrX_ERV1_erv4__r2_73262739_73262934",
-    "length_aa": 65,
+  "L3_chr4_ERV1_erv2__f1_69059110_69059329": {
+    "query_id": "L3_chr4_ERV1_erv2__f1_69059110_69059329",
+    "length_aa": 73,
     "hmm": {
       "profile_key": "RVP",
       "profile_accession": "PF00077.27",
-      "score_bits": 29.446,
-      "q_aligned": "SHQEPLINLDVGSKPEFITFLVDSGASRS",
-      "t_aligned": "HWQRPMCHVKIQGQ--YIQALVDTGADHC",
-      "hmm_start": 1,
-      "hmm_end": 27
+      "score_bits": 37.099,
+      "q_aligned": "EKPMARLEVRGQLMDFMVDTRAKHSVVTQPIGPLS----KNCATIVGATGVSEKR",
+      "t_aligned": "QRPMCHVKIQGQYIQALVDTGADHCVIQQNQWPKNWPVHWHNTWIQGIGGQCNVQ",
+      "hmm_start": 3,
+      "hmm_end": 57
+    },
+    "pairwise": {
+      "ref_id": "NCBI_XP_087500593.1",
+      "ref_accession": "XP_087500593.1",
+      "family": "ORF2_like",
+      "score": 31,
+      "pct_identity": 28.57,
+      "q_aligned": "KPMARLEVRGQLMD",
+      "r_aligned": "KPVANIKLNGEKLE",
+      "q_start": 11,
+      "q_end": 25,
+      "r_start": 332,
+      "r_end": 346
+    },
+    "query_aligned": "DRPGCFSLGPEKPMARLEVRGQLMDFMVDTRAKHSVVTQPIGPLSKNCATIVGATGVSEKRPIGWSKRCVIGG"
+  },
+  "L1_chr1_ERVK_erv7__r3_155656038_155656800": {
+    "query_id": "L1_chr1_ERVK_erv7__r3_155656038_155656800",
+    "length_aa": 254,
+    "hmm": {
+      "profile_key": "RVP",
+      "profile_accession": "PF00077.27",
+      "score_bits": 35.41,
+      "q_aligned": "EEPWVTLDMLGTQIWFLFDTGTNYFALTTYVGKAS----SPSTSVMGMEGEPQKRFFIP-LLTCQFEKQIFQQEFLVVTSCPVPLLGGDIIVKIGTLLR",
+      "t_aligned": "QRPMCHVKIQGQYIQALVDTGADHCVIQQNQWPKNWPVHWHNTWIQGIGGQCNVQWSTQIKICWCHQKFRMTVHPMMIPTCPVNIWGRDCLQQWKCQLH",
+      "hmm_start": 3,
+      "hmm_end": 101
     },
     "pairwise": {
       "ref_id": "NCBI_XP_031756329.1",
       "ref_accession": "XP_031756329.1",
       "family": "ERVK_Pol",
       "score": 46,
-      "pct_identity": 39.29,
-      "q_aligned": "QEPLINLDV----GSKPEFITFLVDSGA",
-      "r_aligned": "QRPYISVAIYWQGQSKPQTVTALLDTGA",
-      "q_start": 19,
-      "q_end": 43,
-      "r_start": 5,
-      "r_end": 33
+      "pct_identity": 24.66,
+      "q_aligned": "LFDTGTNYFALTTYVGKASSPSTSVMGMEGEPQKRFFIPLLTCQFE---KQIFQQEFLVVTSCPVPLLGGDII",
+      "r_aligned": "LLDTGAE---VTLFHGNQKRQSAGIVAIEGLGGQHTLAHKVHCRLQIGKGPIFKARVL-ISELPDNILGMDIL",
+      "q_start": 150,
+      "q_end": 220,
+      "r_start": 27,
+      "r_end": 96
     },
-    "query_aligned": "LLRNNRGVRGLHLFYFESHQEPLINLDVGSKPEFITFLVDSGASRSSVSLHLVSPALQKNFSSLG"
-  },
-  "L1_chr1_ERVK_erv6__r2_155653794_155653995": {
-    "query_id": "L1_chr1_ERVK_erv6__r2_155653794_155653995",
-    "length_aa": 67,
-    "hmm": {
-      "profile_key": "rve",
-      "profile_accession": "PF00665.34",
-      "score_bits": 29.191,
-      "q_aligned": "YLHSAWRPQSSGKVERANQPLKSALA--KLCQETSETWVSLLPIVLLRIHNSPRAKINM",
-      "t_aligned": "SMCRPYNPQDNGMVERFNRTLKRECYYQHWWCSFEEWNQHIFDWIHWYNNKRPHSKLGW",
-      "hmm_start": 97,
-      "hmm_end": 155
-    },
-    "pairwise": {
-      "ref_id": "NCBI_XP_089185451.1",
-      "ref_accession": "XP_089185451.1",
-      "family": "ERVK_Pol",
-      "score": 59,
-      "pct_identity": 45.45,
-      "q_aligned": "WRPQSSGKVERANQPLKSALAKLCQETSETWVS",
-      "r_aligned": "YNPQGQGIVERAHQTLKTWLTRL-EATSLSFAS",
-      "q_start": 6,
-      "q_end": 39,
-      "r_start": 709,
-      "r_end": 741
-    },
-    "query_aligned": "YYLHSAWRPQSSGKVERANQPLKSALAKLCQETSETWVSLLPIVLLRIHNSPRAKINMSPFKMLYRS"
-  },
-  "L2_chr19_ERV1_ERVK__human_window__r2_21896870_21897392": {
-    "query_id": "L2_chr19_ERV1_ERVK__human_window__r2_21896870_21897392",
-    "length_aa": 174,
-    "hmm": {
-      "profile_key": "RVT_1",
-      "profile_accession": "PF00078.34",
-      "score_bits": 20.212,
-      "q_aligned": "ITFFFETNENKDTKYQNLWDTFKAMCRGKFIALNAHKRKQE-RSRIHNL",
-      "t_aligned": "ILIFCNSKEQ----HQEHLQMVQQWLKEWGLKINPEKCQFMHQKEFKYL",
-      "hmm_start": 152,
-      "hmm_end": 196
-    },
-    "pairwise": {
-      "ref_id": "NCBI_XP_087469366.1",
-      "ref_accession": "XP_087469366.1",
-      "family": "ORF2_like",
-      "score": 317,
-      "pct_identity": 48.61,
-      "q_aligned": "IIGSKALLRKCKRAEITINCLLDHSTIKLELRIKKLKTAQLTWKLNNLLLNDYWVNNEMKAEITFFFETNENKDTKYQNLWDTFKAMCRGKFIALNAHKRKQERSRIHNLTSQLKELEKQEQINSKANRRQEIEITKIRAELKK",
-      "r_aligned": "IIGQKTGLNRYRKIEIIACVLSDHHGLKLVLNNNKGRMPTYTWKLNNALLNDNLVKEEIKKEIKNFLEFNENEGTTYPNLWDTMKAVLRGKLIALSACRKKQERAYVSSLTAHLKALEQKEANTPRRSRRQ--EIIKLRAEINQ",
-      "q_start": 3,
-      "q_end": 147,
-      "r_start": 208,
-      "r_end": 350
-    },
-    "query_aligned": "NWPIIGSKALLRKCKRAEITINCLLDHSTIKLELRIKKLKTAQLTWKLNNLLLNDYWVNNEMKAEITFFFETNENKDTKYQNLWDTFKAMCRGKFIALNAHKRKQERSRIHNLTSQLKELEKQEQINSKANRRQEIEITKIRAELKKDRHQKHFKKSMNPGAVFLKSSIKLIDH"
-  },
-  "L2_chr19_ERV1_ERVK__pan_troglodytes__r1_22817362_22818007": {
-    "query_id": "L2_chr19_ERV1_ERVK__pan_troglodytes__r1_22817362_22818007",
-    "length_aa": 215,
-    "hmm": {
-      "profile_key": "RVT_1",
-      "profile_accession": "PF00078.34",
-      "score_bits": 19.654,
-      "q_aligned": "ITFFFETNENKDTTYQNLWDTFKAMCRGKFIALNAHKRKQE-RSRIHTL",
-      "t_aligned": "ILIFCNSKEQ----HQEHLQMVQQWLKEWGLKINPEKCQFMHQKEFKYL",
-      "hmm_start": 152,
-      "hmm_end": 196
-    },
-    "pairwise": {
-      "ref_id": "NCBI_XP_087469366.1",
-      "ref_accession": "XP_087469366.1",
-      "family": "ORF2_like",
-      "score": 348,
-      "pct_identity": 44.25,
-      "q_aligned": "YSKIGHIIGSKALLRKCKRAEITINCLLDHSTIKLELRIKKLKTAQLTWKLNNLLLNDYWVNNEMKAEITFFFETNENKDTTYQNLWDTFKAMCRGKFIALNAHKRKQERSRIHTLTSQLKELENQEQINSKANRRQEIEITKIRAELKKDRHQKHFKKSVNPGAVFLKRSTKL",
-      "r_aligned": "FSKIDHIIGQKTGLNRYRKIEIIACVLSDHHGLKLVLNNNKGRMPTYTWKLNNALLNDNLVKEEIKKEIKNFLEFNENEGTTYPNLWDTMKAVLRGKLIALSACRKKQERAYVSSLTAHLKALEQKEANTPRRSRRQ--EIIKLRAEINQVETKRTIERINRTKSWFFEKINKI",
-      "q_start": 38,
-      "q_end": 212,
-      "r_start": 202,
-      "r_end": 374
-    },
-    "query_aligned": "QGYPGLELSSARSRPNRHLQNSLPQINKIYILLSTTSHYSKIGHIIGSKALLRKCKRAEITINCLLDHSTIKLELRIKKLKTAQLTWKLNNLLLNDYWVNNEMKAEITFFFETNENKDTTYQNLWDTFKAMCRGKFIALNAHKRKQERSRIHTLTSQLKELENQEQINSKANRRQEIEITKIRAELKKDRHQKHFKKSVNPGAVFLKRSTKLIDH"
+    "query_aligned": "YCLMVYNNHDLEEGKGIKKKQAKITIAIIGDALNAQRVPKGIPMGHKDNASKGSCFKCKKNGNWAKDCSKPPLGPCWQYKGTSHNPWCWRINCPLLHRGGQSKLLTVQKEKLMKTDGAQGLPHHPCPGTSFITIEEPWVTLDMLGTQIWFLFDTGTNYFALTTYVGKASSPSTSVMGMEGEPQKRFFIPLLTCQFEKQIFQQEFLVVTSCPVPLLGGDIIVKIGTLLRFRHHPAKLLIVMQTMSQTTLINRSTH"
   }
 }

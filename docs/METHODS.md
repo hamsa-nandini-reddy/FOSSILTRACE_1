@@ -1,241 +1,106 @@
-# FOSSILTRACE Methods
+# FOSSILTRACE v1.1.0 — Methods
 
-This document describes the computational and statistical methods implemented
-in `fossiltrace/`. All parameters are recorded in every experiment manifest.
+This file describes the corrected methods implemented in the code. It matches the v1.1.0 pipeline; the v1.0.0 methods are preserved in git tag `v1.0.0` and in `docs/V1.0_TO_V1.1_COMPARISON.md`.
 
-## 1. Data model and separation
+## 1. Data
 
-- `data/builtin/` holds the real biological dataset (see `docs/DATASET_PROVENANCE.md`).
-- `results/builtin/` is a mirror of the latest built-in outputs for the dashboard.
-- Every run creates a new directory under `experiments/<category>/<experiment_id>/`
-  with `inputs/`, `outputs/` and `manifest.json`. Categories: `builtin`
-  (Pathway A), `user` (Pathway B), `benchmark`, `simulation`.
-- Existing experiments are never overwritten: `ExperimentStore.create` refuses
-  an existing ID; reruns create a new experiment and record `extra.rerun_of`.
+- Built-in pilot dataset `FOSSILTRACE_BUILTIN_v1`: four human GRCh38/hg38 80 kb windows with RepeatMasker-annotated ERV internal regions; 11-species panel with gene-anchored ortholog windows from Ensembl Compara release 116; 7 Pfam release 116 profile HMMs and seed representative proteins; 12 curated NCBI mobile-element proteins; 70 held-out UniProt family positives; 10 globin negatives. 141 provenance entries, 168 files checksum-verified.
+- User-uploaded datasets: FASTA (DNA or protein), GFF3/GTF/GenBank annotations, CSV/TSV metadata or labels, optional user reference proteins. Files are validated, checksummed, stored unchanged under `experiments/user/<experiment_id>/inputs/`, analysed locally, and never mixed with built-in results.
 
-## 2. Genome processing (`genome.py`)
+## 2. Genome processing and six-frame translation
 
-- FASTA parser (`parse_fasta_text`) reports errors for data before a header,
-  missing identifiers, empty sequences and duplicate identifiers; it warns on
-  unexpected characters and malformed lines. It never silently drops records;
-  validation decides whether a problem blocks an upload.
-- GFF3 and GTF parser (`parse_gff_text`): nine-column validation, coordinate
-  checks (`1 <= start <= end`), sequence-length bounds check when lengths are
-  known, strand validation, attribute parsing (`key=value;...` for GFF3,
-  `key "value";` for GTF). GenBank parsing uses Biopython when its compiled
-  modules load, otherwise a built-in minimal parser for LOCUS/DEFINITION/
-  ORIGIN/FEATURES (`parse_genbank`).
-- `validate_nucleotide`: alphabet check (IUPAC ambiguity allowed, `N` and other
-  ambiguous bases counted separately), GC content over A+C+G+T only, N fraction.
-- `validate_protein`: standard and ambiguous residues, `*` accepted as a stop
-  marker and counted separately.
-- `shannon_entropy`, `low_complexity_fraction` (fraction of residues in
-  homopolymer runs and tandem repeats up to period 3), `find_tandem_repeats`.
-- Coordinate helpers: `slice_region` (1-based inclusive, strand-aware) and
-  `map_coordinates` (sub-interval in region-relative coordinates to genomic).
+- Nucleotide validation: alphabet (ACGTN and IUPAC ambiguity), empty sequence, duplicate IDs, length, GC, N fraction and ambiguous fraction.
+- Each DNA region is translated in six frames. Translations are split at stop codons into stop-delimited fragments of at least `min_fragment_aa` (default 50). Each fragment keeps frame, amino-acid start/end, genomic start/end, strand, and partial 5-prime / 3-prime flags.
+- Frameshift handling: fragments on both sides of a frameshift are scored separately. Fragments are not stitched.
+- Uploaded proteins are split at stop characters (`*` accepted as a stop marker); ambiguous residues become X and receive zero emission score.
 
-## 3. Six-frame translation (`translate.py`)
+## 3. Homology detection
 
-- Both strands, three frames each (`f1..f3`, `r1..r3`), standard genetic code,
-  ambiguous codons → `X`.
-- Fragments are **stop-delimited segments** of each frame with length ≥
-  `min_fragment_aa` (default 50). A stop codon terminates a fragment but is not
-  part of it. Partial fragments at region ends are kept and flagged
-  (`partial_5prime`, `partial_3prime`).
-- Genomic coordinates: 0-based half-open on the plus strand. Plus strand:
-  `g = region_start + frame_offset + 3·aa_index`. Minus strand: codons are
-  indexed in the reverse-complement frame; interval `[aa_start, aa_end)` maps to
-  `[region_start + L − (offset + 3·aa_end), region_start + L − (offset + 3·aa_start))`.
-- Frameshift handling: an insertion/deletion shifts the downstream reading
-  frame, producing a stop or a separate stop-delimited fragment in another
-  frame. Every fragment is scored independently, so coding regions interrupted
-  by frameshifts or internal stops are retained as separate degraded fossils.
-- `orf_erosion_metrics`: stop density per kb (six frames), longest
-  stop-delimited ORF, number of fragments ≥ min length.
+### 3.1 ftpv profile-HMM engine (FOSSILTRACE implementation, not HMMER)
 
-## 4. Reference library (`references.py`)
+- Parses Pfam HMMER3 text profiles: match emissions, insert emissions, 7 transition log-probabilities per node, HMMER3 background frequencies.
+- Local free-start/free-end Viterbi on profile log-odds; scores in bits (natural log-odds / ln 2).
+- No HMMER E-values, bias correction or entropy weighting are computed. Significance comes only from empirical null distributions.
+- Traceback reports aligned query/consensus strings, matched positions, domain boundaries, query coverage and consensus identity.
 
-- Profiles: seven Pfam HMMs (RVT_1 PF00078, RVT_2 PF07727, RNase_H PF00075,
-  rve PF00665, zf-Integrase PF02022, RVP PF00077, Gag_p24 PF00607) downloaded
-  from InterPro/Pfam; seed representatives parsed from Stockholm seed
-  alignments (gap-only columns removed).
-- 12 curated NCBI RefSeq proteins: 7 ERVK_Pol and 5 ORF2_like records, used as
-  the curated external reference set for category 5.
-- Validation: HMM-file SHA-256 check, non-empty protein sequences, duplicate ID
-  and duplicate sequence detection, alphabet check; `python -m pytest` covers
-  tamper detection.
+### 3.2 Pairwise alignment (FOSSILTRACE implementation, not BLAST)
 
-## 5. Profile-HMM engine `ftpv` (`hmm.py`)
+- Affine-gap Smith-Waterman, BLOSUM62, gap open 11, gap extend 1.
+- Candidate fragments are screened against the top 4 reference proteins ranked by 3-mer overlap; the best-scoring hit is kept.
+- Verified against Biopython `PairwiseAligner` (same matrix and gap parameters) on test cases.
 
-- Parses HMMER3 text (`HMMER3/f`): match/insert emissions (log probabilities
-  relative to the HMMER background), transitions (MM, MI, MD, IM, II, DM, DD),
-  COMPO block skipped, CONSENSUS line used for display.
-- Local Viterbi (Smith-Waterman-like in profile space): free start with zero
-  prior (negative-scoring prefixes avoided), free end at the best cell; match,
-  insertion and deletion states with plan7-style transitions; no ΔE.
-- Score = raw log-odds / ln 2 (bits). `traceback=True` reconstructs the Viterbi
-  path and returns aligned query/consensus strings, aligned query coordinates,
-  profile positions and `hmm_coverage` (matched profile positions / profile
-  length). **The engine is not HMMER**; no E-values or bias corrections are
-  produced and Pfam gathering thresholds are not applied. All cut-offs used by
-  the pipeline come from empirical null calibration.
-- PyHMMER: `pyhmmer_search` is used only if PyHMMER imports; on the build host
-  the compiled extension is blocked by application-control policy and the
-  built-in engine is used. Availability is reported truthfully.
+### 3.3 Training-partition profile builder (benchmark only)
 
-## 6. Pairwise alignment (`align.py`, `homology.py`)
+- `fossiltrace/profile_build.py` builds a profile from training sequences only: template = longest training sequence; other training sequences are locally aligned to it; per-position residue counts produce pseudocount log-odds emissions (alpha = 2.0, HMMER3 background); fixed transition log-probabilities; neutral insert emissions. Not HMMER hmmbuild.
 
-- Affine-gap local Smith-Waterman with BLOSUM62 (gap open 11, gap extend 1),
-  pure Python implementation with traceback. Output: score, aligned strings,
-  coordinates, alignment length, identities, positives, gaps, percent identity
-  (identities / alignment columns), percent similarity, query and reference
-  coverage (aligned residues / sequence length), algorithm name and version.
-- 3-mer prefilter (`prefilter_references`) ranks reference proteins for the
-  pairwise screen (top references per fragment).
-- The aligner is **not BLAST**; no Karlin-Altschul E-values are claimed.
+## 4. Null models (matched to the question)
 
-## 7. Built-in investigation pipeline (`pipeline.scan_regions`)
+| Null model | Implemented in | Question | Limitations |
+|---|---|---|---|
+| Composition-preserving monomer shuffle | `statistics.shuffle_sequence` | Is the candidate score explained by amino-acid composition? | Destroys motifs and low-complexity runs; structured bias needs the low-complexity flag too |
+| Dinucleotide-preserving DNA shuffle (randomised Eulerian trail) | `statistics.shuffle_dinucleotide` | Is a DNA-level signal explained by local base composition and dinucleotide usage? | Preserves dinucleotides, not codons |
+| Reversed sequence | null_distribution mode `reversed` | Non-compositional direction control | One draw, not a distribution |
+| Uniform random sequence | `statistics.random_sequence` | Length-only control | Ignores composition |
+| Window-matched shuffled fragments, window maximum (family threshold) | `cross_species.compute_family_null_thresholds` | Is the best same-family signal in an ortholog window above what window composition produces when many fragments are scanned? | Quantile of a finite shuffled sample (windows x shuffles); up to 40 sampled fragments per window; about 5% false-positive rate per window under the null; screening threshold, not a candidate significance test |
+| Benchmark negative controls | `benchmark.py` | Globin (different family), shuffled decoys, reversed, synthetic low complexity, random | Composition-aware but not a genome-wide null |
 
-Defaults (`fossiltrace/config.py`, recorded in every manifest): minimum
-fragment 50 aa; profile-HMM prescreen ≥ 5 bits; pairwise prescreen; pairwise
-screen on focal fragments plus top 12 non-focal fragments per region (capped at
-700 total), top 4 references per fragment; empirical calibration cap 200
-candidates (all focal 150 + 50 non-focal by score); profile-HMM replicates 199;
-pairwise replicate count 49; FDR 0.05; minimum coverage 0.20; master seed
-20261224.
+## 5. Empirical p-values and adaptive calibration
 
-1. Load the dataset manifest, reference library, human ERV internal regions
-   (focal) and 80 kb human windows plus gene-anchored ortholog windows
-   (context/ortholog).
-2. Six-frame translate every DNA region; keep stop-delimited fragments ≥ 50 aa.
-3. Score every fragment against all seven profiles (`profile_scan`, traceback,
-   no strings for speed; keep best profile per fragment).
-4. Pairwise screen of selected fragments against the reference library.
-5. Choose calibrated candidates: all focal fragments (capped) plus highest
-   pairwise-score non-focal fragments up to the non-focal cap, and up to the
-   calibration cap.
-6. For each calibrated fragment build composition-preserving monomer-shuffle
-   null distributions: 199 shuffles for the profile-HMM score of its best
-   profile, 49 shuffles for the pairwise score of its best reference. Seeds:
-   master seed + stable hash of the fragment ID (mod 1,000,000); pairwise seed
-   = candidate seed + 7. Recorded per candidate.
-7. Compute p-values (Section 8) and Benjamini-Hochberg q-values across the
-   calibrated candidate family, separately for profile-HMM and pairwise.
-8. Enrich focal candidates: ERV context (RepeatMasker `-int` overlap), curated
-   RefSeq protein match (Smith-Waterman against the 12 curated records),
-   cross-species support (same profile family reaching ≥ 15 bits in another
-   species' orthologous window of the same locus), reading-frame integrity
-   (stop-bounded at both ends), domain-intact flag (profile coverage ≥ 0.5).
-9. Assign evidence categories (`candidates.evaluate_evidence`) and alternative
-   explanations.
-10. Element-level summary; comparative tables (`evolution.build_evolution_tables`);
-    exploratory phylogeny; save tables, alignments (top 60 calibrated), null
-    distributions, figures (`results/`), manifest with checksums.
-    Handled in the pipeline: 44 regions (15 ERV elements + 4 human 80 kb windows +
-    25 usable ortholog windows), 10,550 fragments, 679 pairwise-screened
-    fragments, 200 calibrated candidates. 381 fragments passed the prescreen;
-    the cap of 200 is recorded as a warning.
+- p = (1 + #{null >= observed}) / (1 + n_replicates); never zero; resolution = 1/(n+1) recorded per candidate.
+- Stage 1: profile-HMM 99 replicates, pairwise 49 replicates.
+- Adaptive extension: a candidate with a promising signal (HMM >= 15 bits and coverage >= 0.2, or pairwise >= 25 and coverage >= 0.2) whose observed score reaches the stage-1 resolution floor (observed > all stage-1 null replicates) gets additional replicates with an independent deterministic seed stream: up to 499 profile-HMM replicates (resolution 0.002) and up to 99 pairwise replicates (resolution 0.01).
+- Per-candidate seeds: master seed + stable hash of fragment id (modulo 1,000,000); pairwise stage-1 seed = candidate seed + 7; stage-2 seeds = candidate seed + 100003 (HMM) and + 200003 (pairwise).
+- The seed, replicate counts, resolution, null mean/sd/max, z-score and floor flag are stored for every candidate.
+- A candidate whose null resolution cannot establish significance after correction is labelled inconclusive (exploratory category), not significant.
 
-## 8. Statistical methods (`statistics.py`)
+## 6. Extreme-value model (diagnostic only)
 
-- **Null model:** composition-preserving monomer shuffle of the query
-  sequence (amino-acid composition fixed, order randomised).
-- **Empirical p-value:** p_emp = (1 + #{null ≥ observed}) / (1 + n), never zero.
-- **Tail calibration:** when observed > max(null), n ≥ 20 and null sd > 0, a
-  Gumbel distribution fitted by method of moments (β = sd·√6/π,
-  μ = mean − 0.5772β) gives p_tail = 1 − exp(−exp(−(x−μ)/β)) (≥ 1e-12); it is
-  reported as `p_value` with `p_method = "gumbel_tail"`. The empirical value is
-  retained as `p_empirical`. Tail calibration is used for 82/200 profile-HMM
-  and 101/200 pairwise p-values in the built-in run.
-- **Multiple testing:** Benjamini-Hochberg FDR (q-values, monotone,
-  clipped to [0,1]) across calibrated candidates, per method.
-- **Null diagnostics:** mean, sd, min/max, quantiles, skew, percentile and
-  empirical tail p per candidate; threshold-robustness table for FDR cut-offs
-  0.01–0.20 on the Statistical Significance page.
-- **Composition bias:** low-complexity fraction ≥ 0.5 flags composition bias
-  and requires z ≥ 3 for pairwise significance.
+- `fossiltrace/tail_model.py` fits a Gumbel distribution by method of moments to the null sample and computes the survival function beyond the null maximum.
+- A fitted value is reported ONLY when n >= 500, a Kolmogorov-Smirnov goodness-of-fit test is not rejected (alpha 0.01), and the observation is within the credibility limit (not more than the configured extrapolation beyond the fitted 99.5% quantile). Otherwise the tail status is `insufficient_n`, `observed_within_null` or `rejected`, and the tail probability is unavailable.
+- Parameter uncertainty is available by bootstrap. Calibration was checked on simulated Gumbel and exponential nulls with `scripts/validate_tail_model.py` (see `reports/tail_model_validation.json`).
+- Tail probabilities are stored in separate columns (`hmm_tail_p_optional`, `hmm_tail_status`, ...) and NEVER replace empirical p-values and NEVER affect q-values or categories.
 
-## 9. Evidence categories (`candidates.py`)
+## 7. Multiple-testing correction
 
-| Category | Rule |
-|---|---|
-| 1 Uninformative similarity | neither method significant and no suggestive signal |
-| 2 Exploratory candidate | suggestive (p_pair ≤ 0.10 or HMM bits ≥ 15, coverage ≥ 0.10) or only one method significant |
-| 3 Statistically supported candidate | pairwise q ≤ 0.05 with query coverage ≥ 0.20 **and** profile-HMM q ≤ 0.05 with profile coverage ≥ 0.20 and bits > 0 |
-| 4 Independently supported candidate | category 3 **and** ERV-annotated context **and** cross-species support |
-| 5 Biologically validated candidate | category 4 **and** curated external match (≥ 80% identity, ≥ 70% reference coverage, alignment ≥ 80 aa, score ≥ 100) **and** domain intact (profile coverage ≥ 0.5) |
+- Testing family declared in advance: calibrated candidate fragments (all focal fragments plus top non-focal fragments that pass the prescreen rules), each tested with its single best profile hit and single best pairwise reference hit.
+- Benjamini-Hochberg within the declared family, separately for profile-HMM and pairwise p-values; Benjamini-Yekutieli q-values recorded as a dependence-robust sensitivity.
+- q-values are conditional on the prescreen selection and the declared family. They are not a genome-wide FDR over all translated fragments; the pipeline records `global_fdr_claim = false`.
+- Every run records total hypotheses, screened, tested, not tested, family definition, dependence assumption, selection accounting and the procedure.
 
-No category is assigned from a single numerical score. Alternative
-explanations are generated per candidate (low complexity, one-method-only
-support, interrupted frame, non-ERV context, no cross-species support).
+## 8. Cross-species evidence and orthology
 
-## 10. Comparative and phylogenetic analysis
+The v1.0.0 15-bit rule is removed. Evidence has components, each stored per species window:
 
-- `build_evolution_tables`: per-window ORF erosion metrics, presence/absence
-  matrix (locus × species rows, profile-family columns; 1 if any fragment ≥ 15
-  bits), per-family summary (windows, non-human windows, loci, species),
-  per-locus erosion tables. Interpretation notes explicitly state that
-  presence/absence is window-level, that non-detection is not absence, and that
-  no age or horizontal-transfer inference is made.
-- `run_phylogeny`: centre-star MSA from pairwise local alignments;
-  gap-inclusive p-distance (differing or gapped columns / all columns);
-  Neighbor-Joining; non-parametric bootstrap over alignment columns (100
-  replicates); support = % bootstrap trees containing the clade. Sequences are
-  selected as top-scoring fragments per family (≥ 30 bits, ≥ 60 aa, max 2 per
-  species, max 12). A tree is built only if ≥ 4 sequences of ≥ 40 aa pass the
-  gates mean gap-inclusive pairwise identity ≥ 25% and alignment ≥ 60 columns;
-  otherwise the status and reason are reported and no tree is drawn.
-  Exploratory only — not a curated multilocus phylogeny.
+1. Region orthology: window status (ok / no_ortholog), Ensembl Compara anchor-gene orthology type (one2one, one2many, many2many), anchor gene identifiers, chromosome, coordinates, assembly accession, mapping method, N fraction.
+2. Same-family detection: best score of the candidate's domain family in the ortholog window versus the family-specific threshold. A window is called positive by its MAXIMUM family score, so the null is a null for the window maximum: per usable ortholog window, up to 40 translated fragments are sampled deterministically, each is monomer-shuffled (composition-preserving) and scored against the family profile, and the maximum over the sampled fragments of one shuffle is one null value. The threshold is the 95th percentile of these window-maximum null values across usable windows and shuffles (two shuffles per window; reproducible seed recorded). This accounts for the number of fragments scanned per window; a per-fragment quantile does not and gives a near-universal false-positive rate. Thresholds are flagged `insufficient_null` if fewer than 20 window-maximum null values exist.
+3. Genomic annotation context: RepeatMasker ERV internal region (human only; unavailable for other species, never treated as absence).
+4. Sequence statistics from the pipeline.
 
-## 11. Benchmark and simulation (`benchmark.py`, `simulation.py`)
+Cross-species support (`supported_ancestral_consistent`) requires at least one non-human ortholog window with status ok, a confirmed anchor-gene orthology type, N fraction <= 0.05, and family score >= calibrated family threshold. It is domain-level presence in a gene-anchored ortholog window, NOT base-pair proof of the same insertion. Paralogy, independent insertions and host-gene domains cannot be excluded. `no_ortholog` is unresolved, not absence. Horizontal transfer is never inferred. No insertion age is inferred from sequence divergence.
 
-- **Biological benchmark:** per family 10 held-out UniProt positives (excluded
-  from the pairwise reference set) vs 10 globin negatives + 10 shuffled
-  (composition-preserving) + 10 reversed + 10 low-complexity + 10 random
-  sequences. Per-family thresholds = 95th percentile of negative-control scores
-  (HMM and pairwise, floored at 1); integrated score =
-  0.5·(bits/thr_hmm) + 0.5·(score/thr_pair) − 0.5·low_complexity_fraction,
-  decision ≥ 1. Metrics: ROC-AUC (rank-based), PR-AUC (average precision),
-  sensitivity, specificity, precision, recall, F1, FPR, accuracy with 400-resample
-  bootstrap 95% CIs (numpy implementation; no scikit-learn dependency).
-- **Calibration:** leave-one-family-out logistic regression (ridge-stabilised
-  Newton-IRLS) on integrated score + low-complexity fraction; Brier score and
-  quartile reliability table.
-- **Synthetic protein degradation:** substitutions 0–70%, indels 2%/5%,
-  truncation to 70/50/35%, fragmentation into 2–3 pieces; 2 seeds; first 8
-  positives per family; detection = score ≥ negative-control threshold.
-- **Synthetic DNA degradation:** synthetic reverse-translation of positives
-  (random synonymous codons + stop), then substitutions, frameshift-causing
-  indels (2 or 6), premature stops, truncation, fragmentation; six-frame
-  translation with min fragment 30 aa; detection = any retained fragment ≥
-  threshold. Tests RQ4 directly.
-- **Simulation lab:** configurable synthetic degradation (protein and DNA
-  levels) for one family, default options: RVT_1, 4 sequences, seeds 11/29/47,
-  substitution rates 0–0.6, frameshift counts 0/2/6, stop rate 0.02, min
-  fragment 30 aa. Results are kept in `results/simulation/` and a separate
-  experiment; never reported as biological validation.
+Element-level classes: `consistent_with_ancestral_presence`, `human_only_or_unresolved`, `unresolved_hit_without_anchor_orthology`, `unresolved_no_ortholog`. A sensitivity analysis recomputes classes at alternative multiples of the family threshold (0.8-1.5) from the stored best scores.
 
-## 12. Validation of uploads (`validation.py`)
+## 9. Candidate evidence categories
 
-Format detection by extension/content; FASTA validation (size limit, empty,
-malformed, invalid characters, duplicate IDs, sequence type detection);
-annotation validation (GFF3/GTF/GenBank with coordinate and bounds checks);
-metadata validation (CSV/TSV, header/rows). Errors block the run and are shown
-with the file name; warnings are recorded in the manifest. Uploaded sequences
-are processed only in the local application environment.
+1. **Uninformative similarity:** no suggestive evidence above coverage thresholds.
+2. **Exploratory candidate:** suggestive signal OR inconclusive resolution-limited signal; not FDR-significant.
+3. **Statistically supported candidate:** empirical FDR-significant evidence (profile-HMM or pairwise, BH q <= 0.05 in the declared family) with coverage >= 0.20 and not composition-biased (low-complexity fraction >= 0.5 needs null z >= 3).
+4. **Independently supported candidate:** category 3 + RepeatMasker ERV context + ortholog-window cross-species support (`supported_ancestral_consistent`). Profile-HMM and pairwise similarity are correlated views of the same similarity and count as ONE evidence line.
+5. **Biologically validated candidate:** category 4 + curated external protein match (>= 80% identity over >= 70% of the curated reference, alignment >= 80 aa, score >= 100) + intact domain coverage (>= 50%). Similarity alone never assigns category 5. Category 5 is empty when no candidate meets the criteria and still requires literature curation.
 
-## 13. Reporting and reproducibility (`reporting.py`, `experiments.py`)
+## 10. Benchmark
 
-- Report sections (17): abstract, introduction, literature review, research
-  questions, hypotheses, dataset description, data provenance, methods,
-  computational architecture, statistical methodology, benchmark design,
-  results, discussion, alternative explanations, limitations, future research,
-  references. Generated from saved results only; summary figures are rendered
-  from the saved candidate and comparative tables; the exploratory tree figure
-  is included when a tree was constructed.
-- Manifests record experiment ID, timestamps, input checksums, parameters,
-  random seeds, software versions, database versions, data sources, processing
-  steps, statistical assumptions, warnings, errors and output checksums;
-  `ExperimentStore` lists and deletes experiments; `verify_manifest_outputs`
-  recomputes output checksums; `rerun_experiment` re-executes from a manifest
-  as a NEW experiment and refuses tampered user inputs (checksum check).
+- Family-level separation: leakage audit aligns every held-out test positive to every training sequence of its family; test positives identical to training (ID or sequence) or >= 40% identity over >= 50% query coverage are excluded and reported (`benchmark_leakage_audit.csv`).
+- Primary scores use a training-only profile (profile builder above) and training-only pairwise references.
+- Controls: globin, shuffled decoys, reversed, low-complexity, random. Per-family thresholds = 95th percentile of negative-control scores.
+- Metrics: ROC-AUC, PR-AUC, sensitivity/recall, specificity, precision, F1, FPR, FNR, accuracy, bootstrap 95% CIs; per family, pooled, by degradation condition; leave-one-family-out logistic calibration (Brier score, reliability bins).
+- Full Pfam HMM on the same test set is reported separately (`benchmark_reference_leaky.csv`); those values are not leakage-free.
+- Synthetic protein degradation: substitutions, indels, insertions, deletions, low-complexity insertion, truncation, fragmentation. DNA-level: substitutions, frameshifts, premature stops, truncation, fragmentation. Synthetic results are separate and are not biological findings.
+
+## 11. Phylogeny
+
+- Exploratory Neighbor-Joining on a center-star alignment; gap-inclusive identity and p-distance; bootstrap replicates recorded. A tree is built only when taxon count, sequence length and gap-inclusive mean pairwise identity pass the gate; otherwise no tree is produced and the reason is reported. Trees are exploratory and do not establish insertion history.
+
+## 12. Statistics validation
+
+`scripts/validate_tail_model.py` checks the optional Gumbel diagnostic on simulated nulls (acceptance on Gumbel, rejection on exponential). Unit tests cover empirical p resolution, adaptive extension reproducibility, BH/BY edge cases and ties, tail-model rejection, cross-species evidence rules, leakage audit, engine validation against Biopython, dataset tampering and acquisition failure.

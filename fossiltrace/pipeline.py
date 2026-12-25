@@ -27,8 +27,19 @@ from .genome import parse_fasta, validate_nucleotide
 from .hmm import pyhmmer_available, score_profile
 from .homology import kmer_set, profile_scan
 from .phylogeny import draw_tree, run_phylogeny
+from .cross_species import compute_family_null_thresholds, evaluate_cross_species
 from .references import ReferenceLibrary, ReferenceProtein
-from .statistics import benjamini_hochberg, empirical_p, null_distribution, shuffle_sequence
+from .statistics import (
+    NULL_MODELS,
+    benjamini_hochberg,
+    extend_null_distribution,
+    benjamini_yekutieli,
+    empirical_p,
+    multiple_testing_record,
+    null_distribution,
+    shuffle_sequence,
+)
+from .tail_model import tail_probability
 from .translate import find_stop_delimited_segments as _split_stops
 from .translate import translate_region
 from .utils import atomic_write_text, read_json, sha256_text, utc_now, write_json
@@ -281,6 +292,9 @@ def scan_regions(
     warnings: list[str] = []
     n_cal = int(calibration_replicates if calibration_replicates is not None else cfg.calibration_replicates)
     n_pair = int(pairwise_replicates if pairwise_replicates is not None else cfg.shuffle_replicates)
+    adaptive = bool(getattr(cfg, "adaptive_calibration", True))
+    n_hmm_max = int(getattr(cfg, "adaptive_hmm_replicates", 999))
+    n_pair_max = int(getattr(cfg, "adaptive_pairwise_replicates", 199))
     refs = list(refs) if refs is not None else list(library.proteins)
     models = library.models
     if not models:
@@ -434,34 +448,56 @@ def scan_regions(
     if len(fragments) > len(cal_ids):
         pass
 
-    # ---------------- statistical calibration
+    # ---------------- statistical calibration (empirical p only; adaptive replicates)
     refs_by_id = {r.id: r for r in refs}
     results: list[dict[str, Any]] = []
     nulls: dict[str, dict[str, list[float]]] = {}
     alignments: dict[str, dict[str, Any]] = {}
     nc = max(1, len(cal_frags))
+    adaptive_log: list[dict[str, Any]] = []
+    tail_notes: list[dict[str, Any]] = []
+    from .genome import low_complexity_fraction, shannon_entropy
+
     for ci, frag in enumerate(cal_frags):
         fid = frag["fragment_id"]
         seq = frag["sequence"]
         h = hmm_by_q[fid]
         p = pair_by_q.get(fid, {})
         seed = int(cfg.random_seed + int(hashlib.sha256(fid.encode()).hexdigest()[:8], 16) % 1_000_000)
-        # profile-HMM null
         prof_key = h.get("profile_key", "")
         model = models.get(prof_key)
         hmm_null: list[float] = []
         if model is not None:
             hmm_null = null_distribution(seq, lambda s, m=model: score_profile(m, s, traceback=False)["score_bits"], n_cal, seed, mode="shuffle")
         hmm_ep = empirical_p(float(h["score_bits"]), hmm_null)
-        # pairwise null
         ref = refs_by_id.get(p.get("ref_id", "")) if p else None
         pair_null: list[float] = []
         if ref is not None and int(p.get("score", 0)) > 0:
             pair_null = null_distribution(seq, lambda s, r=ref.sequence: local_align(s, r, traceback=False)["score"], n_pair, seed + 7, mode="shuffle")
-        pair_ep = empirical_p(float(p.get("score", 0)) if p else 0.0, pair_null) if pair_null else {"p_value": 1.0, "n_replicates": 0, "null_mean": 0.0, "null_sd": 0.0, "z_score": 0.0, "null_max": 0.0}
-        lc = 0.0
-        from .genome import low_complexity_fraction, shannon_entropy
-
+        pair_ep = empirical_p(float(p.get("score", 0)) if p else 0.0, pair_null)
+        # ---- adaptive extension: extend replicate counts for promising candidates that
+        # reached the stage-1 resolution floor, up to the declared budget.
+        extended = False
+        hmm_bits_obs = float(h.get("score_bits", 0.0))
+        hmm_cov_obs = float(h.get("hmm_coverage", 0.0) or 0.0)
+        pair_score_obs = float(p.get("score", 0) or 0)
+        pair_cov_obs = float(p.get("query_coverage", 0.0) or 0.0)
+        promising = (hmm_bits_obs >= 15.0 and hmm_cov_obs >= 0.2) or (pair_score_obs >= 25.0 and pair_cov_obs >= 0.2)
+        if adaptive and promising and model is not None and (hmm_ep["at_resolution_floor"] or (pair_ep["n_replicates"] > 0 and pair_ep["at_resolution_floor"])):
+            extended = True
+            if n_hmm_max > n_cal and hmm_ep["at_resolution_floor"]:
+                extra = n_hmm_max - n_cal
+                hmm_null = extend_null_distribution(seq, lambda s, m=model: score_profile(m, s, traceback=False)["score_bits"], hmm_null, extra, seed + 100003, mode="shuffle")
+                hmm_ep = empirical_p(hmm_bits_obs, hmm_null)
+            if ref is not None and pair_null and n_pair_max > n_pair and pair_ep["at_resolution_floor"]:
+                extra = n_pair_max - n_pair
+                pair_null = extend_null_distribution(seq, lambda s, r=ref.sequence: local_align(s, r, traceback=False)["score"], pair_null, extra, seed + 200003, mode="shuffle")
+                pair_ep = empirical_p(pair_score_obs, pair_null)
+            adaptive_log.append({"query_id": fid, "trigger": "resolution_floor_with_promising_signal", "hmm_replicates": int(hmm_ep["n_replicates"]), "pairwise_replicates": int(pair_ep["n_replicates"])})
+        # ---- optional extreme-value diagnostic: never used for classification
+        hmm_tail = tail_probability(hmm_bits_obs, hmm_null) if hmm_null else {"status": "not_calibrated", "p_tail": None, "reason": "no null replicates"}
+        pair_tail = tail_probability(pair_score_obs if p else 0.0, pair_null) if pair_null else {"status": "not_calibrated", "p_tail": None, "reason": "no null replicates"}
+        tail_notes.append({"query_id": fid, "hmm_status": hmm_tail.get("status"), "pairwise_status": pair_tail.get("status")})
         lc = low_complexity_fraction(seq)
         ent = shannon_entropy(seq)
         frame_intact = (not frag["partial_5prime"]) and (not frag["partial_3prime"])
@@ -487,12 +523,20 @@ def scan_regions(
             "hmm_coverage": round(float(h.get("hmm_coverage", 0.0)), 4),
             "hmm_identity": round(float(h.get("hmm_identity", 0.0)), 4),
             "hmm_p": float(hmm_ep["p_value"]),
-            "hmm_p_empirical": float(hmm_ep.get("p_empirical", hmm_ep["p_value"])),
-            "hmm_p_method": hmm_ep.get("p_method", "empirical"),
+            "hmm_p_empirical": float(hmm_ep["p_empirical"]),
+            "hmm_p_method": "empirical",
+            "hmm_resolution": hmm_ep["resolution"],
+            "hmm_at_resolution_floor": bool(hmm_ep["at_resolution_floor"]),
+            "hmm_n_ge": int(hmm_ep["n_ge"]),
             "hmm_z": round(float(hmm_ep["z_score"]), 3),
             "hmm_null_mean": round(float(hmm_ep["null_mean"]), 3),
             "hmm_null_sd": round(float(hmm_ep["null_sd"]), 3),
-            "hmm_replicates": int(hmm_ep.get("n_replicates", 0)),
+            "hmm_null_max": round(float(hmm_ep["null_max"]), 3),
+            "hmm_replicates": int(hmm_ep["n_replicates"]),
+            "hmm_tail_status": str(hmm_tail.get("status")),
+            "hmm_tail_p_optional": (round(float(hmm_tail["p_tail"]), 12) if hmm_tail.get("p_tail") is not None else ""),
+            "hmm_tail_ks_p": (hmm_tail.get("ks_p") if hmm_tail.get("ks_p") is not None else ""),
+            "hmm_tail_note": str(hmm_tail.get("reason", ""))[:220],
             "pair_ref": p.get("ref_id", ""),
             "pair_family": p.get("family", ""),
             "pairwise_score": int(p.get("score", 0)),
@@ -502,48 +546,92 @@ def scan_regions(
             "pairwise_query_coverage": round(float(p.get("query_coverage", 0.0)), 4),
             "pairwise_ref_coverage": round(float(p.get("ref_coverage", 0.0)), 4),
             "pairwise_p": float(pair_ep["p_value"]),
-            "pairwise_p_empirical": float(pair_ep.get("p_empirical", pair_ep["p_value"])),
-            "pairwise_p_method": pair_ep.get("p_method", "empirical"),
+            "pairwise_p_empirical": float(pair_ep["p_empirical"]),
+            "pairwise_p_method": "empirical",
+            "pairwise_resolution": pair_ep.get("resolution"),
+            "pairwise_at_resolution_floor": bool(pair_ep.get("at_resolution_floor", False)),
+            "pairwise_n_ge": int(pair_ep.get("n_ge", 0)),
             "pairwise_z": round(float(pair_ep["z_score"]), 3),
             "pairwise_null_mean": round(float(pair_ep["null_mean"]), 3),
             "pairwise_null_sd": round(float(pair_ep["null_sd"]), 3),
-            "pairwise_replicates": int(pair_ep.get("n_replicates", 0)),
+            "pairwise_null_max": round(float(pair_ep.get("null_max", 0.0)), 3),
+            "pairwise_replicates": int(pair_ep["n_replicates"]),
+            "pairwise_tail_status": str(pair_tail.get("status")),
+            "pairwise_tail_p_optional": (round(float(pair_tail["p_tail"]), 12) if pair_tail.get("p_tail") is not None else ""),
+            "pairwise_tail_ks_p": (pair_tail.get("ks_p") if pair_tail.get("ks_p") is not None else ""),
+            "pairwise_tail_note": str(pair_tail.get("reason", ""))[:220],
+            "adaptive_extended": bool(extended),
             "low_complexity_fraction": round(float(lc), 4),
             "entropy_bits": round(float(ent), 3),
             "in_erv_context": bool(frag.get("in_erv_context", False)),
             "erv_feature": frag.get("erv_feature", ""),
             "cross_species_support": False,
+            "cross_species_status": "not_assessed",
             "cross_species_species": "",
+            "cross_species_n_species_tested": 0,
+            "cross_species_n_species_with_hit": 0,
+            "cross_species_threshold_bits": None,
+            "cross_species_null_method": "",
+            "orthology_evidence": "",
             "curated_ref": "",
             "curated_pct_identity": 0.0,
             "curated_ref_coverage": 0.0,
             "curated_query_coverage": 0.0,
             "curated_external_match": False,
             "domain_intact": bool(float(h.get("hmm_coverage", 0.0)) >= 0.5 and float(h.get("score_bits", 0.0)) > 0),
-            "n_ge_hmm": int(hmm_ep.get("n_ge", 0)),
-            "null_generation_method": "composition-preserving monomer shuffle of the query sequence",
+            "null_generation_method": NULL_MODELS["shuffle"]["name"] + " of the query fragment (" + NULL_MODELS["shuffle"]["null_hypothesis"].lower() + ")",
         }
         results.append(rec)
         nulls[fid] = {"hmm": [round(float(x), 4) for x in hmm_null], "pairwise": [round(float(x), 4) for x in pair_null]}
         if progress and ci % 10 == 0:
             progress(0.72 + 0.25 * ci / nc, f"Empirical calibration: {ci}/{nc} candidates")
 
-    # ---------------- multiple testing correction
+    # ---------------- multiple testing correction (declared testing family)
+    testing_family = multiple_testing_record(
+        {
+            "n_hypotheses_total": len(fragments),
+            "n_screened": len(fragments),
+            "n_tested": len(results),
+            "family_definition": (
+                "Calibrated candidate fragments: every focal fragment and the top non-focal fragments that pass the "
+                "declared prescreen rules (profile score/coverage), each tested with its single best profile-HMM hit and "
+                "its single best pairwise reference hit."
+            ),
+            "dependence_assumption": (
+                "BH assumes independence or positive regression dependence (PRDS). Benjamini-Yekutieli q-values are "
+                "recorded alongside as a dependence-robust sensitivity analysis."
+            ),
+            "selection_accounting": (
+                "Fragments excluded by the prescreen were not tested and are not counted. q-values are conditional on "
+                "the prescreen selection and are NOT a genome-wide FDR over all translated fragments."
+            ),
+            "global_fdr_claim": False,
+        },
+        len(results),
+        "bh",
+    )
     if results:
         q_hmm = benjamini_hochberg([r["hmm_p"] for r in results])
         q_pair = benjamini_hochberg([r["pairwise_p"] for r in results])
-        for r, qh, qp in zip(results, q_hmm, q_pair):
+        q_hmm_by = benjamini_yekutieli([r["hmm_p"] for r in results])
+        q_pair_by = benjamini_yekutieli([r["pairwise_p"] for r in results])
+        for r, qh, qp, qhb, qpb in zip(results, q_hmm, q_pair, q_hmm_by, q_pair_by):
             r["hmm_q"] = float(qh)
             r["pairwise_q"] = float(qp)
+            r["hmm_q_by"] = float(qhb)
+            r["pairwise_q_by"] = float(qpb)
         for r in results:
             ev = evaluate_evidence(r, {"fdr_threshold": cfg.fdr_threshold, "min_coverage": cfg.min_coverage})
             r.update(
                 {
                     "pairwise_significant": ev["pairwise_significant"],
                     "hmm_significant": ev["hmm_significant"],
+                    "statistically_supported": ev["statistically_supported"],
                     "suggestive_signal": ev["suggestive_signal"],
+                    "inconclusive_resolution": ev["inconclusive_resolution"],
                     "composition_biased": ev["composition_biased"],
                     "independent_lines_of_evidence": ev["independent_lines_of_evidence"],
+                    "independent_evidence_sources": ev["independent_evidence_sources"],
                     "category": ev["category"],
                     "category_key": ev["category_key"],
                     "category_label": ev["category_label"],
@@ -608,6 +696,13 @@ def scan_regions(
             "min_aa": cfg.min_fragment_aa,
             "hmm_prescreen_bits": cfg.hmm_prescreen_bits,
             "pairwise_min_score_prescreen": cfg.pairwise_min_score,
+            "calibration_replicates_stage1": n_cal,
+            "pairwise_replicates_stage1": n_pair,
+            "adaptive_calibration": adaptive,
+            "adaptive_hmm_replicates_max": n_hmm_max,
+            "adaptive_pairwise_replicates_max": n_pair_max,
+            "adaptive_trigger": "promising signal (HMM >=15 bits and coverage >=0.2, or pairwise >=25 with coverage >=0.2) at the stage-1 empirical resolution floor",
+            "adaptive_n_extended": len(adaptive_log),
             "calibration_replicates": n_cal,
             "pairwise_replicates": n_pair,
             "calibration_cap": calibration_cap,
@@ -623,6 +718,14 @@ def scan_regions(
         "n_pairwise_screened": len(pair_rows),
         "n_calibrated": len(results),
         "pairwise_scope": pair_scope,
+        "testing_family": testing_family,
+        "adaptive_log": adaptive_log,
+        "tail_diagnostics_summary": {
+            "method": "optional gumbel_mom_tail diagnostic only; never affects p-values or categories",
+            "hmm_status_counts": {s: sum(1 for t in tail_notes if t["hmm_status"] == s) for s in sorted({t["hmm_status"] for t in tail_notes})},
+            "pairwise_status_counts": {s: sum(1 for t in tail_notes if t["pairwise_status"] == s) for s in sorted({t["pairwise_status"] for t in tail_notes})},
+        },
+        "null_models": {"candidate_calibration": NULL_MODELS["shuffle"], "all_null_models": NULL_MODELS},
     }
 
 
@@ -653,28 +756,6 @@ def _curated_matches(candidates: list[dict[str, Any]], fragments_by_id: dict[str
         r["curated_external_match"] = bool(aln["pct_identity"] >= 80.0 and aln["ref_coverage"] >= 0.70 and aln["alignment_length"] >= 80 and score >= 100)
 
 
-def _apply_cross_species(candidates: list[dict[str, Any]], hmm_rows: list[dict[str, Any]], bits_threshold: float = 15.0) -> None:
-    # region-level positive calls per (locus, family)
-    by_locus_family: dict[tuple[str, str], set[str]] = {}
-    for h in hmm_rows:
-        if float(h.get("score_bits", 0.0)) < bits_threshold:
-            continue
-        key = (h.get("locus_id", ""), h.get("profile_key", ""))
-        if not key[0] or not key[1]:
-            continue
-        by_locus_family.setdefault(key, set()).add(h.get("species", ""))
-    for r in candidates:
-        key = (r.get("locus_id", ""), r.get("hmm_profile", ""))
-        species_set = by_locus_family.get(key, set())
-        others = sorted(s for s in species_set if s and s != r.get("species", ""))
-        if others:
-            r["cross_species_support"] = True
-            r["cross_species_species"] = ";".join(others)
-        else:
-            r["cross_species_support"] = False
-            r["cross_species_species"] = ""
-
-
 def _reevaluate_candidates(candidates: list[dict[str, Any]], cfg: Config) -> None:
     for r in candidates:
         ev = evaluate_evidence(r, {"fdr_threshold": cfg.fdr_threshold, "min_coverage": cfg.min_coverage})
@@ -682,9 +763,12 @@ def _reevaluate_candidates(candidates: list[dict[str, Any]], cfg: Config) -> Non
             {
                 "pairwise_significant": ev["pairwise_significant"],
                 "hmm_significant": ev["hmm_significant"],
+                "statistically_supported": ev["statistically_supported"],
                 "suggestive_signal": ev["suggestive_signal"],
+                "inconclusive_resolution": ev["inconclusive_resolution"],
                 "composition_biased": ev["composition_biased"],
                 "independent_lines_of_evidence": ev["independent_lines_of_evidence"],
+                "independent_evidence_sources": ev["independent_evidence_sources"],
                 "category": ev["category"],
                 "category_key": ev["category_key"],
                 "category_label": ev["category_label"],
@@ -739,6 +823,10 @@ def save_analysis_results(out_dir: Path, scan: dict[str, Any], extra: dict[str, 
         write_json(out_dir / "evolution.json", extra["evolution"])
     if extra.get("phylogeny") is not None:
         write_json(out_dir / "phylogeny.json", extra["phylogeny"])
+    if extra.get("cross_species") is not None:
+        write_json(out_dir / "cross_species.json", extra["cross_species"])
+    if extra.get("statistics") is not None:
+        write_json(out_dir / "statistics_metadata.json", extra["statistics"])
     return {"files": sorted(p.name for p in out_dir.iterdir() if p.is_file())}
 
 
@@ -790,10 +878,13 @@ def run_builtin_investigation(
         ["UCSC hg38 (GRCh38) sequence + RepeatMasker track", "Ensembl REST (sequence regions, Compara orthologues, assembly metadata)", "InterPro/Pfam (HMM profiles, seed alignments, UniProt members)", "NCBI Protein (RefSeq curated records)"],
         database_versions(cfg, lib_meta),
         {
-            "null_model": "composition-preserving monomer shuffle of the query sequence (amino-acid composition fixed, order randomised)",
-            "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates)",
-            "multiple_testing": "Benjamini-Hochberg FDR across calibrated candidate fragments, separately for profile-HMM and pairwise p-values",
-            "two_stage_design": "Only prescreened candidate fragments are calibrated; FDR applies to the calibrated candidate family.",
+            "null_model": "composition-preserving monomer shuffle of the query sequence (amino-acid composition fixed, order randomised); selected per hypothesis",
+            "null_models_available": {k: v["null_hypothesis"] for k, v in NULL_MODELS.items()},
+            "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates); never zero; resolution 1/(n+1) recorded per candidate",
+            "extreme_value_policy": "No extrapolated tail probability replaces the empirical p-value. An optional Gumbel diagnostic (tail_model.py) is reported separately when its goodness-of-fit diagnostics pass and is never used for classification.",
+            "adaptive_calibration": "Stage 1 uses the configured replicates for every calibrated candidate; promising candidates at the stage-1 resolution floor get additional replicates up to the declared maximum; per-candidate replicate counts, seeds and resolution are recorded.",
+            "multiple_testing": "Benjamini-Hochberg FDR across calibrated candidate fragments, separately for profile-HMM and pairwise p-values; Benjamini-Yekutieli recorded as dependence-robust sensitivity; conditional on prescreen selection, not genome-wide FDR.",
+            "two_stage_design": "Only prescreened candidate fragments are calibrated; q-values are conditional on the declared testing family (calibrated candidates).",
             "scope": "Candidate profiles are evaluated in gene-anchored orthologous windows; presence/absence is not proof of orthology at base-pair level.",
         },
         steps,
@@ -809,8 +900,17 @@ def run_builtin_investigation(
         if progress:
             progress(0.93, "Curated reference matching and cross-species evidence")
         _curated_matches(cands, frags_by_id, library)
-        _apply_cross_species(cands, scan["hmm_rows"])
+        if progress:
+            progress(0.94, "Cross-species evidence: calibrated family thresholds and orthology assessment")
+        cand_families = {str(c.get("hmm_profile", "")) for c in cands if c.get("hmm_profile")}
+        cs_models = {k: m for k, m in library.models.items() if k in cand_families} or dict(library.models)
+        cs_threshold_info = compute_family_null_thresholds(
+            scan["hmm_all"], frags_by_id, cs_models, window_rows,
+            max_fragments_per_window=40, n_shuffle=2, seed=cfg.random_seed + 9001,
+        )
+        cross_species = evaluate_cross_species(cands, scan["hmm_all"], frags_by_id, window_rows, cs_threshold_info)
         _reevaluate_candidates(cands, cfg)
+        el_history = cross_species.get("element_history", {})
 
         # element-level summary
         elements: list[dict[str, Any]] = []
@@ -843,6 +943,9 @@ def run_builtin_investigation(
                         "best_profile_key": (max(best_by_profile, key=best_by_profile.get) if best_by_profile else ""),
                         "best_profile_bits": round(max(best_by_profile.values()), 2) if best_by_profile else 0.0,
                         "profiles_detected": ";".join(f"{k}:{v:.1f}" for k, v in sorted(best_by_profile.items(), key=lambda kv: -kv[1])[:4]),
+                        "insertion_history_class": (el_history.get(el["element_id"], {}) or {}).get("insertion_history_class", "unresolved_no_ortholog"),
+                        "cross_species_supporting_species": ";".join((el_history.get(el["element_id"], {}) or {}).get("supporting_species", [])),
+                        "cross_species_species_tested": int((el_history.get(el["element_id"], {}) or {}).get("species_tested", 0) or 0),
                     }
                 )
 
@@ -917,16 +1020,45 @@ def run_builtin_investigation(
                 "focal_categories": {lab: sum(1 for c in focal_cands if c["category_label"] == lab) for lab in {c["category_label"] for c in cands}},
                 "statistically_supported_or_higher": sum(1 for c in cands if c["category"] >= 3),
                 "focal_statistically_supported_or_higher": sum(1 for c in focal_cands if c["category"] >= 3),
+                "inconclusive_resolution": sum(1 for c in cands if c.get("inconclusive_resolution")),
+                "adaptive_extended": sum(1 for c in cands if c.get("adaptive_extended")),
+                "cross_species_status_counts": {s: sum(1 for c in cands if c.get("cross_species_status") == s) for s in sorted({str(c.get("cross_species_status")) for c in cands})},
+                "cross_species_supported": sum(1 for c in cands if c.get("cross_species_support")),
+                "in_erv_context": sum(1 for c in cands if c.get("in_erv_context")),
+                "insertion_history_classes": {s: sum(1 for e in elements if e.get("insertion_history_class") == s) for s in sorted({str(e.get("insertion_history_class")) for e in elements})},
+                "global_fdr_claim": False,
             },
             "params": scan["params"],
+            "testing_family": scan["testing_family"],
+            "tail_diagnostics_summary": scan["tail_diagnostics_summary"],
+            "cross_species_threshold_info": {k: v for k, v in cs_threshold_info.items() if k != "thresholds"},
+            "cross_species_thresholds": cs_threshold_info.get("thresholds", {}),
             "engine": "ftpv_profile_viterbi (FOSSILTRACE profile-HMM engine; not HMMER)",
             "pyhmmer_status": pyhmmer_available(),
             "reference_library_validation": lib_val,
             "warnings": scan["warnings"] + (["Reference library validation reported issues."] if not lib_val.get("valid") else []),
             "phylogeny_status": {k: v.get("status") for k, v in phylogeny.items()},
             "optional_tools": qc["optional_tools"],
+            "version": __version__,
         }
-        save_analysis_results(out_dir, scan, {"qc": qc, "summary": summary, "elements": elements, "evolution": evolution, "phylogeny": phylogeny})
+        statistics_meta = {
+            "fossiltrace_version": __version__,
+            "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates)",
+            "resolution": "1/(n+1) per candidate; replicate counts and seeds recorded per candidate",
+            "testing_family": scan["testing_family"],
+            "adaptive_calibration": {k: v for k, v in scan["params"].items() if k.startswith("adaptive") or k.endswith("stage1")},
+            "adaptive_log": scan["adaptive_log"],
+            "tail_model": {
+                "role": "optional diagnostic only; never affects p-values, q-values or category assignment",
+                "module": "fossiltrace/tail_model.py",
+                "validation_summary": scan["tail_diagnostics_summary"],
+            },
+            "null_models": scan["null_models"],
+            "cross_species_null_model": {k: v for k, v in cs_threshold_info.items() if k != "thresholds"},
+            "global_fdr_claim": False,
+            "note": "q-values are conditional on the declared testing family (calibrated candidates) and on the prescreen selection; they are not a genome-wide FDR over all translated fragments.",
+        }
+        save_analysis_results(out_dir, scan, {"qc": qc, "summary": summary, "elements": elements, "evolution": evolution, "phylogeny": phylogeny, "cross_species": cross_species, "statistics": statistics_meta})
         if progress:
             progress(0.99, "Writing manifest")
         manifest = finalize_manifest(manifest, out_dir, status="completed", warnings=summary["warnings"])
@@ -997,6 +1129,13 @@ def run_user_analysis(
         run_cfg.fdr_threshold = float(options["fdr_threshold"])
     if options.get("min_coverage"):
         run_cfg.min_coverage = float(options["min_coverage"])
+    # Adaptive replicate extension defaults to on for standard runs; small explicitly
+    # configured replicate counts (e.g. quick interactive runs) skip the extension
+    # unless the caller explicitly enables it.
+    if options.get("adaptive_calibration") is not None:
+        run_cfg.adaptive_calibration = bool(options["adaptive_calibration"])
+    elif options.get("calibration_replicates") or options.get("pairwise_replicates"):
+        run_cfg.adaptive_calibration = False
 
     library = ReferenceLibrary.from_builtin(cfg.data_dir)
     lib_meta = read_json(cfg.data_dir / "references" / "reference_library.json", {})
@@ -1056,10 +1195,12 @@ def run_user_analysis(
         ["user upload (processed locally; no third-party transmission)", "built-in reference library"],
         database_versions(cfg, lib_meta),
         {
-            "null_model": "composition-preserving monomer shuffle of the query fragment",
-            "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates)",
-            "multiple_testing": "Benjamini-Hochberg FDR across calibrated candidate fragments",
-            "two_stage_design": "Only prescreened candidate fragments are calibrated; FDR applies to the calibrated candidate family.",
+            "null_model": "composition-preserving monomer shuffle of the query fragment (selected per hypothesis)",
+            "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates); never zero; resolution recorded per candidate",
+            "extreme_value_policy": "No extrapolated tail probability replaces the empirical p-value; optional Gumbel diagnostic is never used for classification.",
+            "multiple_testing": "Benjamini-Hochberg FDR across calibrated candidate fragments (BH; BY recorded for sensitivity), conditional on the declared testing family",
+            "two_stage_design": "Only prescreened candidate fragments are calibrated; q-values are conditional on the calibrated candidate family, not genome-wide FDR.",
+            "cross_species": "Ortholog-window cross-species evidence is not assessed for user uploads; category 4/5 cannot be reached without orthology and annotation evidence.",
         },
         steps,
         status="running",
@@ -1083,6 +1224,12 @@ def run_user_analysis(
         cands = scan["candidates"]
         frags_by_id = {f["fragment_id"]: f for f in scan["fragments"]}
         _curated_matches(cands, frags_by_id, library)
+        # User uploads carry no orthology-window table: cross-species evidence is
+        # explicitly not assessed (missing, never positive).
+        for c in cands:
+            c["cross_species_status"] = "not_assessed"
+            c["cross_species_support"] = False
+            c["cross_species_species"] = ""
         _reevaluate_candidates(cands, run_cfg)
         if labels:
             for c in cands:
@@ -1121,6 +1268,17 @@ def run_user_analysis(
             "engine": "ftpv_profile_viterbi (FOSSILTRACE profile-HMM engine; not HMMER)",
             "pyhmmer_status": pyhmmer_available(),
             "reference_library": {"n_profiles": len(library.models), "n_reference_proteins": len(refs), "extra_references": len(extra_references or [])},
+            "test_family": scan["testing_family"],
+            "testing_family": scan["testing_family"],
+            "tail_diagnostics_summary": scan["tail_diagnostics_summary"],
+            "features": {
+                "statistically_supported_or_higher": sum(1 for c in cands if c["category"] >= 3),
+                "inconclusive_resolution": sum(1 for c in cands if c.get("inconclusive_resolution")),
+                "adaptive_extended": sum(1 for c in cands if c.get("adaptive_extended")),
+                "cross_species_status_counts": {s: sum(1 for c in cands if c.get("cross_species_status") == s) for s in sorted({str(c.get("cross_species_status")) for c in cands})},
+                "cross_species_supported": 0,
+                "global_fdr_claim": False,
+            },
             "warnings": scan["warnings"],
             "privacy": "All processing was local to the application environment. No uploaded sequence was sent to a third-party service.",
         }
@@ -1167,6 +1325,8 @@ def load_results(out_dir: str | Path) -> dict[str, Any]:
         "nulls": read_json(out_dir / "null_distributions.json", {}),
         "evolution": read_json(out_dir / "evolution.json", None),
         "phylogeny": read_json(out_dir / "phylogeny.json", None),
+        "cross_species": read_json(out_dir / "cross_species.json", None),
+        "statistics_metadata": read_json(out_dir / "statistics_metadata.json", None),
         "qc": read_json(out_dir / "qc.json", {}),
         "summary": read_json(out_dir / "summary.json", {}),
         "manifest": read_json(out_dir / "manifest.json", None),

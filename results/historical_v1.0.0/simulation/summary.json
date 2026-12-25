@@ -1,0 +1,219 @@
+{
+  "experiment_id": "FT-SIM-20261224-081230-e4f0",
+  "mode": "synthetic_simulation",
+  "family": "RVT_1",
+  "created_utc": "2026-12-24T08:16:04Z",
+  "thresholds": {
+    "hmm": 15.567662941867178,
+    "pairwise": 48.9,
+    "integrated_components": [
+      15.567662941867178,
+      48.9
+    ]
+  },
+  "n_replicates": 210,
+  "options": {
+    "family": "RVT_1",
+    "n_sequences": 4,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "substitution_rates": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "indel_rate": 0.0,
+    "frameshift_counts": [
+      0,
+      2,
+      6
+    ],
+    "stop_rate": 0.02,
+    "level": "both",
+    "min_fragment_aa": 30,
+    "random_seed": 20261224
+  },
+  "summary_table": [
+    {
+      "level": "dna_six_frame",
+      "condition": "substitutions+frameshifts",
+      "parameter": 0.0,
+      "n": 18,
+      "hmm_detection_rate": 1.0,
+      "pairwise_detection_rate": 1.0,
+      "integrated_detection_rate": 1.0,
+      "mean_hmm_bits": 44.52,
+      "mean_pairwise_score": 149.61
+    },
+    {
+      "level": "dna_six_frame",
+      "condition": "substitutions+frameshifts",
+      "parameter": 2.0,
+      "n": 18,
+      "hmm_detection_rate": 1.0,
+      "pairwise_detection_rate": 1.0,
+      "integrated_detection_rate": 1.0,
+      "mean_hmm_bits": 63.14,
+      "mean_pairwise_score": 216.78
+    },
+    {
+      "level": "dna_six_frame",
+      "condition": "substitutions+frameshifts",
+      "parameter": 6.0,
+      "n": 18,
+      "hmm_detection_rate": 1.0,
+      "pairwise_detection_rate": 1.0,
+      "integrated_detection_rate": 1.0,
+      "mean_hmm_bits": 49.99,
+      "mean_pairwise_score": 169.22
+    },
+    {
+      "level": "protein",
+      "condition": "fragmentation",
+      "parameter": 2.0,
+      "n": 12,
+      "hmm_detection_rate": 0.9167,
+      "pairwise_detection_rate": 0.75,
+      "integrated_detection_rate": 0.8333,
+      "mean_hmm_bits": 45.62,
+      "mean_pairwise_score": 173.92
+    },
+    {
+      "level": "protein",
+      "condition": "fragmentation",
+      "parameter": 3.0,
+      "n": 12,
+      "hmm_detection_rate": 0.9167,
+      "pairwise_detection_rate": 0.8333,
+      "integrated_detection_rate": 0.9167,
+      "mean_hmm_bits": 40.55,
+      "mean_pairwise_score": 159.0
+    },
+    {
+      "level": "protein",
+      "condition": "fragmentation",
+      "parameter": 4.0,
+      "n": 12,
+      "hmm_detection_rate": 0.9167,
+      "pairwise_detection_rate": 0.75,
+      "integrated_detection_rate": 0.9167,
+      "mean_hmm_bits": 41.27,
+      "mean_pairwise_score": 155.42
+    },
+    {
+      "level": "protein",
+      "condition": "indel",
+      "parameter": 0.01,
+      "n": 12,
+      "hmm_detection_rate": 1.0,
+      "pairwise_detection_rate": 0.75,
+      "integrated_detection_rate": 0.9167,
+      "mean_hmm_bits": 41.52,
+      "mean_pairwise_score": 150.58
+    },
+    {
+      "level": "protein",
+      "condition": "indel",
+      "parameter": 0.03,
+      "n": 12,
+      "hmm_detection_rate": 0.8333,
+      "pairwise_detection_rate": 0.75,
+      "integrated_detection_rate": 0.8333,
+      "mean_hmm_bits": 28.43,
+      "mean_pairwise_score": 121.0
+    },
+    {
+      "level": "protein",
+      "condition": "indel",
+      "parameter": 0.06,
+      "n": 12,
+      "hmm_detection_rate": 0.8333,
+      "pairwise_detection_rate": 0.8333,
+      "integrated_detection_rate": 0.9167,
+      "mean_hmm_bits": 27.16,
+      "mean_pairwise_score": 101.58
+    },
+    {
+      "level": "protein",
+      "condition": "substitution",
+      "parameter": 0.0,
+      "n": 12,
+      "hmm_detection_rate": 1.0,
+      "pairwise_detection_rate": 1.0,
+      "integrated_detection_rate": 1.0,
+      "mean_hmm_bits": 75.37,
+      "mean_pairwise_score": 232.25
+    },
+    {
+      "level": "protein",
+      "condition": "substitution",
+      "parameter": 0.2,
+      "n": 12,
+      "hmm_detection_rate": 1.0,
+      "pairwise_detection_rate": 0.75,
+      "integrated_detection_rate": 1.0,
+      "mean_hmm_bits": 36.04,
+      "mean_pairwise_score": 145.08
+    },
+    {
+      "level": "protein",
+      "condition": "substitution",
+      "parameter": 0.4,
+      "n": 12,
+      "hmm_detection_rate": 0.8333,
+      "pairwise_detection_rate": 0.75,
+      "integrated_detection_rate": 0.9167,
+      "mean_hmm_bits": 22.29,
+      "mean_pairwise_score": 85.42
+    },
+    {
+      "level": "protein",
+      "condition": "substitution",
+      "parameter": 0.6,
+      "n": 12,
+      "hmm_detection_rate": 0.3333,
+      "pairwise_detection_rate": 0.5,
+      "integrated_detection_rate": 0.3333,
+      "mean_hmm_bits": 14.78,
+      "mean_pairwise_score": 50.33
+    },
+    {
+      "level": "protein",
+      "condition": "truncation",
+      "parameter": 0.35,
+      "n": 12,
+      "hmm_detection_rate": 0.0833,
+      "pairwise_detection_rate": 0.0,
+      "integrated_detection_rate": 0.0,
+      "mean_hmm_bits": 13.34,
+      "mean_pairwise_score": 40.42
+    },
+    {
+      "level": "protein",
+      "condition": "truncation",
+      "parameter": 0.5,
+      "n": 12,
+      "hmm_detection_rate": 0.75,
+      "pairwise_detection_rate": 0.6667,
+      "integrated_detection_rate": 0.6667,
+      "mean_hmm_bits": 28.68,
+      "mean_pairwise_score": 92.67
+    },
+    {
+      "level": "protein",
+      "condition": "truncation",
+      "parameter": 0.75,
+      "n": 12,
+      "hmm_detection_rate": 1.0,
+      "pairwise_detection_rate": 0.8333,
+      "integrated_detection_rate": 0.9167,
+      "mean_hmm_bits": 48.02,
+      "mean_pairwise_score": 176.75
+    }
+  ],
+  "note": "Synthetic experiment: results describe algorithm behaviour under controlled degradation, not biological validation."
+}

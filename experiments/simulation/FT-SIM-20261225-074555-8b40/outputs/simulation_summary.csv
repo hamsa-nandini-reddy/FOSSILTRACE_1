@@ -1,0 +1,17 @@
+level,condition,parameter,n,hmm_detection_rate,pairwise_detection_rate,integrated_detection_rate,mean_hmm_bits,mean_pairwise_score
+dna_six_frame,substitutions+frameshifts,0.0,18,0.8889,1.0,1.0,41.64,149.61
+dna_six_frame,substitutions+frameshifts,2.0,18,1.0,1.0,1.0,52.32,216.78
+dna_six_frame,substitutions+frameshifts,6.0,18,1.0,1.0,1.0,46.76,169.22
+protein,fragmentation,2.0,12,0.75,0.75,0.75,37.48,173.92
+protein,fragmentation,3.0,12,0.6667,0.8333,0.75,30.89,159.0
+protein,fragmentation,4.0,12,0.8333,0.75,0.8333,36.19,155.42
+protein,indel,0.01,12,0.6667,0.75,0.75,32.07,150.58
+protein,indel,0.03,12,0.5833,0.75,0.75,26.14,121.0
+protein,indel,0.06,12,0.5833,0.8333,0.75,25.16,101.58
+protein,substitution,0.0,12,1.0,1.0,1.0,56.45,232.25
+protein,substitution,0.2,12,0.5833,0.75,0.75,28.95,145.08
+protein,substitution,0.4,12,0.25,0.75,0.75,18.31,85.42
+protein,substitution,0.6,12,0.0833,0.5,0.3333,16.42,50.33
+protein,truncation,0.35,12,0.0,0.0,0.0,15.08,40.42
+protein,truncation,0.5,12,0.4167,0.6667,0.5,24.34,92.67
+protein,truncation,0.75,12,0.75,0.8333,0.8333,34.72,176.75

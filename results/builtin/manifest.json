@@ -1,9 +1,9 @@
 {
-  "experiment_id": "FT-BUILTIN-20261224-074547-3f37",
+  "experiment_id": "FT-BUILTIN-20261225-070429-64f7",
   "category": "builtin",
   "description": "Built-in real biological investigation: ERV protein fossils in selected vertebrate loci",
-  "created_utc": "2026-12-24T07:45:47Z",
-  "fossiltrace_version": "1.0.0",
+  "created_utc": "2026-12-25T07:04:29Z",
+  "fossiltrace_version": "1.1.0",
   "status": "completed",
   "inputs": [
     {
@@ -24,7 +24,7 @@
   "parameters": {
     "calibration_cap": 200,
     "nonfocal_cap": 50,
-    "calibration_replicates": 199,
+    "calibration_replicates": 99,
     "pairwise_replicates": 49,
     "root": "C:\\Users\\nimma\\.config\\freebuff-desktop\\local-projects\\dbdb5735-6674-4979-ba48-264eec98de4c",
     "data_dir": "C:\\Users\\nimma\\.config\\freebuff-desktop\\local-projects\\dbdb5735-6674-4979-ba48-264eec98de4c\\data\\builtin",
@@ -34,6 +34,9 @@
     "min_fragment_aa": 50,
     "min_orf_aa": 50,
     "shuffle_replicates": 49,
+    "adaptive_calibration": true,
+    "adaptive_hmm_replicates": 499,
+    "adaptive_pairwise_replicates": 99,
     "random_seed": 20261224,
     "pairwise_min_score": 25.0,
     "hmm_prescreen_bits": 5.0,
@@ -45,7 +48,7 @@
     "per_candidate": "master_seed + stable hash of fragment id (modulo 1e6)"
   },
   "software_versions": {
-    "fossiltrace": "1.0.0",
+    "fossiltrace": "1.1.0",
     "python": "3.12.10",
     "platform": "Windows-11-10.0.26300-SP0",
     "numpy": "2.5.5",
@@ -53,9 +56,8 @@
     "scipy": "1.18.1",
     "matplotlib": "3.11.2",
     "reportlab": "5.2.0",
-    "scikit-learn": "1.10.0",
     "biopython": "1.89",
-    "pyhmmer": "not usable on this host",
+    "pyhmmer": "0.12.1",
     "streamlit": "1.69.0"
   },
   "database_versions": {
@@ -93,10 +95,18 @@
     "Save tables, alignments, null distributions, figures and manifest"
   ],
   "statistical_assumptions": {
-    "null_model": "composition-preserving monomer shuffle of the query sequence (amino-acid composition fixed, order randomised)",
-    "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates)",
-    "multiple_testing": "Benjamini-Hochberg FDR across calibrated candidate fragments, separately for profile-HMM and pairwise p-values",
-    "two_stage_design": "Only prescreened candidate fragments are calibrated; FDR applies to the calibrated candidate family.",
+    "null_model": "composition-preserving monomer shuffle of the query sequence (amino-acid composition fixed, order randomised); selected per hypothesis",
+    "null_models_available": {
+      "shuffle": "The score is explained by amino-acid composition alone.",
+      "dinucleotide": "The DNA-level signal is explained by local base composition and dinucleotide usage.",
+      "reverse": "The score is explained by amino-acid composition without directional motifs.",
+      "random": "The score is explained by sequence length alone."
+    },
+    "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates); never zero; resolution 1/(n+1) recorded per candidate",
+    "extreme_value_policy": "No extrapolated tail probability replaces the empirical p-value. An optional Gumbel diagnostic (tail_model.py) is reported separately when its goodness-of-fit diagnostics pass and is never used for classification.",
+    "adaptive_calibration": "Stage 1 uses the configured replicates for every calibrated candidate; promising candidates at the stage-1 resolution floor get additional replicates up to the declared maximum; per-candidate replicate counts, seeds and resolution are recorded.",
+    "multiple_testing": "Benjamini-Hochberg FDR across calibrated candidate fragments, separately for profile-HMM and pairwise p-values; Benjamini-Yekutieli recorded as dependence-robust sensitivity; conditional on prescreen selection, not genome-wide FDR.",
+    "two_stage_design": "Only prescreened candidate fragments are calibrated; q-values are conditional on the declared testing family (calibrated candidates).",
     "scope": "Candidate profiles are evaluated in gene-anchored orthologous windows; presence/absence is not proof of orthology at base-pair level."
   },
   "warnings": [
@@ -106,23 +116,28 @@
   "outputs": [
     {
       "path": "alignments.json",
-      "bytes": 87240,
-      "sha256": "aecb34e5600b66843210e2fc75abd3ef0673d5a9cad888e4648bbac953a06b03"
+      "bytes": 87494,
+      "sha256": "cde108e015afc9e682b039edb3196de1ed037ce2e4c546e874c599d83440d5d8"
     },
     {
       "path": "candidates.csv",
-      "bytes": 186624,
-      "sha256": "f51a7723ec841083e2b5192f50ef3f3a3b3bde0042c9d9f044b1a03e445174b7"
+      "bytes": 311265,
+      "sha256": "69d5a9abd0e63761a9471fe7f9cfffbf799ea5bd7d6f610b9904745cc05cdd71"
     },
     {
       "path": "candidates.fasta",
       "bytes": 51747,
-      "sha256": "557e6c0877760995cd0a5168c061e57134825f294e60d8e83bdee66f9114ec33"
+      "sha256": "8cea46f8d3fe1827dbffd9d7c06990d39cb63cedb5489a60f8bed0513579b61b"
+    },
+    {
+      "path": "cross_species.json",
+      "bytes": 2420788,
+      "sha256": "2a8b391ac67c5b174e580d0fa6bc3ba26a35962f2b0ff438f99e3471c4f7704c"
     },
     {
       "path": "elements.csv",
-      "bytes": 2439,
-      "sha256": "71a236c69286ae68956c4fad02a6bc83533799b5d4b7843944c470932b145f7c"
+      "bytes": 3912,
+      "sha256": "a2b95ed1d41c3e1eb6cfd5f2e3870895cdd0f06186bada1342230e8ac8a47938"
     },
     {
       "path": "evolution.json",
@@ -131,23 +146,13 @@
     },
     {
       "path": "figures/tree_rve.png",
-      "bytes": 34946,
-      "sha256": "184dba901a540def0a96d6068d6cb6b8f3f17653bafe23bee0fd1a45ef1353d1"
+      "bytes": 34184,
+      "sha256": "6da642043249580ea74f3491cb6b16ebece13071b06eff36f971b54104f87553"
     },
     {
       "path": "figures/tree_rve.svg",
-      "bytes": 46660,
-      "sha256": "3bd6071462c3c84d05d55d73b71a84467209d7fbd3f3c9e3cad349af88231389"
-    },
-    {
-      "path": "figures/tree_RVT_1.png",
-      "bytes": 71298,
-      "sha256": "e736c0132e5b1593d6c7a6f1965a6e39951216927b053e7706d2f26ae3dfeb9b"
-    },
-    {
-      "path": "figures/tree_RVT_1.svg",
-      "bytes": 74527,
-      "sha256": "73628562ddd1690e664de138d75ae81460eb0321a3faa53ac87bb3806e288f89"
+      "bytes": 45430,
+      "sha256": "32bb9d1c99fc94696b28971864d8ed55f2190eadcb2652f6a4ed732665b6a75f"
     },
     {
       "path": "fragments.csv",
@@ -167,53 +172,58 @@
     {
       "path": "hmm_hits.csv",
       "bytes": 2153394,
-      "sha256": "668e0a57de099a87c7147118742978cbbe6ab9e902dfefe5d89c08694fbea08d"
+      "sha256": "7e4586cfe7b33b1de7fc81e3a1cd96731925a73954c05e64b8031c02911bc7bf"
     },
     {
       "path": "null_distributions.json",
-      "bytes": 718745,
-      "sha256": "bdb5cc60cb106b480ec03a2391ca5fc37939d02c4c32b6de1da7d9fbb2310371"
+      "bytes": 986945,
+      "sha256": "e6d2c6dd11603b2f7ce9d5ab8f42150096766a1642720f6062136767e1ea187c"
     },
     {
       "path": "pairwise_hits.csv",
       "bytes": 178244,
-      "sha256": "00ac2436c52e1f48d5695e5bf881c1e3751348d4d300dad7540ef23530798a93"
+      "sha256": "e86903f6cca80a677d105bdae92c43cbbfccec165cbf09ea7f0d467777c470a7"
     },
     {
       "path": "phylogeny.json",
-      "bytes": 34092,
-      "sha256": "cdde6971975d196765d70b49d007eb797638b649936c2601e55f5d9404271af7"
+      "bytes": 24662,
+      "sha256": "f1cbf6f9bebaab9bacd264c297a287eb6736cb3aa87455b045f62a7c80aead66"
     },
     {
       "path": "qc.json",
-      "bytes": 13954,
-      "sha256": "22a7fc8252435fa2e237958628fda3070af83870435c77f973ff2f866f344ba4"
+      "bytes": 13839,
+      "sha256": "f89d7e34a39b2a84c9a32351fd15af6720ba6aedabc19d3cf16e95328c82c4a4"
+    },
+    {
+      "path": "statistics_metadata.json",
+      "bytes": 27541,
+      "sha256": "e5b01eae886007c3511b7f02d8a42a0dfecf45d8243eddab5a8e5737c151f3ed"
     },
     {
       "path": "summary.json",
-      "bytes": 2042,
-      "sha256": "a511c416aa1ca3b6042e434561ee93c67354ee0191d86ccad66e9edd904b5b0a"
+      "bytes": 6364,
+      "sha256": "0355a90dea300094ae44d4c22bc90d1dd343c378b9541b1e7879b3fa9eec3b0d"
     }
   ],
   "output_checksums": {
-    "alignments.json": "aecb34e5600b66843210e2fc75abd3ef0673d5a9cad888e4648bbac953a06b03",
-    "candidates.csv": "f51a7723ec841083e2b5192f50ef3f3a3b3bde0042c9d9f044b1a03e445174b7",
-    "candidates.fasta": "557e6c0877760995cd0a5168c061e57134825f294e60d8e83bdee66f9114ec33",
-    "elements.csv": "71a236c69286ae68956c4fad02a6bc83533799b5d4b7843944c470932b145f7c",
+    "alignments.json": "cde108e015afc9e682b039edb3196de1ed037ce2e4c546e874c599d83440d5d8",
+    "candidates.csv": "69d5a9abd0e63761a9471fe7f9cfffbf799ea5bd7d6f610b9904745cc05cdd71",
+    "candidates.fasta": "8cea46f8d3fe1827dbffd9d7c06990d39cb63cedb5489a60f8bed0513579b61b",
+    "cross_species.json": "2a8b391ac67c5b174e580d0fa6bc3ba26a35962f2b0ff438f99e3471c4f7704c",
+    "elements.csv": "a2b95ed1d41c3e1eb6cfd5f2e3870895cdd0f06186bada1342230e8ac8a47938",
     "evolution.json": "b7ace8ee1b68681a8a4b84c6db492bb4454a0629cc9f3bd19b210d8dc2576241",
-    "figures/tree_rve.png": "184dba901a540def0a96d6068d6cb6b8f3f17653bafe23bee0fd1a45ef1353d1",
-    "figures/tree_rve.svg": "3bd6071462c3c84d05d55d73b71a84467209d7fbd3f3c9e3cad349af88231389",
-    "figures/tree_RVT_1.png": "e736c0132e5b1593d6c7a6f1965a6e39951216927b053e7706d2f26ae3dfeb9b",
-    "figures/tree_RVT_1.svg": "73628562ddd1690e664de138d75ae81460eb0321a3faa53ac87bb3806e288f89",
+    "figures/tree_rve.png": "6da642043249580ea74f3491cb6b16ebece13071b06eff36f971b54104f87553",
+    "figures/tree_rve.svg": "32bb9d1c99fc94696b28971864d8ed55f2190eadcb2652f6a4ed732665b6a75f",
     "fragments.csv": "2fc969761d4b26a6fd66c4266f02c49fe52f3acfa4b4a594e1ffae60c70bf16d",
     "fragments.fasta": "28b7a7ada15912667c1389d9a7952014515628553a9f0a8124b41bc6951028c3",
     "hmm_all_scores.csv": "989bd30b9323768dcdebe4090c02b7a1a4aeb38a54c7ef8289aa05c718826b64",
-    "hmm_hits.csv": "668e0a57de099a87c7147118742978cbbe6ab9e902dfefe5d89c08694fbea08d",
-    "null_distributions.json": "bdb5cc60cb106b480ec03a2391ca5fc37939d02c4c32b6de1da7d9fbb2310371",
-    "pairwise_hits.csv": "00ac2436c52e1f48d5695e5bf881c1e3751348d4d300dad7540ef23530798a93",
-    "phylogeny.json": "cdde6971975d196765d70b49d007eb797638b649936c2601e55f5d9404271af7",
-    "qc.json": "22a7fc8252435fa2e237958628fda3070af83870435c77f973ff2f866f344ba4",
-    "summary.json": "a511c416aa1ca3b6042e434561ee93c67354ee0191d86ccad66e9edd904b5b0a"
+    "hmm_hits.csv": "7e4586cfe7b33b1de7fc81e3a1cd96731925a73954c05e64b8031c02911bc7bf",
+    "null_distributions.json": "e6d2c6dd11603b2f7ce9d5ab8f42150096766a1642720f6062136767e1ea187c",
+    "pairwise_hits.csv": "e86903f6cca80a677d105bdae92c43cbbfccec165cbf09ea7f0d467777c470a7",
+    "phylogeny.json": "f1cbf6f9bebaab9bacd264c297a287eb6736cb3aa87455b045f62a7c80aead66",
+    "qc.json": "f89d7e34a39b2a84c9a32351fd15af6720ba6aedabc19d3cf16e95328c82c4a4",
+    "statistics_metadata.json": "e5b01eae886007c3511b7f02d8a42a0dfecf45d8243eddab5a8e5737c151f3ed",
+    "summary.json": "0355a90dea300094ae44d4c22bc90d1dd343c378b9541b1e7879b3fa9eec3b0d"
   },
   "extra": {
     "progress": {
@@ -228,20 +238,32 @@
       "calibrated_candidates": 200,
       "focal_candidates": 150,
       "categories": {
-        "Independently supported candidate": 18,
-        "Statistically supported candidate": 44,
-        "Exploratory candidate": 114,
-        "Uninformative similarity": 24
+        "Independently supported candidate": 54,
+        "Statistically supported candidate": 52,
+        "Exploratory candidate": 73,
+        "Uninformative similarity": 21
       },
       "focal_categories": {
-        "Uninformative similarity": 24,
-        "Independently supported candidate": 18,
-        "Statistically supported candidate": 0,
-        "Exploratory candidate": 108
+        "Exploratory candidate": 73,
+        "Uninformative similarity": 21,
+        "Independently supported candidate": 54,
+        "Statistically supported candidate": 2
       },
-      "statistically_supported_or_higher": 62,
-      "focal_statistically_supported_or_higher": 18
+      "statistically_supported_or_higher": 106,
+      "focal_statistically_supported_or_higher": 56,
+      "inconclusive_resolution": 5,
+      "adaptive_extended": 112,
+      "cross_species_status_counts": {
+        "not_detected_in_ortholog_windows": 2,
+        "supported_ancestral_consistent": 198
+      },
+      "cross_species_supported": 198,
+      "in_erv_context": 150,
+      "insertion_history_classes": {
+        "consistent_with_ancestral_presence": 15
+      },
+      "global_fdr_claim": false
     }
   },
-  "completed_utc": "2026-12-24T07:57:40Z"
+  "completed_utc": "2026-12-25T07:21:13Z"
 }

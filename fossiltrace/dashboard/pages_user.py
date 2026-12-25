@@ -9,8 +9,10 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from .. import __version__
 from ..config import Config, PFAM_PANEL
 from ..experiments import database_versions, software_versions, verify_manifest_outputs
+from ..hmm import pyhmmer_available
 from ..reporting import generate_report, load_verified_references
 from ..utils import read_json, sha256_file
 from .common import (
@@ -267,9 +269,9 @@ def page_experiment_manager() -> None:
 
 
 def page_documentation() -> None:
-    page_header("Documentation and Reproducibility", "Project documentation, versions, manifests and the reproduction protocol")
+    page_header("Documentation and Limitations", "Project documentation, versions, engine information, manifests, limitations and the reproduction protocol")
     cfg = get_cfg()
-    tabs = st.tabs(["README", "Documentation files", "Reproducibility", "Software & database versions", "Known limitations"])
+    tabs = st.tabs(["README", "Documentation files", "Reproducibility", "Software & database versions", "Engine information", "Known limitations"])
     with tabs[0]:
         p = cfg.root / "README.md"
         if p.exists():
@@ -319,6 +321,22 @@ def page_documentation() -> None:
         ds = read_json(cfg.data_dir / "dataset.json", {}) or {}
         st.json({k: ds.get(k) for k in ["dataset_id", "built_utc", "ensembl_release", "ucsc_genome", "counts"]})
     with tabs[4]:
+        st.markdown(
+            "### Engine information\n\n"
+            "**Profile-HMM engine — `ftpv_profile_viterbi` (FOSSILTRACE implementation, not HMMER)**\n\n"
+            "- Algorithm: local free-start/free-end Viterbi on profile log-odds from Pfam HMMER3 text profiles (match emissions, insert emissions, seven transition log-probabilities per node, HMMER3 background frequencies).\n"
+            "- Implementation: pure NumPy, `fossiltrace/hmm.py`. No HMMER E-values, bias correction or entropy weighting are computed.\n"
+            "- Score units: bits (natural log-odds / ln 2). Significance comes only from empirical null distributions.\n"
+            "- Dependencies: NumPy. PyHMMER is optional and only used for comparison/reporting when importable.\n"
+            "- Validation: unit tests on parsing, hand-computable scoring cases, shuffled controls, ambiguity handling and coverage; optional comparison with PyHMMER when available on the host.\n\n"
+            "**Pairwise aligner — affine-gap Smith-Waterman, BLOSUM62, gap open 11, gap extend 1 (FOSSILTRACE implementation, not BLAST)**\n\n"
+            "- Implementation: pure NumPy, `fossiltrace/align.py`; returns score, coordinates, aligned strings, identity, similarity, gaps and coverages.\n"
+            "- Validation: unit tests on identical, gapped, unrelated, empty and ambiguous sequences and score-only mode; comparison with an independent implementation where available.\n\n"
+            "**Training-partition profile builder (benchmark only) — `fossiltrace/profile_build.py`**\n\n"
+            "- Builds a profile from training sequences only (template local alignment + pseudocount emissions + fixed transitions). It is not HMMER hmmbuild.\n\n"
+            f"Application version: {__version__}. PyHMMER status on this host: {pyhmmer_available()}."
+        )
+    with tabs[5]:
         p = cfg.root / "docs" / "KNOWN_LIMITATIONS.md"
         if p.exists():
             st.markdown(p.read_text(encoding="utf-8")[:20000])

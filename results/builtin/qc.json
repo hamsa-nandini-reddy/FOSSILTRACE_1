@@ -535,8 +535,8 @@
   "n_pairwise_screened": 679,
   "engine": "ftpv_profile_viterbi",
   "pyhmmer": [
-    false,
-    "PyHMMER not usable on this host: ImportError: DLL load failed while importing plan7: An Application Control policy has blocked this file."
+    true,
+    "PyHMMER 0.12.1 available"
   ],
   "optional_tools": {
     "blastp": false,
@@ -544,6 +544,6 @@
     "tblastn": false,
     "hmmsearch": false,
     "mafft": false,
-    "pyhmmer": false
+    "pyhmmer": true
   }
 }

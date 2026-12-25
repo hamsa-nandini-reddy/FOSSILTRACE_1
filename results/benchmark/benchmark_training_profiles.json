@@ -1,0 +1,96 @@
+{
+  "method_note": "Training-only profiles built by FOSSILTRACE profile_build.build_profile_from_sequences; NOT built by Pfam or HMMER hmmbuild.",
+  "diagnostics": {
+    "Gag_p24": {
+      "n_sequences": 40,
+      "n_aligned": 40,
+      "template_length": 134,
+      "occupancy_mean": 28.604477611940297,
+      "occupancy_fraction_ge_2": 1.0,
+      "pseudocount": 2.0,
+      "method": "FOSSILTRACE training-only profile builder (template local alignment + pseudocount emissions; not hmmbuild)",
+      "n_training": 40,
+      "training_score_median_bits": 165.37246542913266,
+      "shuffled_score_q95_bits": 19.089288064924553,
+      "separation_ok": true
+    },
+    "RNase_H": {
+      "n_sequences": 21,
+      "n_aligned": 21,
+      "template_length": 179,
+      "occupancy_mean": 13.569832402234637,
+      "occupancy_fraction_ge_2": 1.0,
+      "pseudocount": 2.0,
+      "method": "FOSSILTRACE training-only profile builder (template local alignment + pseudocount emissions; not hmmbuild)",
+      "n_training": 21,
+      "training_score_median_bits": 210.36871427426374,
+      "shuffled_score_q95_bits": 16.108178405623782,
+      "separation_ok": true
+    },
+    "RVP": {
+      "n_sequences": 7,
+      "n_aligned": 7,
+      "template_length": 116,
+      "occupancy_mean": 4.525862068965517,
+      "occupancy_fraction_ge_2": 0.9913793103448276,
+      "pseudocount": 2.0,
+      "method": "FOSSILTRACE training-only profile builder (template local alignment + pseudocount emissions; not hmmbuild)",
+      "n_training": 7,
+      "training_score_median_bits": 155.244759807583,
+      "shuffled_score_q95_bits": 14.958226543532927,
+      "separation_ok": true
+    },
+    "RVT_1": {
+      "n_sequences": 54,
+      "n_aligned": 54,
+      "template_length": 258,
+      "occupancy_mean": 25.093023255813954,
+      "occupancy_fraction_ge_2": 1.0,
+      "pseudocount": 2.0,
+      "method": "FOSSILTRACE training-only profile builder (template local alignment + pseudocount emissions; not hmmbuild)",
+      "n_training": 54,
+      "training_score_median_bits": 80.65185283828646,
+      "shuffled_score_q95_bits": 18.679146793426643,
+      "separation_ok": true
+    },
+    "RVT_2": {
+      "n_sequences": 3,
+      "n_aligned": 3,
+      "template_length": 247,
+      "occupancy_mean": 2.817813765182186,
+      "occupancy_fraction_ge_2": 0.9473684210526315,
+      "pseudocount": 2.0,
+      "method": "FOSSILTRACE training-only profile builder (template local alignment + pseudocount emissions; not hmmbuild)",
+      "n_training": 3,
+      "training_score_median_bits": 534.7115106888702,
+      "shuffled_score_q95_bits": 17.58447806361988,
+      "separation_ok": true
+    },
+    "rve": {
+      "n_sequences": 63,
+      "n_aligned": 63,
+      "template_length": 203,
+      "occupancy_mean": 10.807881773399014,
+      "occupancy_fraction_ge_2": 0.9852216748768473,
+      "pseudocount": 2.0,
+      "method": "FOSSILTRACE training-only profile builder (template local alignment + pseudocount emissions; not hmmbuild)",
+      "n_training": 63,
+      "training_score_median_bits": 59.19764892507381,
+      "shuffled_score_q95_bits": 17.13246517300315,
+      "separation_ok": true
+    },
+    "zf-Integrase": {
+      "n_sequences": 11,
+      "n_aligned": 11,
+      "template_length": 38,
+      "occupancy_mean": 10.157894736842104,
+      "occupancy_fraction_ge_2": 0.9473684210526315,
+      "pseudocount": 2.0,
+      "method": "FOSSILTRACE training-only profile builder (template local alignment + pseudocount emissions; not hmmbuild)",
+      "n_training": 11,
+      "training_score_median_bits": 81.71665041340968,
+      "shuffled_score_q95_bits": 14.181245703221872,
+      "separation_ok": true
+    }
+  }
+}

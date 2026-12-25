@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-12-25T06:48:15Z",
+  "engine": "ftpv_profile_viterbi",
+  "pyhmmer_status": [
+    true,
+    "PyHMMER 0.12.1 available"
+  ],
+  "status": "compared",
+  "families": [
+    {
+      "family": "RVT_1",
+      "n_train": 6,
+      "n_shuffled": 6,
+      "n_pyhmmer_reported": 6,
+      "n_shuffled_reported_by_pyhmmer": 0,
+      "spearman_rho_ftpv_vs_pyhmmer_reported": 1.0,
+      "ftpv_train_min_bits": 142.20953567845822,
+      "ftpv_shuffle_max_bits": 18.565616912833345,
+      "ftpv_separates_train_from_shuffle": true,
+      "pyhmmer_train_min_bits": 129.4098663330078
+    },
+    {
+      "family": "rve",
+      "n_train": 6,
+      "n_shuffled": 6,
+      "n_pyhmmer_reported": 6,
+      "n_shuffled_reported_by_pyhmmer": 0,
+      "spearman_rho_ftpv_vs_pyhmmer_reported": 1.0,
+      "ftpv_train_min_bits": 47.21590852091329,
+      "ftpv_shuffle_max_bits": 14.484108484497996,
+      "ftpv_separates_train_from_shuffle": true,
+      "pyhmmer_train_min_bits": 47.4620475769043
+    },
+    {
+      "family": "RNase_H",
+      "n_train": 6,
+      "n_shuffled": 6,
+      "n_pyhmmer_reported": 6,
+      "n_shuffled_reported_by_pyhmmer": 0,
+      "spearman_rho_ftpv_vs_pyhmmer_reported": 0.6,
+      "ftpv_train_min_bits": 115.63433176936421,
+      "ftpv_shuffle_max_bits": 14.626299008887079,
+      "ftpv_separates_train_from_shuffle": true,
+      "pyhmmer_train_min_bits": 113.31178283691406
+    }
+  ],
+  "median_spearman_rho": 1.0,
+  "note": "PyHMMER hmmsearch reports only sequences above its own reporting thresholds, so shuffled and globin sequences are usually not reported; rho is computed on reported sequences. Absolute bits differ because PyHMMER applies its own null model and bias correction, but scores agree closely. The production pipeline still uses ftpv for all results."
+}

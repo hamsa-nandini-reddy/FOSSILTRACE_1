@@ -1,0 +1,269 @@
+{
+  "experiment_id": "FT-BUILTIN-20261225-070429-64f7",
+  "category": "builtin",
+  "description": "Built-in real biological investigation: ERV protein fossils in selected vertebrate loci",
+  "created_utc": "2026-12-25T07:04:29Z",
+  "fossiltrace_version": "1.1.0",
+  "status": "completed",
+  "inputs": [
+    {
+      "name": "dataset.json",
+      "path": "data/builtin/dataset.json",
+      "sha256": "22a54da8d8642a164800e5ab7d73da74dab6682aa677d1b3937c687fa2d6d913"
+    },
+    {
+      "name": "reference_library.json",
+      "path": "data/builtin/references/reference_library.json",
+      "sha256": "667c88ad80ea2138604ba4311543d1c997a2f61ae1950d649496f8272db77925"
+    }
+  ],
+  "input_checksums": {
+    "dataset.json": "22a54da8d8642a164800e5ab7d73da74dab6682aa677d1b3937c687fa2d6d913",
+    "reference_library.json": "667c88ad80ea2138604ba4311543d1c997a2f61ae1950d649496f8272db77925"
+  },
+  "parameters": {
+    "calibration_cap": 200,
+    "nonfocal_cap": 50,
+    "calibration_replicates": 99,
+    "pairwise_replicates": 49,
+    "root": "C:\\Users\\nimma\\.config\\freebuff-desktop\\local-projects\\dbdb5735-6674-4979-ba48-264eec98de4c",
+    "data_dir": "C:\\Users\\nimma\\.config\\freebuff-desktop\\local-projects\\dbdb5735-6674-4979-ba48-264eec98de4c\\data\\builtin",
+    "results_dir": "C:\\Users\\nimma\\.config\\freebuff-desktop\\local-projects\\dbdb5735-6674-4979-ba48-264eec98de4c\\results\\builtin",
+    "experiments_dir": "C:\\Users\\nimma\\.config\\freebuff-desktop\\local-projects\\dbdb5735-6674-4979-ba48-264eec98de4c\\experiments",
+    "reports_dir": "C:\\Users\\nimma\\.config\\freebuff-desktop\\local-projects\\dbdb5735-6674-4979-ba48-264eec98de4c\\reports",
+    "min_fragment_aa": 50,
+    "min_orf_aa": 50,
+    "shuffle_replicates": 49,
+    "adaptive_calibration": true,
+    "adaptive_hmm_replicates": 499,
+    "adaptive_pairwise_replicates": 99,
+    "random_seed": 20261224,
+    "pairwise_min_score": 25.0,
+    "hmm_prescreen_bits": 5.0,
+    "fdr_threshold": 0.05,
+    "min_coverage": 0.2
+  },
+  "random_seeds": {
+    "master_seed": 20261224,
+    "per_candidate": "master_seed + stable hash of fragment id (modulo 1e6)"
+  },
+  "software_versions": {
+    "fossiltrace": "1.1.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "reportlab": "5.2.0",
+    "biopython": "1.89",
+    "pyhmmer": "0.12.1",
+    "streamlit": "1.69.0"
+  },
+  "database_versions": {
+    "builtin_dataset_id": "FOSSILTRACE_BUILTIN_v1",
+    "ensembl_release": "116",
+    "ucsc_genome": "hg38 (GRCh38)",
+    "reference_library_version": "1.0.0",
+    "pfam_profiles": [
+      "PF00078",
+      "PF07727",
+      "PF00075",
+      "PF00665",
+      "PF02022",
+      "PF00077",
+      "PF00607"
+    ]
+  },
+  "data_sources": [
+    "UCSC hg38 (GRCh38) sequence + RepeatMasker track",
+    "Ensembl REST (sequence regions, Compara orthologues, assembly metadata)",
+    "InterPro/Pfam (HMM profiles, seed alignments, UniProt members)",
+    "NCBI Protein (RefSeq curated records)"
+  ],
+  "processing_steps": [
+    "Load dataset manifest, genomic windows and RepeatMasker ERV annotations",
+    "Load curated reference library (Pfam HMM profiles, seed representatives, NCBI records)",
+    "Extract ERV internal regions; build gene-anchored ortholog window set",
+    "Six-frame translate every region; keep stop-delimited fragments >= min length",
+    "Scan fragments with profile-HMM engine (ftpv profile Viterbi)",
+    "Screen fragments with pairwise Smith-Waterman against curated references (3-mer prefilter)",
+    "Calibrate candidate fragments with composition-preserving shuffles; BH FDR",
+    "Evaluate transparent evidence categories; enrich with genomic context, cross-species and curated evidence",
+    "Evolutionary comparison: presence/absence, ORF erosion, domain retention",
+    "Exploratory phylogenetic analysis for families with sufficient homologous sequences",
+    "Save tables, alignments, null distributions, figures and manifest"
+  ],
+  "statistical_assumptions": {
+    "null_model": "composition-preserving monomer shuffle of the query sequence (amino-acid composition fixed, order randomised); selected per hypothesis",
+    "null_models_available": {
+      "shuffle": "The score is explained by amino-acid composition alone.",
+      "dinucleotide": "The DNA-level signal is explained by local base composition and dinucleotide usage.",
+      "reverse": "The score is explained by amino-acid composition without directional motifs.",
+      "random": "The score is explained by sequence length alone."
+    },
+    "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates); never zero; resolution 1/(n+1) recorded per candidate",
+    "extreme_value_policy": "No extrapolated tail probability replaces the empirical p-value. An optional Gumbel diagnostic (tail_model.py) is reported separately when its goodness-of-fit diagnostics pass and is never used for classification.",
+    "adaptive_calibration": "Stage 1 uses the configured replicates for every calibrated candidate; promising candidates at the stage-1 resolution floor get additional replicates up to the declared maximum; per-candidate replicate counts, seeds and resolution are recorded.",
+    "multiple_testing": "Benjamini-Hochberg FDR across calibrated candidate fragments, separately for profile-HMM and pairwise p-values; Benjamini-Yekutieli recorded as dependence-robust sensitivity; conditional on prescreen selection, not genome-wide FDR.",
+    "two_stage_design": "Only prescreened candidate fragments are calibrated; q-values are conditional on the declared testing family (calibrated candidates).",
+    "scope": "Candidate profiles are evaluated in gene-anchored orthologous windows; presence/absence is not proof of orthology at base-pair level."
+  },
+  "warnings": [
+    "Calibration capped at 200 candidates (381 passed prescreen); lower-ranked candidates were not calibrated."
+  ],
+  "errors": [],
+  "outputs": [
+    {
+      "path": "alignments.json",
+      "bytes": 87494,
+      "sha256": "cde108e015afc9e682b039edb3196de1ed037ce2e4c546e874c599d83440d5d8"
+    },
+    {
+      "path": "candidates.csv",
+      "bytes": 311265,
+      "sha256": "69d5a9abd0e63761a9471fe7f9cfffbf799ea5bd7d6f610b9904745cc05cdd71"
+    },
+    {
+      "path": "candidates.fasta",
+      "bytes": 51747,
+      "sha256": "8cea46f8d3fe1827dbffd9d7c06990d39cb63cedb5489a60f8bed0513579b61b"
+    },
+    {
+      "path": "cross_species.json",
+      "bytes": 2420788,
+      "sha256": "2a8b391ac67c5b174e580d0fa6bc3ba26a35962f2b0ff438f99e3471c4f7704c"
+    },
+    {
+      "path": "elements.csv",
+      "bytes": 3912,
+      "sha256": "a2b95ed1d41c3e1eb6cfd5f2e3870895cdd0f06186bada1342230e8ac8a47938"
+    },
+    {
+      "path": "evolution.json",
+      "bytes": 55882,
+      "sha256": "b7ace8ee1b68681a8a4b84c6db492bb4454a0629cc9f3bd19b210d8dc2576241"
+    },
+    {
+      "path": "figures/tree_rve.png",
+      "bytes": 34184,
+      "sha256": "6da642043249580ea74f3491cb6b16ebece13071b06eff36f971b54104f87553"
+    },
+    {
+      "path": "figures/tree_rve.svg",
+      "bytes": 45430,
+      "sha256": "32bb9d1c99fc94696b28971864d8ed55f2190eadcb2652f6a4ed732665b6a75f"
+    },
+    {
+      "path": "fragments.csv",
+      "bytes": 2487454,
+      "sha256": "2fc969761d4b26a6fd66c4266f02c49fe52f3acfa4b4a594e1ffae60c70bf16d"
+    },
+    {
+      "path": "fragments.fasta",
+      "bytes": 2052004,
+      "sha256": "28b7a7ada15912667c1389d9a7952014515628553a9f0a8124b41bc6951028c3"
+    },
+    {
+      "path": "hmm_all_scores.csv",
+      "bytes": 1025844,
+      "sha256": "989bd30b9323768dcdebe4090c02b7a1a4aeb38a54c7ef8289aa05c718826b64"
+    },
+    {
+      "path": "hmm_hits.csv",
+      "bytes": 2153394,
+      "sha256": "7e4586cfe7b33b1de7fc81e3a1cd96731925a73954c05e64b8031c02911bc7bf"
+    },
+    {
+      "path": "null_distributions.json",
+      "bytes": 986945,
+      "sha256": "e6d2c6dd11603b2f7ce9d5ab8f42150096766a1642720f6062136767e1ea187c"
+    },
+    {
+      "path": "pairwise_hits.csv",
+      "bytes": 178244,
+      "sha256": "e86903f6cca80a677d105bdae92c43cbbfccec165cbf09ea7f0d467777c470a7"
+    },
+    {
+      "path": "phylogeny.json",
+      "bytes": 24662,
+      "sha256": "f1cbf6f9bebaab9bacd264c297a287eb6736cb3aa87455b045f62a7c80aead66"
+    },
+    {
+      "path": "qc.json",
+      "bytes": 13839,
+      "sha256": "f89d7e34a39b2a84c9a32351fd15af6720ba6aedabc19d3cf16e95328c82c4a4"
+    },
+    {
+      "path": "statistics_metadata.json",
+      "bytes": 27541,
+      "sha256": "e5b01eae886007c3511b7f02d8a42a0dfecf45d8243eddab5a8e5737c151f3ed"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 6364,
+      "sha256": "0355a90dea300094ae44d4c22bc90d1dd343c378b9541b1e7879b3fa9eec3b0d"
+    }
+  ],
+  "output_checksums": {
+    "alignments.json": "cde108e015afc9e682b039edb3196de1ed037ce2e4c546e874c599d83440d5d8",
+    "candidates.csv": "69d5a9abd0e63761a9471fe7f9cfffbf799ea5bd7d6f610b9904745cc05cdd71",
+    "candidates.fasta": "8cea46f8d3fe1827dbffd9d7c06990d39cb63cedb5489a60f8bed0513579b61b",
+    "cross_species.json": "2a8b391ac67c5b174e580d0fa6bc3ba26a35962f2b0ff438f99e3471c4f7704c",
+    "elements.csv": "a2b95ed1d41c3e1eb6cfd5f2e3870895cdd0f06186bada1342230e8ac8a47938",
+    "evolution.json": "b7ace8ee1b68681a8a4b84c6db492bb4454a0629cc9f3bd19b210d8dc2576241",
+    "figures/tree_rve.png": "6da642043249580ea74f3491cb6b16ebece13071b06eff36f971b54104f87553",
+    "figures/tree_rve.svg": "32bb9d1c99fc94696b28971864d8ed55f2190eadcb2652f6a4ed732665b6a75f",
+    "fragments.csv": "2fc969761d4b26a6fd66c4266f02c49fe52f3acfa4b4a594e1ffae60c70bf16d",
+    "fragments.fasta": "28b7a7ada15912667c1389d9a7952014515628553a9f0a8124b41bc6951028c3",
+    "hmm_all_scores.csv": "989bd30b9323768dcdebe4090c02b7a1a4aeb38a54c7ef8289aa05c718826b64",
+    "hmm_hits.csv": "7e4586cfe7b33b1de7fc81e3a1cd96731925a73954c05e64b8031c02911bc7bf",
+    "null_distributions.json": "e6d2c6dd11603b2f7ce9d5ab8f42150096766a1642720f6062136767e1ea187c",
+    "pairwise_hits.csv": "e86903f6cca80a677d105bdae92c43cbbfccec165cbf09ea7f0d467777c470a7",
+    "phylogeny.json": "f1cbf6f9bebaab9bacd264c297a287eb6736cb3aa87455b045f62a7c80aead66",
+    "qc.json": "f89d7e34a39b2a84c9a32351fd15af6720ba6aedabc19d3cf16e95328c82c4a4",
+    "statistics_metadata.json": "e5b01eae886007c3511b7f02d8a42a0dfecf45d8243eddab5a8e5737c151f3ed",
+    "summary.json": "0355a90dea300094ae44d4c22bc90d1dd343c378b9541b1e7879b3fa9eec3b0d"
+  },
+  "extra": {
+    "progress": {
+      "stage": "completed"
+    },
+    "summary": {
+      "regions": 44,
+      "focal_erv_elements": 15,
+      "fragments": 10550,
+      "hmm_scanned": 10550,
+      "pairwise_screened": 679,
+      "calibrated_candidates": 200,
+      "focal_candidates": 150,
+      "categories": {
+        "Independently supported candidate": 54,
+        "Statistically supported candidate": 52,
+        "Exploratory candidate": 73,
+        "Uninformative similarity": 21
+      },
+      "focal_categories": {
+        "Exploratory candidate": 73,
+        "Uninformative similarity": 21,
+        "Independently supported candidate": 54,
+        "Statistically supported candidate": 2
+      },
+      "statistically_supported_or_higher": 106,
+      "focal_statistically_supported_or_higher": 56,
+      "inconclusive_resolution": 5,
+      "adaptive_extended": 112,
+      "cross_species_status_counts": {
+        "not_detected_in_ortholog_windows": 2,
+        "supported_ancestral_consistent": 198
+      },
+      "cross_species_supported": 198,
+      "in_erv_context": 150,
+      "insertion_history_classes": {
+        "consistent_with_ancestral_presence": 15
+      },
+      "global_fdr_claim": false
+    }
+  },
+  "completed_utc": "2026-12-25T07:21:13Z"
+}

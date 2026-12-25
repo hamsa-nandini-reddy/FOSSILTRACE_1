@@ -1,89 +1,65 @@
-# Reproducibility Guide
+# FOSSILTRACE v1.1.0 — Reproducibility
 
-## One-command reproduction from scratch
+## 1. Environment
+
+- Python 3.12 (`.venv`), Windows 11. All code is pure Python; no compiled extension is required.
+- Pinned dependencies in `requirements.txt` (numpy, pandas, scipy, streamlit, matplotlib, reportlab, etc.).
+- Optional packages (biopython, pyhmmer) are listed as commented extras. The built-in ftpv profile-HMM engine and Smith-Waterman aligner always work without them. Availability is shown truthfully in the app (Documentation page, engine status tab).
+
+## 2. Determinism
+
+- One master seed (default `random_seed = 20261224`) controls the random generator for null models, subset selection, bootstrap and simulation.
+- Deterministic per-fragment seeds: candidate seed = master seed + `sha256(fragment_id)[:8] % 1_000_000`; pairwise stage-1 = candidate seed + 7; adaptive profile-HMM extension = candidate seed + 100003; adaptive pairwise extension = candidate seed + 200003. Re-running on the same inputs and seed reproduces the same null draws, p-values, q-values and categories.
+- Requesting adaptive calibration explicitly (non-None replicate options) disables the automatic extension so callers can run fixed, fast budgets.
+- Every run records a manifest with: FOSSILTRACE version, dataset ID and checksum, parameters, software/engine versions, started/finished UTC, wall time, input checksums, statistical assumptions (empirical p only, adaptive calibration, multiple-testing family definition, conditional FDR flag, null models, permutation count), random seed, platform and warnings.
+- `results/<category>/manifest.json` lets an independent reviewer re-run with identical parameters.
+
+## 3. Reproducing the bundled results
+
+From the project root (Git Bash on Windows or any POSIX shell):
 
 ```bash
-# 1. Environment (Python 3.11+; tested with 3.12.10)
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt      # Windows
-# source .venv/bin/activate && pip install -r requirements.txt   # Linux/macOS
-
-# 2. Data acquisition from public databases (internet + cache build_cache/)
-python scripts/build_dataset.py --refresh
-python scripts/verify_references.py
-
-# 3. Analyses (each creates a NEW experiment; never overwrites)
-python scripts/run_builtin.py            # Pathway A, ~12 min on the build laptop
-python scripts/run_benchmark.py          # biological + synthetic benchmark, ~5-10 min
-python scripts/run_simulation.py         # synthetic degradation simulation, ~1-3 min
-
-# 4. Report
-python scripts/generate_report.py        # reports/builtin/FOSSILTRACE_scientific_report.{md,pdf}
-
-# 5. Tests
-python -m pytest tests -q
+.venv/Scripts/python.exe scripts/run_builtin.py            # built-in real investigation -> results/builtin/
+.venv/Scripts/python.exe scripts/run_benchmark.py          # leakage-free benchmark        -> results/benchmark/
+.venv/Scripts/python.exe scripts/run_simulation.py         # synthetic degradation study   -> results/simulation/
+.venv/Scripts/python.exe scripts/validate_tail_model.py   # Gumbel diagnostic calibration -> reports/tail_model_validation.json
+.venv/Scripts/python.exe scripts/generate_report.py       # 25-section report (MD + PDF)  -> reports/builtin/
 ```
 
-`python scripts/recompute_phylogeny.py` re-derives the exploratory phylogeny
-from saved built-in fragments (used once to refresh the bundled tree after the
-identity and p-distance definitions were made gap-inclusive).
+The built-in run can take several minutes to tens of minutes because each candidate is calibrated by null replicates; the calibration stage prints progress every 10 candidates (HMM) / 5 candidates (pairwise).
 
-## Determinism and recorded state
+## 4. Rebuilding the dataset (needs network)
 
-- **Master seed:** `random_seed = 20261224` in `fossiltrace/config.py`
-  (overridable in the dashboard forms).
-- **Per-candidate null seeds:** `master_seed + int(sha256(fragment_id)[:8], 16) % 1_000_000`
-  for profile-HMM shuffles; pairwise seed = candidate seed + 7. The same seeds
-  are stored in the manifests (`random_seeds`) and shown on Statistical
-  Significance / Evidence Viewer pages.
-- **Benchmark seeds:** fixed sequence (substitution/indel/truncation replication
-  seeds 101/202, DNA seeds 7/13, bootstrap seed 7).
-- **Simulation seeds:** seeds given in options (default 11/29/47) plus fixed
-  offsets per condition; master seed for thresholds.
-- **Phylogeny:** bootstrap seed = master seed + len(family).
-- **Data versions:** `dataset.json` stores Ensembl release, UCSC genome
-  (hg38/GRCh38), Pfam/InterPro release (116), retrieval timestamps, accessions,
-  checksums. Software versions are captured in every manifest and on the
-  Documentation page.
+```bash
+.venv/Scripts/python.exe scripts/build_dataset.py --refresh
+```
 
-With identical inputs, pinned package versions and seeds, the pipeline is
-deterministic. Floating-point results can differ in the last digits across CPU
-architectures/BLAS builds.
+Rebuilding fetches current releases (Entrez/Ensembl/Pfam/InterPro/UCSC) and writes new checksums. The bundled snapshot corresponds to the releases in `docs/DATA_PROVENANCE.md`; a refresh will change hashes and may change quantitative results. The built-in run never downloads data.
 
-## Experiment manifests
+## 5. Tests and coverage
 
-Every experiment directory (`experiments/<category>/<id>/`) contains
-`manifest.json` with: experiment ID, category, description, timestamps, status,
-inputs + SHA-256 checksums, parameters, random seeds, software versions,
-database versions, data sources, processing steps, statistical assumptions,
-warnings, errors, output file list and output SHA-256 checksums, plus `extra`
-(privacy note, upload metadata, labels, `rerun_of`, summary counts).
+```bash
+.venv/Scripts/python.exe -m pytest tests -q --junitxml=reports/test_results.xml \
+  --cov=fossiltrace --cov-report=term --cov-report=xml:reports/coverage.xml \
+  --cov-report=html:reports/coverage_html | tee reports/test_log.txt
+```
 
-- **Verify outputs:** Experiment Manager → *Verify outputs* (recomputes checksums).
-- **Rerun:** Experiment Manager → *Rerun from manifest* → creates a new
-  experiment; for user experiments the saved input files are re-hashed and the
-  rerun is refused if an input changed.
-- **Delete:** Experiment Manager → *Delete experiment* removes inputs, outputs
-  and manifest (explicit confirmation required).
+Reports: `reports/test_log.txt`, `reports/test_results.xml`, `reports/coverage.xml`, `reports/coverage_html/index.html`. Latest status is in `docs/TEST_REPORT.md`.
 
-## Bundled results vs rerun results
+## 6. Verification commands
 
-`results/builtin/` mirrors the outputs of the bundled built-in experiment
-(`FT-BUILTIN-20261224-074547-3f37`). `results/benchmark/` and
-`results/simulation/` mirror the bundled benchmark and simulation experiments.
-Live runs from the dashboard write to new experiment directories and
-(optionally) refresh `results/`, which is expected: the dashboard shows the
-latest mirrored run, and every run remains available under `experiments/`.
+| Check | Command |
+|---|---|
+| Dataset integrity | `python -c "from fossiltrace.acquisition import validate_dataset; print(validate_dataset('data/builtin'))"` |
+| SW vs Biopython | in `tests/test_v11_scientific.py` |
+| Profile separation | `tests/test_v11_scientific.py` (training vs shuffled controls; profile parameters; identity controls) |
+| Tail diagnostics | `python scripts/validate_tail_model.py` -> `reports/tail_model_validation.json` |
+| Dependency consistency | `.venv/Scripts/python.exe -m pip check` |
+| Launcher dry run | `powershell -NoProfile -ExecutionPolicy Bypass -File launchers/setup.ps1 -CheckOnly` and `launchers/run.ps1 -CheckOnly` |
+| App health | start Streamlit on 127.0.0.1:8501, check HTTP 200 and `/_stcore/health` |
 
-The built-in manifest records the inputs, parameters and seeds of the run whose
-mirror is bundled. The phylogeny files were refreshed once with
-`scripts/recompute_phylogeny.py` after the gap-inclusive identity/p-distance
-definition was corrected (this is noted in the scientific validation report and
-the known limitations); all other built-in outputs are from the run itself.
+## 7. What must never be reproduced or mixed
 
-## Writable directory overrides
-
-`FOSSILTRACE_DATA_DIR`, `FOSSILTRACE_RESULTS_DIR`, `FOSSILTRACE_EXPERIMENTS_DIR`,
-`FOSSILTRACE_REPORTS_DIR` redirect all writes (used by the test suite to keep
-test experiments out of the delivery tree). Defaults are relative to the
-repository root; there are no absolute paths in the code.
+- v1.0.0 outputs (`results/historical_v1.0.0/`, git tag `v1.0.0`) are archived only. Do not copy Gumbel p-values or v1.0.0 categories into v1.1.0 result files.
+- Simulation and benchmark outputs are not biological findings; keep them in their own directories and labels.
+- The host has Application Control; compiled PyHMMER may be blocked. This is recorded in the manifest and does not change results because the ftpv engine is the primary engine.

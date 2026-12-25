@@ -1,0 +1,762 @@
+{
+  "fossiltrace_version": "1.1.0",
+  "empirical_p_estimator": "p = (1 + #{null >= observed}) / (1 + n_replicates)",
+  "resolution": "1/(n+1) per candidate; replicate counts and seeds recorded per candidate",
+  "testing_family": {
+    "procedure": "Benjamini-Hochberg",
+    "method": "bh",
+    "n_hypotheses_total": 10550,
+    "n_screened": 10550,
+    "n_tested": 200,
+    "n_not_tested": 10350,
+    "family_definition": "Calibrated candidate fragments: every focal fragment and the top non-focal fragments that pass the declared prescreen rules (profile score/coverage), each tested with its single best profile-HMM hit and its single best pairwise reference hit.",
+    "dependence_assumption": "BH assumes independence or positive regression dependence (PRDS). Benjamini-Yekutieli q-values are recorded alongside as a dependence-robust sensitivity analysis.",
+    "selection_accounting": "Fragments excluded by the prescreen were not tested and are not counted. q-values are conditional on the prescreen selection and are NOT a genome-wide FDR over all translated fragments.",
+    "global_fdr_claim": false
+  },
+  "adaptive_calibration": {
+    "calibration_replicates_stage1": 99,
+    "pairwise_replicates_stage1": 49,
+    "adaptive_calibration": true,
+    "adaptive_hmm_replicates_max": 499,
+    "adaptive_pairwise_replicates_max": 99,
+    "adaptive_trigger": "promising signal (HMM >=15 bits and coverage >=0.2, or pairwise >=25 with coverage >=0.2) at the stage-1 empirical resolution floor",
+    "adaptive_n_extended": 112
+  },
+  "adaptive_log": [
+    {
+      "query_id": "L1_chr1_ERVK_erv3__r1_155629345_155631967",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK__human_window__r1_155627590_155631967",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__r2_21884163_21885894",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__human_window__r1_21884163_21885894",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__gorilla_gorilla__r1_21732550_21734104",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__pongo_abelii__r2_66844126_66844819",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__pongo_abelii__r3_66699007_66699754",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__gorilla_gorilla__r3_21731705_21732593",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__gorilla_gorilla__f3_72941818_72942400",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__r3_21883244_21884303",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__human_window__r2_21883244_21884303",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__macaca_mulatta__f3_70274396_70274954",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__pongo_abelii__f1_66714299_66714830",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__human_window__r1_21895716_21896214",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__gorilla_gorilla__f3_72941371_72941815",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv3__r2_155631930_155632905",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK__human_window__r2_155631930_155632905",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__human_window__f1_73226774_73227284",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pan_troglodytes__r2_22816206_22816689",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__pongo_abelii__r3_66699961_66700420",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__macaca_mulatta__f2_21203251_21203827",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__macaca_mulatta__f1_21202851_21203325",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pan_troglodytes__r1_22815154_22815616",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__macaca_mulatta__f2_64766585_64767089",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pongo_abelii__r2_22238909_22239392",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pongo_abelii__r3_22195921_22196392",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pongo_abelii__r3_22196737_22197085",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__macaca_mulatta__f2_70267363_70267780",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__human_window__r3_69077715_69078081",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__pan_troglodytes__f1_61408008_61408359",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__macaca_mulatta__f2_64695800_64696190",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__pongo_abelii__r2_66700391_66700706",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pan_troglodytes__r1_22817362_22818007",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__gorilla_gorilla__f1_72934322_72934847",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__macaca_mulatta__f1_70274874_70275219",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__human_window__f1_73233464_73233806",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__pongo_abelii__f1_66713834_66714161",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pongo_abelii__r3_22239325_22239613",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__macaca_mulatta__f2_70285291_70285609",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__human_window__f1_73245830_73246199",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__gorilla_gorilla__r1_21743923_21744232",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__pan_troglodytes__f2_61407673_61408036",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__human_window__r2_21896870_21897392",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__gorilla_gorilla__f2_72934779_72935112",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__macaca_mulatta__f3_64695594_64695942",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__human_window__r2_69078007_69078403",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__gorilla_gorilla__r3_21744401_21744626",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__macaca_mulatta__r1_64730859_64731183",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__human_window__r2_21896213_21896417",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__pongo_abelii__r2_66843832_66844123",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pan_troglodytes__r1_22816681_22816906",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK__pongo_abelii__r3_22196395_22196611",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1__macaca_mulatta__r1_64730538_64730856",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1__mus_musculus__f1_102249756_102250068",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv3__r3_155632736_155634197",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__r1_21886669_21888355",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r1_73262149_73262815",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__r3_21886058_21886898",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f2_69059903_69060146",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv1__f3_21860267_21861089",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f2_69061946_69062294",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r1_73261786_73262146",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f3_69060942_69061467",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f2_69061772_69061943",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv6__r2_155654145_155654307",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r2_73260498_73260984",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv1__r1_155625191_155625818",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f3_69060423_69060939",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r3_73259519_73260008",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv6__r1_155655550_155655730",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv6__r2_155653794_155653995",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv1__r2_155624767_155625193",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r1_73261057_73261783",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f1_69058858_69059107",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r3_73263515_73263995",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv1__f3_21862451_21862676",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r1_73260217_73260517",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f1_69059110_69059329",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv1__f2_155626342_155626501",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv1__f1_21861291_21861789",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv1__f2_69054196_69054454",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__f1_73259009_73259300",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv7__r3_155656038_155656800",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv6__r3_155654807_155655038",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv1__r1_155624492_155624687",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv1__f2_21859210_21859657",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__f1_73263014_73263281",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__f1_21887833_21888088",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv1__r3_21859878_21860163",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__f2_21882011_21882245",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv1__f1_69055053_69055215",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv1__r3_73203430_73203730",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv4__r2_73262739_73262934",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv1__f1_21862290_21862548",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv6__f1_155654930_155655119",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv6__f1_155655830_155656004",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv7__f3_155657513_155657729",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f2_69060149_69060341",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__r3_21885863_21886055",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__r1_21886261_21886417",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv7__r3_155657244_155657577",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f3_69059505_69059676",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv7__f3_155657204_155657453",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f3_69059922_69060132",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L4_chrX_ERV1_erv3__f2_73256321_73256513",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv2__r1_21883099_21883345",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__f1_69062038_69062389",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__r2_69058451_69058610",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv3__f2_155629416_155629566",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 99,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L1_chr1_ERVK_erv6__r2_155654592_155654745",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 99
+    },
+    {
+      "query_id": "L2_chr19_ERV1_ERVK_erv1__r1_21859655_21859832",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    },
+    {
+      "query_id": "L3_chr4_ERV1_erv2__r1_69060327_69060519",
+      "trigger": "resolution_floor_with_promising_signal",
+      "hmm_replicates": 499,
+      "pairwise_replicates": 49
+    }
+  ],
+  "tail_model": {
+    "role": "optional diagnostic only; never affects p-values, q-values or category assignment",
+    "module": "fossiltrace/tail_model.py",
+    "validation_summary": {
+      "method": "optional gumbel_mom_tail diagnostic only; never affects p-values or categories",
+      "hmm_status_counts": {
+        "insufficient_n": 77,
+        "observed_within_null": 123
+      },
+      "pairwise_status_counts": {
+        "insufficient_n": 86,
+        "observed_within_null": 114
+      }
+    }
+  },
+  "null_models": {
+    "candidate_calibration": {
+      "name": "composition-preserving monomer shuffle",
+      "null_hypothesis": "The score is explained by amino-acid composition alone.",
+      "assumptions": "Residue frequencies are fixed; sequence order is exchangeable.",
+      "limitations": "Destroys local motifs and low-complexity runs; may be too easy for structured composition bias."
+    },
+    "all_null_models": {
+      "shuffle": {
+        "name": "composition-preserving monomer shuffle",
+        "null_hypothesis": "The score is explained by amino-acid composition alone.",
+        "assumptions": "Residue frequencies are fixed; sequence order is exchangeable.",
+        "limitations": "Destroys local motifs and low-complexity runs; may be too easy for structured composition bias."
+      },
+      "dinucleotide": {
+        "name": "dinucleotide-preserving DNA shuffle",
+        "null_hypothesis": "The DNA-level signal is explained by local base composition and dinucleotide usage.",
+        "assumptions": "Dinucleotide counts are fixed; codons are not treated as units.",
+        "limitations": "Does not preserve codon usage exactly; occasional degenerate draws for unusual compositions."
+      },
+      "reverse": {
+        "name": "reversed sequence",
+        "null_hypothesis": "The score is explained by amino-acid composition without directional motifs.",
+        "assumptions": "None beyond composition.",
+        "limitations": "Only one draw per sequence; not a distribution."
+      },
+      "random": {
+        "name": "uniform random sequence",
+        "null_hypothesis": "The score is explained by sequence length alone.",
+        "assumptions": "Uniform amino-acid frequencies.",
+        "limitations": "Ignores composition; use only as a weak negative control."
+      }
+    }
+  },
+  "cross_species_null_model": {
+    "null_model": "composition-preserving monomer shuffle",
+    "null_hypothesis": "No family-specific signal above what the amino-acid composition of the fragments in the ortholog windows produces by chance (window-maximum statistic).",
+    "assumptions": "Window-matched composition null for the per-window maximum family score; up to max_fragments_per_window fragments randomly sampled per usable window, each shuffled n_shuffle times.",
+    "limitations": "Threshold is a quantile of a finite shuffled sample (windows x shuffles) and depends on the windows examined. It is a window-level screening threshold for ortholog-window family presence (about 5% false-positive rate per window under the null), not a genome-wide extreme-value calibration and not a significance test for a candidate.",
+    "n_windows_used": 29,
+    "max_fragments_per_window": 40,
+    "n_fragments_scored": 2280,
+    "n_shuffle": 2,
+    "seed": 20270225
+  },
+  "global_fdr_claim": false,
+  "note": "q-values are conditional on the declared testing family (calibrated candidates) and on the prescreen selection; they are not a genome-wide FDR over all translated fragments."
+}

@@ -1,0 +1,22 @@
+{
+  "n_sim": 120,
+  "n_null": 1000,
+  "seed": 20261225,
+  "true_model": {
+    "family": "gumbel",
+    "mu": 10.0,
+    "beta": 2.0
+  },
+  "n_accepted": 120,
+  "n_rejected": 0,
+  "rejection_rate": 0.0,
+  "ratio_fitted_to_true_at_max_plus_half_beta": {
+    "median": 1.029009921916583,
+    "q05": 0.6836237030873298,
+    "q95": 1.5912636757977983
+  },
+  "exponential_null_rejection_rate": 1.0,
+  "interpretation": "Tail probabilities are reported only when the Gumbel fit passes KS diagnostics and the observed value lies close to the fitted support. Even then they are model-based extrapolations reported next to the empirical p-value and are never used to classify candidates.",
+  "created_utc": "2026-12-25T06:39:49Z",
+  "note": "Diagnostic-only extreme-value model. It never replaces the empirical p-value and never affects candidate categories."
+}

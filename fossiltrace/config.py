@@ -33,8 +33,12 @@ class Config:
     # Analysis defaults (documented in the manifest of every run)
     min_fragment_aa: int = 50
     min_orf_aa: int = 50
-    shuffle_replicates: int = 49
-    calibration_replicates: int = 199
+    shuffle_replicates: int = 49  # stage-1 pairwise null replicates
+    calibration_replicates: int = 99  # stage-1 profile-HMM null replicates
+    adaptive_calibration: bool = True
+    adaptive_hmm_replicates: int = 499  # maximum HMM null replicates after adaptive extension (resolution 0.002)
+    adaptive_pairwise_replicates: int = 99  # maximum pairwise null replicates after adaptive extension (resolution 0.01)
+    tail_model_enabled: bool = False  # optional diagnostic only; never used for classification
     random_seed: int = 20261224
     pairwise_min_score: float = 25.0
     hmm_prescreen_bits: float = 5.0
@@ -95,6 +99,9 @@ class Config:
             "min_orf_aa": self.min_orf_aa,
             "shuffle_replicates": self.shuffle_replicates,
             "calibration_replicates": self.calibration_replicates,
+            "adaptive_calibration": self.adaptive_calibration,
+            "adaptive_hmm_replicates": self.adaptive_hmm_replicates,
+            "adaptive_pairwise_replicates": self.adaptive_pairwise_replicates,
             "random_seed": self.random_seed,
             "pairwise_min_score": self.pairwise_min_score,
             "hmm_prescreen_bits": self.hmm_prescreen_bits,

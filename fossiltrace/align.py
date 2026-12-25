@@ -15,7 +15,7 @@ from typing import Any
 RESOURCES = Path(__file__).resolve().parent / "resources"
 BLOSUM62_PATH = RESOURCES / "BLOSUM62.txt"
 ALGORITHM_NAME = "fossiltrace_sw_affine"
-SOFTWARE_VERSION = "1.0.0"
+SOFTWARE_VERSION = "1.1.0"
 
 _AA_STD = "ARNDCQEGHILKMFPSTWYVBZX*"
 

@@ -30,7 +30,7 @@ if (-not (Test-Path (Join-Path $Root "app.py"))) {
 }
 
 Write-Host "[FOSSILTRACE] Checking the environment..." -ForegroundColor Cyan
-& $Py -c "import sys, streamlit, numpy, pandas, scipy, matplotlib, reportlab, sklearn; print('  Python', sys.version.split()[0], '- Streamlit', streamlit.__version__)" 2>$null
+& $Py -c "import sys, streamlit, numpy, pandas, scipy, matplotlib, reportlab, fossiltrace; print('  Python', sys.version.split()[0], '- Streamlit', streamlit.__version__, '- FOSSILTRACE', fossiltrace.__version__)" 2>$null
 if ($LASTEXITCODE -ne 0) {
     Fail "a required Python package is missing or blocked on this computer." "Run setup_fossiltrace.bat again and read the diagnostic output."
 }

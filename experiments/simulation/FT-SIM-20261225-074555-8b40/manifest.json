@@ -1,0 +1,138 @@
+{
+  "experiment_id": "FT-SIM-20261225-074555-8b40",
+  "category": "simulation",
+  "description": "Synthetic degradation simulation for RVT_1",
+  "created_utc": "2026-12-25T07:45:57Z",
+  "fossiltrace_version": "1.1.0",
+  "status": "completed",
+  "inputs": [
+    {
+      "name": "positives",
+      "path": "benchmark/positives_RVT_1.fasta",
+      "sha256": ""
+    }
+  ],
+  "input_checksums": {
+    "positives": ""
+  },
+  "parameters": {
+    "family": "RVT_1",
+    "n_sequences": 4,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "substitution_rates": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "indel_rate": 0.0,
+    "frameshift_counts": [
+      0,
+      2,
+      6
+    ],
+    "stop_rate": 0.02,
+    "level": "both",
+    "min_fragment_aa": 30,
+    "random_seed": 20261224,
+    "threshold_hmm": 20.96241781125335,
+    "threshold_pairwise": 48.9
+  },
+  "random_seeds": {
+    "master_seed": 20261224,
+    "per_candidate": "master_seed + stable hash of fragment id (modulo 1e6)"
+  },
+  "software_versions": {
+    "fossiltrace": "1.1.0",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "reportlab": "5.2.0",
+    "biopython": "1.89",
+    "pyhmmer": "0.12.1",
+    "streamlit": "1.69.0"
+  },
+  "database_versions": {
+    "builtin_dataset_id": "FOSSILTRACE_BUILTIN_v1",
+    "ensembl_release": "116",
+    "ucsc_genome": "hg38 (GRCh38)",
+    "reference_library_version": "1.0.0",
+    "pfam_profiles": [
+      "PF00078",
+      "PF07727",
+      "PF00075",
+      "PF00665",
+      "PF02022",
+      "PF00077",
+      "PF00607"
+    ]
+  },
+  "data_sources": [
+    "held-out UniProt/Pfam members (positive controls)",
+    "globin unrelated proteins and composition-preserving shuffles (negative controls)",
+    "synthetic degradation (this experiment)"
+  ],
+  "processing_steps": [
+    "Select held-out family positives, unrelated globin negatives and shuffled controls",
+    "Derive empirical 95th-percentile detection thresholds from negative controls",
+    "Apply synthetic protein-level degradation and DNA-level frameshift/stop simulation",
+    "Score every replicate with profile-HMM, pairwise alignment and integrated score",
+    "Report detection rates by condition; store results separately from biological data"
+  ],
+  "statistical_assumptions": {
+    "synthetic_only": true,
+    "threshold_method": "95th percentile of negative-control scores for the family",
+    "profile_source": "training-partition-only profile built by FOSSILTRACE (Pfam full-family HMM not used)",
+    "note": "Synthetic experiments test algorithmic behaviour only; they are not biological validation."
+  },
+  "warnings": [],
+  "errors": [],
+  "outputs": [
+    {
+      "path": "figures/simulation_detection.png",
+      "bytes": 82002,
+      "sha256": "bd21c74fa8011c62220f5b384580c7e2ea448b0e2c51998f5e7b37dc3809ae9e"
+    },
+    {
+      "path": "figures/simulation_detection.svg",
+      "bytes": 66830,
+      "sha256": "0ffba89a0e0c1e5f67d31f61ce1ea8281a0040bbec9528453f62e2ba0b0c6178"
+    },
+    {
+      "path": "simulation_results.csv",
+      "bytes": 22478,
+      "sha256": "1ef6f19ca56f528ca0e61d84c39aac02b47e42f8627fd0fd6c2446b1761f5051"
+    },
+    {
+      "path": "simulation_summary.csv",
+      "bytes": 1092,
+      "sha256": "ac30ed93c4993712981c4b3fc60c399031bea39302ee9d0ea81b1c6c2d3d44e8"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 5585,
+      "sha256": "88d38a1074c93f1cd8acd1b8347bdd882220ab83166ec5aa0938d531b34aa489"
+    }
+  ],
+  "output_checksums": {
+    "figures/simulation_detection.png": "bd21c74fa8011c62220f5b384580c7e2ea448b0e2c51998f5e7b37dc3809ae9e",
+    "figures/simulation_detection.svg": "0ffba89a0e0c1e5f67d31f61ce1ea8281a0040bbec9528453f62e2ba0b0c6178",
+    "simulation_results.csv": "1ef6f19ca56f528ca0e61d84c39aac02b47e42f8627fd0fd6c2446b1761f5051",
+    "simulation_summary.csv": "ac30ed93c4993712981c4b3fc60c399031bea39302ee9d0ea81b1c6c2d3d44e8",
+    "summary.json": "88d38a1074c93f1cd8acd1b8347bdd882220ab83166ec5aa0938d531b34aa489"
+  },
+  "extra": {
+    "summary": {
+      "n_replicates": 210,
+      "family": "RVT_1"
+    }
+  },
+  "completed_utc": "2026-12-25T07:46:56Z"
+}

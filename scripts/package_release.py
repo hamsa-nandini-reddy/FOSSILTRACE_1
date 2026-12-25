@@ -22,9 +22,9 @@ if str(ROOT) not in sys.path:
 
 import fossiltrace
 
-EXCLUDE_DIRS = {".venv", "venv", "env", "build_cache", "dist", ".git", ".freebuff", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".idea", ".vscode", "htmlcov", "node_modules"}
+EXCLUDE_DIRS = {".venv", "venv", "env", "build_cache", "dist", ".git", ".freebuff", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".idea", ".vscode", "htmlcov", "coverage_html", "node_modules", "temporal"}
 EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".log", ".tmp", ".bak"}
-EXCLUDE_NAMES = {".coverage", "coverage.xml", ".DS_Store", "Thumbs.db"}
+EXCLUDE_NAMES = {".coverage", "coverage.xml", ".DS_Store", "Thumbs.db", "_run_builtin_v110.py"}
 
 
 def _sha256_bytes(data: bytes) -> str:

@@ -160,13 +160,63 @@ def mutate_dna(
 # Detection helpers (shared with benchmark.py)
 # ---------------------------------------------------------------------------
 
+_FAST_ALIGNER: Any = None
+_FAST_ALIGNER_CHECKED = False
+
+
+def _fast_align_score(seq: str, ref: str) -> float | None:
+    """Optional Biopython C aligner (local, BLOSUM62, gap open 11, extend 1).
+
+    Validated once on probe sequences against ``fossiltrace.align.local_align`` before
+    use; if any score differs or Biopython is unavailable, returns None so the
+    caller uses the FOSSILTRACE aligner. Only used for high-volume blank scoring
+    in benchmark/simulation sweeps; the production pipeline always uses local_align.
+    """
+    global _FAST_ALIGNER, _FAST_ALIGNER_CHECKED
+    if not _FAST_ALIGNER_CHECKED:
+        _FAST_ALIGNER_CHECKED = True
+        try:
+            from Bio import Align
+            from Bio.Align import substitution_matrices
+
+            al = Align.PairwiseAligner()
+            al.mode = "local"
+            al.substitution_matrix = substitution_matrices.load("BLOSUM62")
+            al.open_gap_score = -11
+            al.extend_gap_score = -1
+            probes = [
+                ("MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVKALPDAQFEVVHSLAKWKRQ", "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKKVQVKVKALPDAQFEVVHSLAKWK"),
+                ("MKTAYIAKQRQISFVKSHFSRQLEERL", "MKTAYIAKQRRQISFVKSHFSRQLEERL"),
+                ("ACDEFGHIKLMNPQRSTVWYACDEFGHIKL", "YYACDEFGHIKLMNPQRSTVWYACDEFGWW"),
+            ]
+            ok = all(float(al.score(a, b)) == float(local_align(a, b, traceback=False)["score"]) for a, b in probes)
+            _FAST_ALIGNER = al if ok else None
+        except Exception:
+            _FAST_ALIGNER = None
+    if _FAST_ALIGNER is None:
+        return None
+    try:
+        return float(_FAST_ALIGNER.score(seq, ref))
+    except Exception:
+        return None
+
+
 def best_pairwise_vs_family(seq: str, refs: list[ReferenceProtein]) -> tuple[int, str, float]:
-    best = (0, "", 0.0)
+    best_score = -1.0
+    best_id = ""
+    best_ref_seq = ""
     for ref in refs:
-        aln = local_align(seq, ref.sequence, traceback=False)
-        if aln["score"] > best[0]:
-            best = (int(aln["score"]), ref.id, float(aln["pct_identity"]))
-    return best
+        sc = _fast_align_score(seq, ref.sequence)
+        if sc is None:
+            sc = float(local_align(seq, ref.sequence, traceback=False)["score"])
+        if sc > best_score:
+            best_score, best_id, best_ref_seq = sc, ref.id, ref.sequence
+    if not best_id:
+        return (0, "", 0.0)
+    # identity is reported for the best-scoring reference only (FOSSILTRACE traceback)
+    aln = local_align(seq, best_ref_seq, traceback=True) if _FAST_ALIGNER is not None else None
+    pct_identity = float(aln["pct_identity"]) if aln is not None else float(local_align(seq, best_ref_seq, traceback=False)["pct_identity"])
+    return (int(round(max(0.0, best_score))), best_id, pct_identity)
 
 
 def detect_protein_sequence(
@@ -277,8 +327,15 @@ def run_simulation_experiment(cfg: Config, options: dict[str, Any] | None = None
     positives = data["positives"].get(fam, [])
     if not positives:
         raise ValueError(f"No held-out positive sequences for family {fam}")
-    model = library.models.get(fam)
     refs = library.proteins_for_family(fam)
+    # Training-partition-only profile: the Pfam full-family HMM is not used, so that
+    # no test-family information enters the model used on degraded test positives.
+    from .profile_build import build_profile_from_sequences
+
+    model = build_profile_from_sequences(
+        [r.sequence for r in refs], name=f"FOSSILTRACE_training_profile_{fam}", accession=f"TRAINPROF_{fam}",
+        description=f"Training-partition-only profile for simulation ({fam}); not Pfam HMM",
+    )["model"] if refs else None
     # Empirical thresholds from negative controls: 95th percentile of negative scores.
     rng_t = np.random.default_rng(int(opts.get("random_seed", 1)))
     neg_scores_hmm = []
@@ -320,6 +377,7 @@ def run_simulation_experiment(cfg: Config, options: dict[str, Any] | None = None
         {
             "synthetic_only": True,
             "threshold_method": "95th percentile of negative-control scores for the family",
+            "profile_source": "training-partition-only profile built by FOSSILTRACE (Pfam full-family HMM not used)",
             "note": "Synthetic experiments test algorithmic behaviour only; they are not biological validation.",
         },
         steps,

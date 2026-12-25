@@ -1,9 +1,24 @@
-"""Independent benchmarking of homology detection on biological controls and synthetic degradation.
+"""Independent benchmark with family-level separation (v1.1.0, corrected).
 
-Positive controls: held-out Pfam/UniProt family members (not in the seed reference set).
-Negative controls: unrelated globin proteins, composition-preserving shuffled positives,
-reversed positives, synthetic low-complexity sequences and uniform random sequences.
-Synthetic degradation is kept separate from biological benchmark results everywhere.
+Changes from v1.0.0:
+  * Primary profile-HMM scoring uses a profile built ONLY from training-partition
+    sequences (FOSSILTRACE training-partition profile builder, see
+    ``profile_build.py``). Pfam's full-family HMM is not used for the primary
+    numbers because it contains family members related to the test positives.
+  * Leakage audit: every held-out test positive is aligned against every
+    training sequence of its family. Test sequences with >=40% identity over
+    >=50% query coverage to any training sequence (near-duplicates) or identical
+    accessions/sequences are EXCLUDED from the test partition and reported.
+  * Pairwise reference set = training-partition proteins only.
+  * The old leaky Pfam-HMM performance is reported separately in
+    ``benchmark_reference_leaky.csv`` for comparison only.
+  * Negative controls: unrelated globin proteins, composition-preserving
+    shuffled decoys of the test positives, reversed positives, synthetic
+    low-complexity sequences and uniform random sequences.
+  * All metrics: ROC-AUC, PR-AUC, sensitivity/recall, specificity, precision, F1,
+    false-positive rate, false-negative rate, accuracy, bootstrap 95% CIs;
+    per family, pooled, and by degradation condition.
+  * Synthetic protein/DNA degradation is kept separate from biological results.
 """
 from __future__ import annotations
 
@@ -15,24 +30,33 @@ import numpy as np
 import pandas as pd
 
 from . import __version__
+from .align import local_align
 from .config import Config, get_logger
 from .experiments import ExperimentStore, create_manifest, database_versions, finalize_manifest
-from .experiments import new_experiment_id
 from .genome import low_complexity_fraction, parse_fasta
 from .hmm import score_profile
+from .profile_build import build_profile_from_sequences
 from .references import ReferenceLibrary, ReferenceProtein
-from .simulation import best_pairwise_vs_family, degrade_protein, detect_dna_sequence, detect_protein_sequence, load_benchmark_reference_data, mutate_dna, protein_to_dna
+from .simulation import (
+    best_pairwise_vs_family,
+    degrade_protein,
+    detect_dna_sequence,
+    detect_protein_sequence,
+    load_benchmark_reference_data,
+    mutate_dna,
+    protein_to_dna,
+)
 from .statistics import shuffle_sequence
 from .utils import utc_now, write_json
 
 LOG = get_logger("fossiltrace.benchmark")
 ProgressCb = Callable[[float, str], None] | None
 
+IDENTITY_EXCLUSION = 0.40
+COVERAGE_EXCLUSION = 0.50
 
-# ---------------------------------------------------------------------------
-# Metric helpers
-# ---------------------------------------------------------------------------
 
+# --------------------------------------------------------------------------- metric helpers
 def _bootstrap_ci(metric_fn: Callable[[np.ndarray, np.ndarray], float], y: np.ndarray, s: np.ndarray, n_boot: int = 400, seed: int = 7) -> tuple[float, float]:
     rng = np.random.default_rng(seed)
     vals = []
@@ -161,14 +185,15 @@ def classification_metrics(y_true: np.ndarray, scores: np.ndarray, decisions: np
     prec = tp / (tp + fp) if (tp + fp) else float("nan")
     f1 = 2 * prec * sens / (prec + sens) if (prec + sens) and np.isfinite(prec) and np.isfinite(sens) else float("nan")
     fpr = fp / (fp + tn) if (fp + tn) else float("nan")
+    fnr = fn / (fn + tp) if (fn + tp) else float("nan")
     acc = (tp + tn) / max(1, len(y))
     out.update(
         {
-            "n_positive": int((y == 1).sum()),
-            "n_negative": int((y == 0).sum()),
+            "n_positive": int((y == 1).sum()), "n_negative": int((y == 0).sum()),
             "tp": int(tp), "fp": int(fp), "tn": int(tn), "fn": int(fn),
             "sensitivity": float(sens), "recall": float(sens), "specificity": float(spec),
-            "precision": float(prec), "f1": float(f1), "false_positive_rate": float(fpr), "accuracy": float(acc),
+            "precision": float(prec), "f1": float(f1), "false_positive_rate": float(fpr),
+            "false_negative_rate": float(fnr), "accuracy": float(acc),
         }
     )
     lo, hi = _bootstrap_ci(lambda yy, dd: float(np.mean((dd == 1) & (yy == 1)) / max(1, np.sum(yy == 1))), y, d.astype(float))
@@ -188,10 +213,117 @@ def _low_complexity_sequences(n: int, length: int, rng: np.random.Generator) -> 
     return out
 
 
-# ---------------------------------------------------------------------------
-# Main benchmark
-# ---------------------------------------------------------------------------
+def _random_protein(length: int, rng: np.random.Generator) -> str:
+    return "".join("ACDEFGHIKLMNPQRSTVWY"[int(x)] for x in rng.integers(0, 20, size=length))
 
+
+# --------------------------------------------------------------------------- leakage audit
+def training_partition_for_family(cfg: Config, library: ReferenceLibrary, family: str) -> list[ReferenceProtein]:
+    """Training-partition sequences for one family: Pfam seed alignment + reference proteins.
+
+    The Pfam seed alignment is the training data from which the Pfam profile was
+    built; reference-library proteins of the family are added. The held-out test
+    positives are NOT part of this list; the leakage audit checks this.
+    """
+    entries: list[ReferenceProtein] = []
+    seen: set[str] = set()
+    model = library.models.get(family)
+    if model is not None:
+        acc = str(getattr(model, "accession", "") or "").split(".")[0]
+        seed_path = Path(cfg.data_dir) / "references" / "pfam" / f"{acc}_seed.fasta"
+        if seed_path.exists():
+            for rec in parse_fasta(seed_path):
+                seq = rec.sequence.replace("-", "").replace(".", "").replace("*", "")
+                if len(seq) < 10 or seq in seen:
+                    continue
+                seen.add(seq)
+                entries.append(
+                    ReferenceProtein(
+                        id=f"pfamseed:{family}:{rec.id}", family=family, accession=rec.id,
+                        description=f"{family} Pfam seed alignment member (training partition)",
+                        source="Pfam seed alignment", version=str(getattr(model, "release", "Pfam 116")), sequence=seq,
+                    )
+                )
+    for r in library.proteins_for_family(family):
+        if r.sequence in seen:
+            continue
+        seen.add(r.sequence)
+        entries.append(r)
+    return entries
+
+
+def leakage_audit(
+    positives: dict[str, list[tuple[str, str]]],
+    training_by_family: dict[str, list[ReferenceProtein]],
+    identity_threshold: float = IDENTITY_EXCLUSION,
+    coverage_threshold: float = COVERAGE_EXCLUSION,
+) -> tuple[dict[str, list[tuple[str, str]]], pd.DataFrame]:
+    """Family-level split audit: flag test sequences related to training sequences.
+
+    A test sequence is related if (a) its identifier or sequence equals a training
+    entry, or (b) a local alignment against any training sequence of the same
+    family reaches >= identity_threshold over >= coverage_threshold of the query.
+    Related test sequences are excluded from the primary benchmark.
+    """
+    rows: list[dict[str, Any]] = []
+    included: dict[str, list[tuple[str, str]]] = {}
+    for fam, seqs in positives.items():
+        train = training_by_family.get(fam, [])
+        train_ids = {r.accession for r in train} | {r.id for r in train}
+        train_seqs = {r.sequence for r in train}
+        kept: list[tuple[str, str]] = []
+        for pid, seq in seqs:
+            best_id = 0.0
+            best_cov = 0.0
+            related = False
+            reason = "included"
+            if pid in train_ids or seq in train_seqs:
+                related = True
+                best_id, best_cov = 1.0, 1.0
+                reason = "identical_identifier_or_sequence"
+            else:
+                for ref in train:
+                    aln = local_align(seq, ref.sequence, traceback=True)
+                    ident = float(aln["pct_identity"]) / 100.0
+                    cov = float(aln["query_coverage"])
+                    if ident > best_id or (ident == best_id and cov > best_cov):
+                        best_id, best_cov = ident, cov
+                    if ident >= identity_threshold and cov >= coverage_threshold:
+                        related = True
+                        reason = f"near_duplicate_of_training_sequence_identity_{ident:.2f}_coverage_{cov:.2f}"
+            rows.append(
+                {
+                    "family": fam, "sequence_id": pid, "length": len(seq),
+                    "max_identity_to_training": round(best_id, 4),
+                    "query_coverage_at_max_identity": round(best_cov, 4),
+                    "identity_threshold": identity_threshold, "coverage_threshold": coverage_threshold,
+                    "related_to_training": bool(related), "included_in_test": bool(not related), "reason": reason,
+                }
+            )
+            if not related:
+                kept.append((pid, seq))
+        included[fam] = kept
+    return included, pd.DataFrame(rows)
+
+
+def _profile_sanity(model: Any, training: list[ReferenceProtein], rng: np.random.Generator) -> dict[str, Any]:
+    """Check that a training-only profile scores training sequences above shuffled controls."""
+    train_scores = [float(score_profile(model, r.sequence, traceback=False)["score_bits"]) for r in training]
+    shuf_scores = []
+    for r in training:
+        for _ in range(2):
+            shuf_scores.append(float(score_profile(model, shuffle_sequence(r.sequence, rng), traceback=False)["score_bits"]))
+    ts = np.asarray(train_scores, dtype=float)
+    ss = np.asarray(shuf_scores, dtype=float)
+    return {
+        "n_training": len(training),
+        "training_score_median_bits": float(np.median(ts)) if ts.size else float("nan"),
+        "shuffled_score_q95_bits": float(np.quantile(ss, 0.95)) if ss.size else float("nan"),
+        "separation_ok": bool(ts.size and ss.size and float(np.quantile(ts, 0.25)) > float(np.quantile(ss, 0.95))),
+    }
+
+
+# --------------------------------------------------------------------------- main benchmark
 def run_benchmark(
     cfg: Config | None = None,
     options: dict[str, Any] | None = None,
@@ -204,6 +336,7 @@ def run_benchmark(
     store = ExperimentStore(cfg)
     eid, exp_dir = store.create("benchmark", prefix="bench")
     out_dir = exp_dir / "outputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
     library = ReferenceLibrary.from_builtin(cfg.data_dir)
     data = load_benchmark_reference_data(cfg)
     positives_by_family = data["positives"]
@@ -211,26 +344,39 @@ def run_benchmark(
     if not positives_by_family:
         raise ValueError("No held-out positive controls found in data/builtin/benchmark")
     families = sorted(positives_by_family)
+    training_by_family: dict[str, list[ReferenceProtein]] = {fam: training_partition_for_family(cfg, library, fam) for fam in families}
+    training_seqs_by_family = {fam: [r.sequence for r in rows] for fam, rows in training_by_family.items()}
+    if any(not v for v in training_seqs_by_family.values()):
+        raise ValueError("A benchmark family has no training-partition sequences")
+    # pairwise reference subset: training-partition proteins only. Prefer the family's
+    # reference-library seed representatives when available (all are training proteins);
+    # otherwise up to 8 longest Pfam seed alignment members.
+    training_refs_by_family: dict[str, list[ReferenceProtein]] = {}
+    for fam in families:
+        lib_refs = library.proteins_for_family(fam)
+        training_refs_by_family[fam] = lib_refs if lib_refs else sorted(training_by_family[fam], key=lambda r: len(r.sequence), reverse=True)[:8]
 
     steps = [
-        "Load held-out positives, unrelated globin negatives, shuffled/reversed/low-complexity/random controls",
-        "Derive per-family empirical detection thresholds (95th percentile of negative-control scores)",
-        "Biological classification benchmark: profile-HMM, pairwise SW, integrated score; ROC-AUC, PR-AUC, threshold metrics with bootstrap CIs",
+        "Family-level separation audit: align every held-out test positive to every training sequence; exclude near-duplicates",
+        "Build training-partition-only profile for each family (FOSSILTRACE profile builder) and check separation from shuffled controls",
+        "Score held-out test positives and negative controls (globin, shuffled decoys, reversed, low-complexity, random) with training-only profile, training-only pairwise and integrated score",
+        "Derive per-family thresholds (95th percentile of negative-control scores); compute metrics with bootstrap CIs per family, pooled and by degradation condition",
         "Leave-one-family-out logistic calibration of the integrated score (Brier score, reliability bins)",
-        "Synthetic protein-level degradation (substitutions, indels, truncation, fragmentation)",
-        "Synthetic DNA-level degradation with frameshift indels, premature stops and six-frame translation",
-        "Save separate biological and synthetic benchmark tables and manifest",
+        "Reference-only comparison: full Pfam HMM on the same test set (contains related family members; reported separately, not leakage-free)",
+        "Synthetic protein-level degradation (substitutions, insertions, deletions, truncation, fragmentation, low-complexity insertion)",
+        "Synthetic DNA-level degradation with frameshift indels, premature stops, truncation and fragmentation",
+        "Save biological and synthetic tables separately with manifest",
     ]
     manifest = create_manifest(
         eid,
         "benchmark",
-        "Independent benchmark: held-out biological controls and synthetic degradation",
+        "Independent benchmark: family-separated held-out controls and synthetic degradation",
         [{"name": f"positives_{fam}", "path": f"benchmark/positives_{fam}.fasta", "sha256": ""} for fam in families],
-        {"families": families, "seed_master": cfg.random_seed, **(options or {})},
-        ["Pfam/InterPro + UniProt held-out family members", "globin unrelated proteins (UniProt)", "composition-preserving shuffles, reversed, low-complexity and random synthetic controls"],
+        {"families": families, "seed_master": cfg.random_seed, "identity_exclusion": IDENTITY_EXCLUSION, "coverage_exclusion": COVERAGE_EXCLUSION, **(options or {})},
+        ["Pfam seed representative proteins (training partition only)", "UniProt held-out family members (test partition after leakage audit)", "globin unrelated proteins (UniProt)", "composition-preserving shuffles, reversed, low-complexity and random synthetic controls"],
         database_versions(cfg, library.meta),
         {
-            "positive_controls": "Held-out UniProt members of each Pfam family, excluded from the seed reference proteins used for pairwise alignment. NOTE: the Pfam profile HMM was built by Pfam from seed and full family members, so profile-HMM sensitivity is optimistically biased and is reported as such.",
+            "family_separation": "Test sequences related to any training sequence (>=40% identity over >=50% query coverage, or identical identifier/sequence) are excluded. Profiles are built only from training sequences with the FOSSILTRACE profile builder. Full Pfam HMMs are not used for primary numbers.",
             "thresholds": "Per-family 95th percentile of negative-control scores (empirical)",
             "confidence_intervals": "non-parametric bootstrap (400 resamples)",
             "synthetic": "Synthetic degradation tests algorithmic behaviour only; it is not biological validation.",
@@ -239,61 +385,83 @@ def run_benchmark(
         status="running",
     )
     store.save_manifest("benchmark", eid, manifest)
-    start_seed = cfg.random_seed
+    rng_master = np.random.default_rng(cfg.random_seed)
     rows_metrics: list[dict[str, Any]] = []
     rows_scores: list[dict[str, Any]] = []
+    rows_leaky: list[dict[str, Any]] = []
     rows_deg: list[dict[str, Any]] = []
     rows_dna: list[dict[str, Any]] = []
     thresholds_by_family: dict[str, dict[str, float]] = {}
+    profile_diag: dict[str, dict[str, Any]] = {}
     try:
-        rng_master = np.random.default_rng(start_seed)
         if progress:
-            progress(0.03, "Building biological control sets")
-        # ---------------- biological classification benchmark
-        for fam in families:
-            positives = positives_by_family[fam]
-            model = library.models.get(fam)
-            refs = library.proteins_for_family(fam)
-            pos_records: list[tuple[str, str, int]] = [(pid, seq, 1) for pid, seq in positives]
+            progress(0.02, "Family-level leakage audit")
+        included, audit_df = leakage_audit(positives_by_family, training_by_family)
+        audit_df.to_csv(out_dir / "benchmark_leakage_audit.csv", index=False)
+        test_families = [fam for fam in families if included.get(fam)]
+        training_models: dict[str, Any] = {}
+        for fam in test_families:
+            train = training_by_family[fam]
+            built = build_profile_from_sequences(
+                [r.sequence for r in train], name=f"FOSSILTRACE_training_profile_{fam}", accession=f"TRAINPROF_{fam}",
+                description=f"Training-partition-only profile for {fam} (FOSSILTRACE profile builder; not Pfam HMM)",
+                source="training partition of held-out benchmark",
+            )
+            training_models[fam] = built["model"]
+            profile_diag[fam] = {**{k: v for k, v in built.items() if k != "model"}, **_profile_sanity(built["model"], train, rng_master)}
+        write_json(out_dir / "benchmark_training_profiles.json", {"method_note": "Training-only profiles built by FOSSILTRACE profile_build.build_profile_from_sequences; NOT built by Pfam or HMMER hmmbuild.", "diagnostics": profile_diag})
+
+        # ---------------- biological classification benchmark (training-only)
+        if progress:
+            progress(0.1, "Biological benchmark with training-only profiles and pairwise references")
+        for fam in test_families:
+            test_pos = included[fam]
+            train = training_by_family[fam]
+            model = training_models[fam]
+            # pairwise references: training-partition proteins only. Prefer reference-library
+            # proteins of the family (seed representatives) when available; otherwise use up to
+            # 8 longest Pfam seed alignment members.
+            refs = training_refs_by_family[fam]
+            pos_records = [(pid, seq, 1) for pid, seq in test_pos]
             neg_records: list[tuple[str, str, int]] = []
             for pid, seq in globin:
                 neg_records.append((f"globin:{pid}", seq, 0))
-            for i, (pid, seq) in enumerate(positives):
+            for i, (pid, seq) in enumerate(test_pos):
                 neg_records.append((f"shuffled:{pid}:{i}", shuffle_sequence(seq, rng_master), 0))
                 neg_records.append((f"reversed:{pid}:{i}", seq[::-1], 0))
-            median_len = int(np.median([len(s) for _, s in positives])) if positives else 300
-            lc_seqs = _low_complexity_sequences(10, median_len, rng_master)
-            for i, s in enumerate(lc_seqs):
+            median_len = int(np.median([len(s) for _, s in test_pos])) if test_pos else 300
+            for i, s in enumerate(_low_complexity_sequences(10, median_len, rng_master)):
                 neg_records.append((f"lowcomplexity:{i}", s, 0))
             for i in range(10):
-                rnd = "".join("ACDEFGHIKLMNPQRSTVWY"[int(x)] for x in rng_master.integers(0, 20, size=median_len))
-                neg_records.append((f"random:{i}", rnd, 0))
-            # score all
+                neg_records.append((f"random:{i}", _random_protein(median_len, rng_master), 0))
+
             def score_seq(seq: str) -> dict[str, Any]:
-                hb = float(score_profile(model, seq, traceback=False)["score_bits"]) if model is not None else 0.0
-                ps, pref, pid = best_pairwise_vs_family(seq, refs) if refs else (0, "", 0.0)
-                return {"hmm_bits": hb, "pairwise_score": float(ps), "pairwise_ref": pref, "pairwise_pct_identity": pid, "low_complexity_fraction": low_complexity_fraction(seq)}
+                hb = float(score_profile(model, seq, traceback=False)["score_bits"])
+                ps, pref, pid_ = best_pairwise_vs_family(seq, refs) if refs else (0, "", 0.0)
+                return {"hmm_bits": hb, "pairwise_score": float(ps), "pairwise_ref": pref, "pairwise_pct_identity": pid_, "low_complexity_fraction": low_complexity_fraction(seq)}
+
             pos_scored = [(pid, score_seq(seq)) for pid, seq, _ in pos_records]
             neg_scored = [(pid, score_seq(seq)) for pid, seq, _ in neg_records]
             neg_hmm = np.array([s["hmm_bits"] for _, s in neg_scored])
             neg_pair = np.array([s["pairwise_score"] for _, s in neg_scored])
-            hmm_thr = float(np.quantile(neg_hmm, 0.95))
-            pair_thr = float(np.quantile(neg_pair, 0.95))
-            # guard against pathological zero thresholds
-            hmm_thr = max(hmm_thr, 1.0)
-            pair_thr = max(pair_thr, 1.0)
+            hmm_thr = max(1.0, float(np.quantile(neg_hmm, 0.95)))
+            pair_thr = max(1.0, float(np.quantile(neg_pair, 0.95)))
             thresholds_by_family[fam] = {"hmm": hmm_thr, "pairwise": pair_thr}
+
             def integrated(sc: dict[str, Any]) -> float:
                 return 0.5 * (sc["hmm_bits"] / hmm_thr) + 0.5 * (sc["pairwise_score"] / pair_thr) - 0.5 * sc["low_complexity_fraction"]
+
+            seq_len_map = {pid: len(seq) for pid, seq, _ in pos_records} | {pid: len(seq) for pid, seq, _ in neg_records}
             for tag, scored in [("positive", pos_scored), ("negative", neg_scored)]:
                 for pid, sc in scored:
                     rows_scores.append(
                         {
                             "family": fam,
+                            "partition": "test",
                             "control_set": pid.split(":")[0] if ":" in pid else "heldout_positive",
                             "label": 1 if tag == "positive" else 0,
                             "sequence_id": pid,
-                            "length": len(dict([(p, s) for p, s, _ in pos_records] + [(p, s) for p, s, _ in neg_records]).get(pid, "")),
+                            "length": seq_len_map.get(pid, 0),
                             "hmm_bits": round(sc["hmm_bits"], 3),
                             "pairwise_score": round(sc["pairwise_score"], 2),
                             "pairwise_pct_identity": round(float(sc["pairwise_pct_identity"]), 2),
@@ -304,47 +472,58 @@ def run_benchmark(
                         }
                     )
             y = np.array([1] * len(pos_scored) + [0] * len(neg_scored))
-            for method, key, dec in [
-                ("profile_hmm", "hmm_bits", [s["hmm_bits"] >= hmm_thr for _, s in pos_scored] + [s["hmm_bits"] >= hmm_thr for _, s in neg_scored]),
-                ("pairwise_sw", "pairwise_score", [s["pairwise_score"] >= pair_thr for _, s in pos_scored] + [s["pairwise_score"] >= pair_thr for _, s in neg_scored]),
-                ("integrated", "integrated_score", [integrated(s) >= 1.0 for _, s in pos_scored] + [integrated(s) >= 1.0 for _, s in neg_scored]),
+            for method, key, dec, s in [
+                ("profile_hmm", "hmm_bits", [sc["hmm_bits"] >= hmm_thr for _, sc in pos_scored] + [sc["hmm_bits"] >= hmm_thr for _, sc in neg_scored], [sc["hmm_bits"] for _, sc in pos_scored] + [sc["hmm_bits"] for _, sc in neg_scored]),
+                ("pairwise_sw", "pairwise_score", [sc["pairwise_score"] >= pair_thr for _, sc in pos_scored] + [sc["pairwise_score"] >= pair_thr for _, sc in neg_scored], [sc["pairwise_score"] for _, sc in pos_scored] + [sc["pairwise_score"] for _, sc in neg_scored]),
+                ("integrated", "integrated_score", [integrated(sc) >= 1.0 for _, sc in pos_scored] + [integrated(sc) >= 1.0 for _, sc in neg_scored], [integrated(sc) for _, sc in pos_scored] + [integrated(sc) for _, sc in neg_scored]),
             ]:
-                if method == "integrated":
-                    s = np.array([integrated(sc) for _, sc in pos_scored] + [integrated(sc) for _, sc in neg_scored])
-                else:
-                    s = np.array([sc[key] for _, sc in pos_scored] + [sc[key] for _, sc in neg_scored])
-                m = classification_metrics(y, s, np.array(dec, dtype=bool))
-                rows_metrics.append({"family": fam, "method": method, **m})
-            if progress:
-                progress(0.05 + 0.2 * (families.index(fam) + 1) / len(families), f"Biological benchmark: {fam}")
+                m = classification_metrics(y, np.asarray(s, dtype=float), np.asarray(dec, dtype=bool))
+                rows_metrics.append({"family": fam, "method": method, "profile_source": "training_partition_built", "leakage_free": True, **m})
 
-        # pooled (micro) metrics across families
+            # reference-only comparison with full Pfam HMM (NOT leakage-free)
+            pfam_model = library.models.get(fam)
+            if pfam_model is not None:
+                pf_pos = [(pid, float(score_profile(pfam_model, seq, traceback=False)["score_bits"])) for pid, seq, _ in pos_records]
+                pf_neg = [(pid, float(score_profile(pfam_model, seq, traceback=False)["score_bits"])) for pid, seq, _ in neg_records]
+                pf_thr = max(1.0, float(np.quantile([s for _, s in pf_neg], 0.95)))
+                y_pf = np.array([1] * len(pf_pos) + [0] * len(pf_neg))
+                s_pf = np.array([s for _, s in pf_pos] + [s for _, s in pf_neg])
+                d_pf = s_pf >= pf_thr
+                m_pf = classification_metrics(y_pf, s_pf, d_pf)
+                rows_leaky.append({"family": fam, "method": "pfam_full_hmm_reference_only", "leakage_free": False, "threshold_bits": round(pf_thr, 3), **m_pf})
+            if progress:
+                progress(0.1 + 0.25 * (test_families.index(fam) + 1) / len(test_families), f"Biological benchmark: {fam}")
+
         scores_df = pd.DataFrame(rows_scores)
         for method, key, thr_key in [("profile_hmm", "hmm_bits", "threshold_hmm"), ("pairwise_sw", "pairwise_score", "threshold_pairwise"), ("integrated", "integrated_score", None)]:
             y = scores_df["label"].to_numpy()
-            s = scores_df[key].to_numpy()
             if thr_key:
-                # family-specific threshold: normalise by threshold
-                s_norm = scores_df[key] / scores_df[thr_key]
-                dec = s_norm.to_numpy() >= 1.0
-                s_use = s_norm.to_numpy()
+                s_use = (scores_df[key] / scores_df[thr_key]).to_numpy()
+                dec = s_use >= 1.0
             else:
-                dec = s >= 1.0
-                s_use = s
+                s_use = scores_df[key].to_numpy()
+                dec = s_use >= 1.0
             m = classification_metrics(y, s_use, dec)
-            rows_metrics.append({"family": "ALL_POOLED", "method": method, **m})
+            rows_metrics.append({"family": "ALL_POOLED", "method": method, "profile_source": "training_partition_built", "leakage_free": True, **m})
+        leaky_df = pd.DataFrame(rows_leaky)
+        if len(leaky_df):
+            y_l = scores_df["label"].to_numpy()
+            # pooled Pfam reference metrics are not directly comparable without scores; keep per-family table only
+        leaky_df.to_csv(out_dir / "benchmark_reference_leaky.csv", index=False)
 
         # ---------------- leave-one-family-out calibration
         rows_calib: list[dict[str, Any]] = []
         try:
-            for fam in families:
-                train = scores_df[scores_df["family"] != fam]
-                test = scores_df[scores_df["family"] == fam]
-                Xtr = np.column_stack([train["integrated_score"].to_numpy(), train["low_complexity_fraction"].to_numpy()])
-                Xte = np.column_stack([test["integrated_score"].to_numpy(), test["low_complexity_fraction"].to_numpy()])
-                lr = fit_logistic(Xtr, train["label"].to_numpy())
+            for fam in test_families:
+                train_df = scores_df[scores_df["family"] != fam]
+                test_df = scores_df[scores_df["family"] == fam]
+                if len(train_df) == 0 or len(test_df) == 0:
+                    continue
+                Xtr = np.column_stack([train_df["integrated_score"].to_numpy(), train_df["low_complexity_fraction"].to_numpy()])
+                Xte = np.column_stack([test_df["integrated_score"].to_numpy(), test_df["low_complexity_fraction"].to_numpy()])
+                lr = fit_logistic(Xtr, train_df["label"].to_numpy())
                 prob = predict_logistic(lr, Xte)
-                for pid, ptrue, pprob in zip(test["sequence_id"], test["label"], prob):
+                for pid, ptrue, pprob in zip(test_df["sequence_id"], test_df["label"], prob):
                     rows_calib.append({"family": fam, "sequence_id": pid, "true_label": int(ptrue), "predicted_probability": float(pprob)})
             calib_df = pd.DataFrame(rows_calib)
             brier = float(np.mean((calib_df["predicted_probability"] - calib_df["true_label"]) ** 2))
@@ -353,19 +532,19 @@ def run_benchmark(
             reliability.insert(0, "bin", range(1, len(reliability) + 1))
             reliability["brier_score_overall"] = brier
             reliability.to_csv(out_dir / "benchmark_calibration.csv", index=False)
-            calibration_summary = {"brier_score": round(brier, 5), "method": "leave-one-family-out logistic calibration on integrated_score + low_complexity_fraction", "n": int(len(calib_df)), "reliability_bins": reliability.to_dict(orient="records")}
+            calibration_summary = {"brier_score": round(brier, 5), "method": "leave-one-family-out logistic calibration on integrated_score + low_complexity_fraction (training-only features)", "n": int(len(calib_df)), "reliability_bins": reliability.to_dict(orient="records")}
         except Exception as exc:  # noqa: BLE001
             LOG.warning("Calibration failed: %s", exc)
             calibration_summary = {"error": str(exc)}
 
         # ---------------- synthetic protein-level degradation
         if progress:
-            progress(0.3, "Synthetic protein-level degradation benchmark")
+            progress(0.4, "Synthetic protein-level degradation benchmark")
         seeds = [101, 202]
-        for fam in families:
-            positives = positives_by_family[fam][:8]
-            model = library.models.get(fam)
-            refs = library.proteins_for_family(fam)
+        for fam in test_families:
+            positives = included[fam][:8]
+            model = training_models[fam]
+            refs = training_refs_by_family[fam]
             thr = {"hmm": thresholds_by_family[fam]["hmm"], "pairwise": thresholds_by_family[fam]["pairwise"], "integrated_components": (thresholds_by_family[fam]["hmm"], thresholds_by_family[fam]["pairwise"])}
             for rate in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]:
                 for seed in seeds:
@@ -381,6 +560,35 @@ def run_benchmark(
                         deg = degrade_protein(seq, substitution_rate=0.3, indel_rate=indel_rate, rng=rng)[0]
                         d = detect_protein_sequence(deg, model, refs, thr)
                         rows_deg.append({"family": fam, "degradation": "indel", "parameter": indel_rate, "seed": seed, "sequence_id": pid, **d})
+            # insertions only / deletions only (rate 0.05 each side)
+            for kind in ("insertion", "deletion"):
+                for seed in seeds:
+                    for pid, seq in positives:
+                        rng = np.random.default_rng(seed + (37 if kind == "insertion" else 53))
+                        arr = list(seq)
+                        rate = 0.05
+                        i = 0
+                        while i < len(arr):
+                            if rng.random() < rate:
+                                if kind == "insertion":
+                                    ins = "".join("ACDEFGHIKLMNPQRSTVWY"[int(rng.integers(0, 20))] for _ in range(int(rng.integers(1, 4))))
+                                    arr[i:i] = list(ins)
+                                elif len(arr) > 20:
+                                    del arr[i : i + int(rng.integers(1, 4))]
+                                    continue
+                            i += 1
+                        p_part = "".join(arr)
+                        d = detect_protein_sequence(p_part, model, refs, thr)
+                        rows_deg.append({"family": fam, "degradation": kind, "parameter": rate, "seed": seed, "sequence_id": pid, **d})
+            # low-complexity insertion (30% of length)
+            for seed in seeds:
+                for pid, seq in positives:
+                    rng = np.random.default_rng(seed + 71)
+                    lc = _low_complexity_sequences(1, max(10, int(len(seq) * 0.3)), rng)[0]
+                    cut = len(seq) // 2
+                    merged = seq[:cut] + lc + seq[cut:]
+                    d = detect_protein_sequence(merged, model, refs, thr)
+                    rows_deg.append({"family": fam, "degradation": "low_complexity_insertion", "parameter": 0.30, "seed": seed, "sequence_id": pid, **d})
             for keep in [0.7, 0.5, 0.35]:
                 for seed in seeds:
                     for pid, seq in positives:
@@ -402,15 +610,15 @@ def run_benchmark(
                                 best[k] = max(best[k], d[k])
                         rows_deg.append({"family": fam, "degradation": "fragmentation", "parameter": float(pieces), "seed": seed, "sequence_id": pid, **best})
             if progress:
-                progress(0.3 + 0.4 * (families.index(fam) + 1) / len(families), f"Synthetic protein degradation: {fam}")
+                progress(0.4 + 0.35 * (test_families.index(fam) + 1) / len(test_families), f"Synthetic protein degradation: {fam}")
 
-        # ---------------- synthetic DNA-level benchmark (six-frame / frameshifts)
+        # ---------------- synthetic DNA-level benchmark
         if progress:
-            progress(0.75, "Synthetic DNA-level frameshift benchmark")
-        for fam in families:
-            positives = positives_by_family[fam][:4]
-            model = library.models.get(fam)
-            refs = library.proteins_for_family(fam)
+            progress(0.8, "Synthetic DNA-level frameshift benchmark")
+        for fam in test_families:
+            positives = included[fam][:4]
+            model = training_models[fam]
+            refs = training_refs_by_family[fam]
             thr = {"hmm": thresholds_by_family[fam]["hmm"], "pairwise": thresholds_by_family[fam]["pairwise"], "integrated_components": (thresholds_by_family[fam]["hmm"], thresholds_by_family[fam]["pairwise"])}
             conditions = [
                 ("control", 0.0, 0, 0.0, 1.0, 1),
@@ -444,7 +652,7 @@ def run_benchmark(
                                 best[k] = max(best[k], d[k])
                         rows_dna.append({"family": fam, "condition": cname, "seed": seed, "sequence_id": pid, "substitution_rate": subst, "frameshift_count": fs, "stop_rate": stopr, "truncation": trunc, "pieces": pieces, **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in best.items() if k != "frames_used"}, "frames_used": ";".join(best["frames_used"])})
             if progress:
-                progress(0.75 + 0.15 * (families.index(fam) + 1) / len(families), f"Synthetic DNA benchmark: {fam}")
+                progress(0.8 + 0.15 * (test_families.index(fam) + 1) / len(test_families), f"Synthetic DNA benchmark: {fam}")
 
         # ---------------- save tables
         metrics_df = pd.DataFrame(rows_metrics)
@@ -454,18 +662,20 @@ def run_benchmark(
         deg_df.to_csv(out_dir / "benchmark_degradation.csv", index=False)
         dna_df = pd.DataFrame(rows_dna)
         dna_df.to_csv(out_dir / "benchmark_dna.csv", index=False)
-        # synthetic summaries
         deg_summary = (
             deg_df.groupby(["family", "degradation", "parameter"])
             .agg(n=("detected_hmm", "size"), hmm_sensitivity=("detected_hmm", "mean"), pairwise_sensitivity=("detected_pairwise", "mean"), integrated_sensitivity=("detected_integrated", "mean"), mean_hmm_bits=("hmm_bits", "mean"), mean_pairwise_score=("pairwise_score", "mean"))
             .reset_index()
         )
         deg_summary.to_csv(out_dir / "benchmark_degradation_summary.csv", index=False)
-        dna_summary = (
-            dna_df.groupby(["family", "condition"])
-            .agg(n=("detected_hmm", "size"), hmm_sensitivity=("detected_hmm", "mean"), pairwise_sensitivity=("detected_pairwise", "mean"), integrated_sensitivity=("detected_integrated", "mean"), mean_hmm_bits=("hmm_bits", "mean"), mean_fragments=("n_fragments", "mean"))
-            .reset_index()
-        )
+        if len(dna_df):
+            dna_summary = (
+                dna_df.groupby(["family", "condition"])
+                .agg(n=("detected_hmm", "size"), hmm_sensitivity=("detected_hmm", "mean"), pairwise_sensitivity=("detected_pairwise", "mean"), integrated_sensitivity=("detected_integrated", "mean"), mean_hmm_bits=("hmm_bits", "mean"), mean_fragments=("n_fragments", "mean"))
+                .reset_index()
+            )
+        else:
+            dna_summary = pd.DataFrame()
         dna_summary.to_csv(out_dir / "benchmark_dna_summary.csv", index=False)
 
         # ---------------- figures
@@ -474,29 +684,45 @@ def run_benchmark(
         except Exception as exc:  # noqa: BLE001
             LOG.warning("Benchmark figure failed: %s", exc)
 
+        audit_summary = {
+            "n_test_sequences_total": int(len(audit_df)),
+            "n_included": int(audit_df["included_in_test"].sum()) if len(audit_df) else 0,
+            "n_excluded_related": int(audit_df["related_to_training"].sum()) if len(audit_df) else 0,
+            "per_family_tested": {fam: len(included.get(fam, [])) for fam in families},
+            "per_family_excluded": {fam: int(((audit_df["family"] == fam) & audit_df["related_to_training"]).sum()) if len(audit_df) else 0 for fam in families},
+            "identity_threshold": IDENTITY_EXCLUSION, "coverage_threshold": COVERAGE_EXCLUSION,
+            "rule": "Test positives are excluded if identical (ID or sequence) or >=40% identity over >=50% query coverage to any training sequence of the same family. Training-only profiles are built exclusively from training sequences.",
+        }
         summary = {
             "experiment_id": eid,
+            "fossiltrace_version": __version__,
             "mode": "benchmark",
             "created_utc": utc_now(),
             "elapsed_seconds": round(float(pd.Timestamp.utcnow().timestamp() - pd.Timestamp(manifest["created_utc"]).timestamp()), 2),
             "families": families,
+            "test_families": test_families,
+            "leakage_audit": audit_summary,
+            "training_profile_diagnostics": profile_diag,
             "thresholds_by_family": thresholds_by_family,
             "biological_metrics": rows_metrics,
-            "pooled_metrics": {m: {k: (None if isinstance(v, float) and not np.isfinite(v) else v) for k, v in row.items() if k not in ("family", "method")} for m, row in [(r["method"], r) for r in rows_metrics if r["family"] == "ALL_POOLED"]},
+            "pooled_metrics": {m: {k: (None if isinstance(v, float) and not np.isfinite(v) else v) for k, v in row.items() if k not in ("family", "method", "profile_source", "leakage_free")} for m, row in [(r["method"], r) for r in rows_metrics if r["family"] == "ALL_POOLED"]},
             "calibration": calibration_summary,
             "synthetic_protein_summary": deg_summary.to_dict(orient="records"),
-            "synthetic_dna_summary": dna_summary.to_dict(orient="records"),
-            "counts": {"biological_sequences_scored": int(len(scores_df)), "degradation_replicates": int(len(deg_df)), "dna_constructs": int(len(dna_df))},
+            "synthetic_dna_summary": dna_summary.to_dict(orient="records") if len(dna_summary) else [],
+            "counts": {"biological_sequences_scored": int(len(scores_df)), "degradation_replicates": int(len(deg_df)), "dna_constructs": int(len(dna_df)), "test_positives_included": audit_summary["n_included"], "test_positives_excluded": audit_summary["n_excluded_related"]},
             "limitations": [
-                "Pfam profile HMMs were built from family members, so profile-HMM sensitivity on held-out family members is optimistically biased (data leakage inherent to profile databases). Pairwise references come only from seed representatives, so the pairwise benchmark is leakage-free with respect to held-out positives.",
-                "Synthetic degradation results are not biological validation.",
-                "Negative controls include composition-preserving shuffles of positives; thresholds derived from them are composition-aware.",
-                "Globin and held-out positives are single-domain (or full-length) proteins; performance on short degraded genomic fragments is expected to be lower and is tested by the synthetic benchmarks.",
+                "Family-level separation: test positives related to training sequences (>=40% identity over >=50% query coverage, or identical records) are excluded, and primary profile-HMM scores use profiles built only from training-partition sequences with the FOSSILTRACE profile builder (not Pfam's HMM).",
+                "The training-only profile builder is simpler than Pfam's HMMER profile construction (no sequence weighting, no Dirichlet mixture, fixed transitions) and may give lower sensitivity than a curated Pfam profile.",
+                "Full Pfam HMM performance on the same test set is reported separately in benchmark_reference_leaky.csv; it is NOT leakage-free because Pfam models contain family members related to the test positives.",
+                "The number of test positives per family after the leakage audit is small (<=10), so per-family metrics have wide confidence intervals and family-level generalization is only weakly established.",
+                "Synthetic degradation results test algorithmic behaviour only; they are not biological validation.",
+                "Globin and held-out positives are full-length proteins; performance on short degraded genomic fragments is expected to be lower and is tested only by synthetic benchmarks.",
             ],
         }
         write_json(out_dir / "benchmark_summary.json", summary)
         manifest = finalize_manifest(manifest, out_dir, status="completed")
-        manifest["extra"]["summary"] = {"n_metrics_rows": int(len(metrics_df)), "n_synthetic_protein": int(len(deg_df)), "n_synthetic_dna": int(len(dna_df))}
+        manifest["extra"]["summary"] = {"n_metrics_rows": int(len(metrics_df)), "n_synthetic_protein": int(len(deg_df)), "n_synthetic_dna": int(len(dna_df)), "test_positives_included": audit_summary["n_included"], "test_positives_excluded": audit_summary["n_excluded_related"]}
+        manifest["extra"]["leakage_audit"] = audit_summary
         store.save_manifest("benchmark", eid, manifest)
         write_json(out_dir / "manifest.json", manifest)
         if mirror:
@@ -531,7 +757,7 @@ def _plot_benchmark(metrics_df: pd.DataFrame, deg_summary: pd.DataFrame, dna_sum
     pooled = metrics_df[metrics_df["family"] == "ALL_POOLED"]
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8), dpi=150)
     methods = ["profile_hmm", "pairwise_sw", "integrated"]
-    labels = ["Profile-HMM", "Pairwise SW", "Integrated"]
+    labels = ["Training-only profile", "Pairwise SW", "Integrated"]
     colors = ["#4cc9f0", "#f4a261", "#7fd1c1"]
     x = np.arange(len(methods))
     aucs = [float(pooled[pooled["method"] == m]["roc_auc"].iloc[0]) if len(pooled[pooled["method"] == m]) else np.nan for m in methods]
@@ -541,11 +767,11 @@ def _plot_benchmark(metrics_df: pd.DataFrame, deg_summary: pd.DataFrame, dna_sum
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(labels, fontsize=8)
     axes[0].set_ylim(0, 1.05)
-    axes[0].set_title("Held-out biological controls (pooled)", fontsize=9)
+    axes[0].set_title("Family-separated benchmark (pooled)", fontsize=9)
     axes[0].legend(fontsize=7)
     sub = deg_summary[deg_summary["degradation"] == "substitution"].groupby("parameter").agg(hmm=("hmm_sensitivity", "mean"), pair=("pairwise_sensitivity", "mean"), integ=("integrated_sensitivity", "mean")).reset_index()
     if len(sub):
-        axes[1].plot(sub["parameter"] * 100, sub["hmm"], marker="o", label="Profile-HMM", color="#4cc9f0")
+        axes[1].plot(sub["parameter"] * 100, sub["hmm"], marker="o", label="Training-only profile", color="#4cc9f0")
         axes[1].plot(sub["parameter"] * 100, sub["pair"], marker="o", label="Pairwise SW", color="#f4a261")
         axes[1].plot(sub["parameter"] * 100, sub["integ"], marker="o", label="Integrated", color="#7fd1c1")
     axes[1].set_ylim(-0.05, 1.05)
@@ -566,7 +792,6 @@ def _plot_benchmark(metrics_df: pd.DataFrame, deg_summary: pd.DataFrame, dna_sum
     fig.savefig(fig_dir / "benchmark_overview.png", facecolor=fig.get_facecolor())
     fig.savefig(fig_dir / "benchmark_overview.svg", facecolor=fig.get_facecolor())
     plt.close(fig)
-    # DNA summary figure
     if len(dna_summary):
         fig, ax = plt.subplots(figsize=(7.5, 3.6), dpi=150)
         piv = dna_summary.groupby("condition").agg(hmm=("hmm_sensitivity", "mean"), pair=("pairwise_sensitivity", "mean"), integ=("integrated_sensitivity", "mean"))
@@ -574,7 +799,7 @@ def _plot_benchmark(metrics_df: pd.DataFrame, deg_summary: pd.DataFrame, dna_sum
         ax.set_ylim(0, 1.05)
         ax.set_ylabel("Sensitivity (any retained fragment)", fontsize=8)
         ax.set_title("Synthetic DNA-level reading-frame disruption (six-frame translation)", fontsize=9)
-        ax.legend(fontsize=7, labels=["Profile-HMM", "Pairwise SW", "Integrated"])
+        ax.legend(fontsize=7, labels=["Training-only profile", "Pairwise SW", "Integrated"])
         ax.tick_params(axis="x", rotation=25, labelsize=7)
         ax.set_facecolor("#0e141b")
         ax.tick_params(colors="#c9d1d9")

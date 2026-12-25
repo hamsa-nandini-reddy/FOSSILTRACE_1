@@ -66,10 +66,25 @@ def test_bundled_benchmark_results_present_and_consistent():
         assert row["roc_auc_ci_low"] <= row["roc_auc"] + 1e-9
         assert 0.0 <= row["sensitivity"] <= 1.0 and 0.0 <= row["specificity"] <= 1.0
     scores = pd.read_csv(root / "benchmark_scores.csv")
-    assert len(scores) == 420  # 7 families x (10 held-out positives + 50 negative controls)
+    # family-level leakage audit: only included test positives are scored; negatives are
+    # 10 globin + 2 shuffled/reversed decoys per positive + 10 low-complexity + 10 random
+    assert (scores["partition"] == "test").all()
+    assert summary["leakage_audit"]["n_included"] == int(scores["label"].sum())
+    per_fam = scores.groupby("family").agg(n=("label", "size"), pos=("label", "sum"))
+    for fam, row in per_fam.iterrows():
+        assert int(row["n"]) == 30 + 3 * int(row["pos"]), fam
     assert set(scores["control_set"]) >= {"heldout_positive", "globin", "shuffled", "reversed", "lowcomplexity", "random"}
+    assert (root / "benchmark_leakage_audit.csv").exists()
+    assert (root / "benchmark_training_profiles.json").exists()
+    audit = pd.read_csv(root / "benchmark_leakage_audit.csv")
+    assert {"related_to_training", "included_in_test", "max_identity_to_training"} <= set(audit.columns)
+    # no included test sequence is related to training at the stated thresholds
+    inc = audit[audit["included_in_test"]]
+    assert not ((inc["max_identity_to_training"] >= inc["identity_threshold"]) & (inc["query_coverage_at_max_identity"] >= inc["coverage_threshold"])).any()
+    diag = json.loads((root / "benchmark_training_profiles.json").read_text(encoding="utf-8"))
+    assert "NOT built by Pfam" in diag["method_note"] or "not built by Pfam" in diag["method_note"].lower() or "Training-only" in diag["method_note"]
     deg = pd.read_csv(root / "benchmark_degradation_summary.csv")
-    assert set(deg["degradation"]) >= {"substitution", "indel", "truncation", "fragmentation"}
+    assert set(deg["degradation"]) >= {"substitution", "indel", "insertion", "deletion", "low_complexity_insertion", "truncation", "fragmentation"}
     dna = pd.read_csv(root / "benchmark_dna_summary.csv")
     assert len(dna) >= 1 and {"hmm_sensitivity", "pairwise_sensitivity", "integrated_sensitivity"} <= set(dna.columns)
     assert summary["calibration"].get("method")
